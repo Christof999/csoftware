@@ -1,6 +1,55 @@
 /** Suchstarke Praxisbeiträge — werden nach local-posts.json gemerged. */
 export const seoPosts = [
   {
+    id: 'local-bfsg-erklaerung',
+    slug: 'barrierefreiheitserklaerung-bfsg-pflichtangaben',
+    title: 'Barrierefreiheitserklärung nach BFSG: Pflichtangaben, Muster und kostenloser Generator',
+    metaDescription:
+      'Was nach § 14 und Anlage 3 BFSG in die Informationen zur Barrierefreiheit gehört, wer sie braucht und welche Behörde Sie nennen müssen. Mit kostenlosem Generator ohne Anmeldung.',
+    publishedAt: '2026-12-09T07:00:00.000Z',
+    content: `
+<p>Seit dem 28. Juni 2025 gilt das Barrierefreiheitsstärkungsgesetz (BFSG). Verkaufen Sie online an Verbraucher oder lassen Sie Kunden Termine mit Vertragsabschluss buchen, brauchen Sie eine bedienbare Website und einen Text, der ihre Barrierefreiheit beschreibt. Das Gesetz nennt ihn „Informationen zur Barrierefreiheit“. Viele Shops verlinken ihn inzwischen im Footer unter „Barrierefreiheit“.</p>
+<p>Der Text darf kurz sein, er muss aber zum Zustand Ihrer Seite passen. Schreiben Sie „vollständig barrierefrei“ hinein, obwohl Ihr Bestellknopf per Tastatur nicht erreichbar ist, liefern Sie einer Beschwerde die Vorlage gleich mit.</p>
+
+<h2>Wer die Erklärung braucht</h2>
+<p>Das BFSG erfasst <strong>Dienstleistungen im elektronischen Geschäftsverkehr</strong> an Verbraucher, also zum Beispiel:</p>
+<ul>
+<li>Online-Shops, auch kleine mit fünf Produkten</li>
+<li>Buchungs- und Terminportale, über die Kunden online einen Vertrag abschließen</li>
+</ul>
+<p>Ausgenommen sind <strong>Kleinstunternehmen</strong> mit Dienstleistungen: weniger als 10 Beschäftigte <em>und</em> höchstens 2 Mio. € Jahresumsatz oder Jahresbilanzsumme. Eine Visitenkarten-Website mit Kontaktformular fällt in der Regel nicht darunter, ein reines B2B-Angebot ebenfalls nicht. Grenzfälle klärt ein Anwalt. Dieser Beitrag ordnet die Technik ein und ersetzt keine Rechtsberatung.</p>
+
+<h2>Pflichtangaben nach Anlage 3 BFSG</h2>
+<p>§ 14 BFSG verweist auf Anlage 3. Für Dienstleistungen verlangt sie drei Angaben. Dazu nennen Sie die zuständige Behörde:</p>
+<ol>
+<li><strong>Allgemeine Beschreibung der Dienstleistung</strong> in barrierefreiem Format, etwa „Online-Shop für Holzspielzeug mit Versand in Deutschland“.</li>
+<li><strong>Erläuterungen zur Durchführung</strong>: Produkt wählen, Warenkorb, Adresse eingeben, bezahlen, Bestätigung per E-Mail.</li>
+<li><strong>Beschreibung, wie Sie die Anforderungen erfüllen</strong>: den Standard (in der Praxis EN 301 549, die auf WCAG 2.1 AA verweist), Ihre umgesetzten Maßnahmen und die bekannten Einschränkungen.</li>
+<li><strong>Die Marktüberwachungsbehörde</strong>: in Deutschland die Marktüberwachungsstelle der Länder für die Barrierefreiheit von Produkten und Dienstleistungen (MLBF) in Magdeburg.</li>
+</ol>
+<p>Sie veröffentlichen die Angaben in Ihren AGB oder an einer anderen gut sichtbaren Stelle. Die meisten Betreiber legen eine eigene Seite „Barrierefreiheit“ an und verlinken sie im Footer neben Impressum und Datenschutz. Bauen Sie diese Seite mit echten Überschriften und als Text, nicht als Bild oder eingescanntes PDF.</p>
+
+<h2>Muster für die Gliederung</h2>
+<ul>
+<li>Informationen zur Barrierefreiheit, Stand: Datum Ihrer letzten Prüfung</li>
+<li>Allgemeine Beschreibung</li>
+<li>So funktioniert die Nutzung</li>
+<li>So erfüllen wir die Anforderungen</li>
+<li>Hinweise und Kontakt</li>
+<li>Zuständige Marktüberwachungsbehörde</li>
+</ul>
+<p>Unter „So erfüllen wir die Anforderungen“ gehören prüfbare Punkte: Bedienung per Tastatur, sichtbarer Fokus, Alternativtexte für Produktbilder, ausreichende Kontraste, beschriftete Formularfelder mit verständlichen Fehlermeldungen, Schrift, die man auf 200 % vergrößern kann. Was noch hakt, nennen Sie unter „Einschränkungen“, zusammen mit einem Ausweg. Ein Kunde, der den Checkout nicht bedienen kann, bestellt dann per Telefon oder E-Mail.</p>
+
+<h2>Kostenloser Generator</h2>
+<p>Mit dem <a href="https://vorlagen.soergel-design.de/barrierefreiheitserklaerung-generator/">Generator für die Barrierefreiheitserklärung</a> starten Sie nicht mit einem leeren Dokument. Sie tragen Firma, Art des Angebots, Ablauf, Maßnahmen, Einschränkungen und Prüfdatum ein und bekommen den fertigen Text samt HTML zum Einfügen. Die Angaben zur MLBF stehen schon drin. Der Generator läuft in Ihrem Browser, ohne Anmeldung, und speichert Ihre Eingaben nicht.</p>
+
+<h2>Erst prüfen, dann erklären</h2>
+<p>Ihre Erklärung kann nur beschreiben, was Sie geprüft haben. Einen ersten Eindruck gibt der <a href="https://vorlagen.soergel-design.de/website-check/">kostenlose Website-Check</a>. Prüfen Sie lieber selbst im Detail, finden Sie das Werkzeug dafür offen auf GitHub: <a href="https://github.com/Christof999/bfsg-schnellcheck">bfsg-schnellcheck</a> testet mehrere Seiten mit axe-core und fasst die Fehler auf Deutsch zusammen.</p>
+<p>Automatische Tests erkennen nur einen Teil der Probleme. Tastaturbedienung im Checkout, Fokusreihenfolge und verständliche Fehlermeldungen muss ein Mensch durchklicken. Das übernimmt der <a href="https://vorlagen.soergel-design.de/barrierefreiheit-check/">Barrierefreiheits-Check als PDF-Bericht</a>: 79 € für bis zu 10 Seiten, 129 € für bis zu 30 Seiten, Endpreise mit Zahlung nach Lieferung. Der Bericht sortiert die Fehler nach Priorität und zeigt, wie Sie sie beheben. Seine Ergebnisse übernehmen Sie direkt in Ihre Erklärung.</p>
+<p>Muss die Website selbst umgebaut werden, finden Sie den Ablauf unter <a href="/leistungen">Leistungen</a> und Beispiele unter <a href="/referenzen">Referenzen</a>. Oder Sie <a href="/kontakt">schicken mir die Adresse Ihres Shops</a>.</p>
+`.trim(),
+  },
+  {
     id: 'local-website-handwerk',
     slug: 'website-handwerk-leistungen-anfrage',
     title: 'Website fürs Handwerk: Leistungen, Anfahrt, Anruf — der Rest ist Beiwerk',
