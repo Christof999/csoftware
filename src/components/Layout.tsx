@@ -459,6 +459,12 @@ export function Layout() {
               >
                 Kontakt
               </Link>
+              <a
+                href="https://vorlagen.soergel-design.de/"
+                className="transition hover:text-gallery-ink"
+              >
+                Vorlagen &amp; kostenlose Website-Checks
+              </a>
               {SITE_GOOGLE_BUSINESS_URL ? (
                 <a
                   href={SITE_GOOGLE_BUSINESS_URL}
