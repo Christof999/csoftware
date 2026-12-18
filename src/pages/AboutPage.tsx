@@ -111,7 +111,14 @@ export function AboutPage() {
               >
                 Mittelfranken
               </Link>
-              .
+              . Als{' '}
+              <Link
+                to="/dozent"
+                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
+              >
+                Dozent
+              </Link>{' '}
+              unterrichte ich Power BI, KI im Arbeitsalltag und Automatisierung.
             </motion.p>
             <motion.p
               custom={2}

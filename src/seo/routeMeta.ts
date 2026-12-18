@@ -23,6 +23,7 @@ export const KNOWN_PATHS = [
   '/blog',
   '/kontakt',
   '/ueber-uns',
+  '/dozent',
   '/impressum',
   '/datenschutz',
 ] as const
@@ -107,6 +108,11 @@ const ROUTE_META: Record<KnownPath, Omit<RouteMeta, 'indexable'>> = {
     title: `Über uns & Inhaber | ${SITE_NAME}`,
     description:
       'Christof Sörgel, SØRGEL-design: Webentwicklung, SEO und Design aus Merkendorf — für Kunden in Ansbach und Mittelfranken. Erfahrung, Arbeitsweise und Kontakt.',
+  },
+  '/dozent': {
+    title: `Dozent für Power BI und KI | Christof Sörgel | ${SITE_NAME}`,
+    description:
+      'Christof Sörgel, Data Analyst (IHK) und Product Owner für Business Intelligence, unterrichtet Power BI, KI im Arbeitsalltag und Automatisierung mit n8n. Für Bildungsträger und Firmenschulungen, in Präsenz oder live online.',
   },
   '/impressum': {
     title: `Impressum | ${SITE_NAME}`,

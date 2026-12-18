@@ -31,6 +31,7 @@ const STATIC_ROUTES = [
   { loc: '/kontakt', changefreq: 'monthly', priority: '0.8' },
   { loc: '/blog', changefreq: 'daily', priority: '0.8' },
   { loc: '/ueber-uns', changefreq: 'monthly', priority: '0.75' },
+  { loc: '/dozent', changefreq: 'monthly', priority: '0.75' },
   { loc: '/impressum', changefreq: 'yearly', priority: '0.3' },
   { loc: '/datenschutz', changefreq: 'yearly', priority: '0.3' },
 ]

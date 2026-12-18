@@ -454,6 +454,12 @@ export function Layout() {
                 Über uns
               </Link>
               <Link
+                to="/dozent"
+                className="transition hover:text-gallery-ink"
+              >
+                Dozent für Power BI &amp; KI
+              </Link>
+              <Link
                 to="/kontakt"
                 className="transition hover:text-gallery-ink"
               >
