@@ -217,6 +217,7 @@ export default defineConfig({
       prerenderScript: prerenderEntry,
       additionalPrerenderRoutes: [
         '/ueber-uns',
+        '/dozent',
         '/software',
         '/referenzen',
         '/leistungen',

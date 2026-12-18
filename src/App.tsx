@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage'
 import { ImpressumPage } from './pages/ImpressumPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { AboutPage } from './pages/AboutPage'
+import { DozentPage } from './pages/DozentPage'
 import { ReferenzenPage } from './pages/ReferenzenPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { SoftwarePage } from './pages/SoftwarePage'
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="blog/:slug" element={<BlogPostRoute />} />
           <Route path="kontakt" element={<ContactPage />} />
           <Route path="ueber-uns" element={<AboutPage />} />
+          <Route path="dozent" element={<DozentPage />} />
           <Route path="impressum" element={<ImpressumPage />} />
           <Route path="datenschutz" element={<DatenschutzPage />} />
           <Route path="*" element={<NotFoundPage />} />

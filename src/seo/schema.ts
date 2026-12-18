@@ -53,6 +53,8 @@ export function breadcrumbJsonLd(pathname: string): object | null {
     items.push({ name: 'Kontakt', url: `${SITE_ORIGIN}/kontakt` })
   } else if (path === '/ueber-uns') {
     items.push({ name: 'Über uns', url: `${SITE_ORIGIN}/ueber-uns` })
+  } else if (path === '/dozent') {
+    items.push({ name: 'Dozent', url: `${SITE_ORIGIN}/dozent` })
   } else if (path === '/impressum') {
     items.push({ name: 'Impressum', url: `${SITE_ORIGIN}/impressum` })
   } else if (path === '/datenschutz') {
