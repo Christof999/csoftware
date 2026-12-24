@@ -1,0 +1,102 @@
+{
+  "kunde": "Muster Antriebe AG",
+  "lieferant": "Beispiel Zerspanung GmbH",
+  "beschreibung": "Dreh- und Frästeile, 38 Beschäftigte",
+  "stand": "2027-01-18",
+  "frist": "2027-01-29",
+  "bereiche": [
+    { "name": "Organisation und Risiko", "bezug": "Nr. 1 und 6", "fragen": [
+      { "frage": "Gibt es eine Person, die für Informationssicherheit verantwortlich ist?", "status": "belegt", "antwort": "Ja. Die Betriebsleitung verantwortet das Thema. Die Geschäftsführung hat sie am 2. März 2026 schriftlich benannt.", "nachweise": ["N-01"] },
+      { "frage": "Liegt eine von der Geschäftsführung freigegebene Leitlinie zur Informationssicherheit vor?", "status": "teilweise", "antwort": "Teilweise. Eine IT-Nutzungsordnung gilt seit 2023. Die Leitlinie mit Zielen und Zuständigkeiten liegt als Entwurf vor.", "nachweise": ["N-02"], "massnahme": "Leitlinie fertigstellen und freigeben", "wer": "Geschäftsführung", "termin": "2027-02-26" },
+      { "frage": "Bewerten Sie Risiken für Ihre IT mindestens einmal im Jahr?", "status": "fehlt", "antwort": "Nein. Eine dokumentierte Risikobewertung gibt es noch nicht. Wir erstellen sie bis zum 31. März 2027.", "nachweise": [], "massnahme": "Risiken in einem halbtägigen Termin erfassen, bewerten und dokumentieren", "wer": "Betriebsleitung, IT-Systemhaus", "termin": "2027-03-31" },
+      { "frage": "Besitzen Sie ein ISO-27001-Zertifikat oder ein TISAX-Label?", "status": "fehlt", "antwort": "Nein. Eine Zertifizierung ist zurzeit nicht geplant. Unsere Maßnahmen beschreiben wir in diesem Bogen einzeln.", "nachweise": [], "massnahme": "Mit dem Kunden klären, ob er ein Zertifikat verlangt", "wer": "Geschäftsführung", "termin": "2027-01-29" },
+      { "frage": "Prüfen Sie regelmäßig, ob Ihre Sicherheitsmaßnahmen wirken?", "status": "teilweise", "antwort": "Teilweise. Das IT-Systemhaus kontrolliert Backups und Updates monatlich. Eine jährliche Gesamtprüfung fehlt.", "nachweise": ["N-03"], "massnahme": "Jährliche Prüfung aller Maßnahmen festlegen, erster Termin im zweiten Quartal", "wer": "Betriebsleitung", "termin": "2027-04-30" },
+      { "frage": "Haben Sie eine Cyberversicherung?", "status": "belegt", "antwort": "Ja. Der Vertrag besteht seit dem 1. Juli 2025.", "nachweise": ["N-04"] }
+    ] },
+    { "name": "Sicherheitsvorfälle", "bezug": "Nr. 2", "fragen": [
+      { "frage": "Gibt es einen schriftlichen Ablauf für Sicherheitsvorfälle?", "status": "belegt", "antwort": "Ja. Der Notfallplan beschreibt Meldeweg, Zuständigkeiten und erste Schritte. Eine Notfallkarte hängt in Büro und Fertigung.", "nachweise": ["N-05"] },
+      { "frage": "Melden Sie uns Vorfälle, die unsere Daten oder Lieferungen betreffen, innerhalb von 24 Stunden?", "status": "teilweise", "antwort": "Teilweise. Wir melden solche Vorfälle per Telefon und E-Mail. Die Frist von 24 Stunden und Ihre Kontaktperson ergänzen wir im Notfallplan.", "nachweise": ["N-05"], "massnahme": "Meldefrist und Kontaktperson des Kunden in den Notfallplan aufnehmen", "wer": "Betriebsleitung", "termin": "2027-01-29" },
+      { "frage": "Gab es in den letzten 24 Monaten einen Sicherheitsvorfall mit Folgen für Kunden?", "status": "belegt", "antwort": "Nein. Geschäftsführung und IT-Systemhaus haben das am 14. Januar 2027 bestätigt.", "nachweise": ["N-06"] },
+      { "frage": "Dokumentieren Sie Sicherheitsvorfälle und werten Sie sie aus?", "status": "belegt", "antwort": "Ja. Jeder Vorfall bekommt ein Ticket mit Ursache, Dauer und Lösung.", "nachweise": ["N-07"] },
+      { "frage": "Können Sie auch außerhalb der Arbeitszeit auf Vorfälle reagieren?", "status": "fehlt", "antwort": "Nein. Der Servicevertrag mit dem IT-Systemhaus gilt montags bis freitags von 7 bis 17 Uhr.", "nachweise": [], "massnahme": "Angebot für eine Rufbereitschaft einholen und entscheiden", "wer": "Geschäftsführung", "termin": "2027-02-26" }
+    ] },
+    { "name": "Backup und Notfall", "bezug": "Nr. 3", "fragen": [
+      { "frage": "Sichern Sie alle geschäftskritischen Systeme regelmäßig?", "status": "belegt", "antwort": "Ja. Wir sichern ERP-System, Dateiserver und CNC-Programme täglich.", "nachweise": ["N-08"] },
+      { "frage": "Bewahren Sie eine Sicherung offline oder unveränderbar auf?", "status": "belegt", "antwort": "Ja. Jede Woche geht eine Kopie auf eine Festplatte, die danach vom Netz getrennt im Tresor liegt.", "nachweise": ["N-09"] },
+      { "frage": "Testen Sie die Wiederherstellung mindestens einmal im Jahr?", "status": "teilweise", "antwort": "Teilweise. Einzelne Dateien haben wir 2026 mehrfach wiederhergestellt. Ein vollständiger Test des ERP-Systems steht aus.", "nachweise": ["N-08"], "massnahme": "ERP-System vollständig auf einem Testserver wiederherstellen und Dauer messen", "wer": "IT-Systemhaus", "termin": "2027-02-26" },
+      { "frage": "Gibt es einen Notfallplan für den Ausfall der IT?", "status": "belegt", "antwort": "Ja. Der Plan nennt die Reihenfolge für den Wiederanlauf und die Handarbeit bis dahin.", "nachweise": ["N-05"] },
+      { "frage": "Wie lange dauert es, bis Sie nach einem Totalausfall wieder liefern?", "status": "teilweise", "antwort": "Geschätzt drei Arbeitstage. Ein Test hat diesen Wert noch nicht bestätigt.", "nachweise": ["N-05"], "massnahme": "Wert nach dem Wiederherstellungstest anpassen", "wer": "IT-Systemhaus", "termin": "2027-03-12" },
+      { "frage": "Üben Sie den Notfallplan?", "status": "fehlt", "antwort": "Nein. Eine erste Übung ist für April 2027 geplant.", "nachweise": [], "massnahme": "Zweistündiges Planspiel „ERP-System fällt aus“ durchführen", "wer": "Betriebsleitung", "termin": "2027-04-30" }
+    ] },
+    { "name": "Lieferkette", "bezug": "Nr. 4", "fragen": [
+      { "frage": "Führen Sie eine Liste Ihrer IT-Dienstleister und Cloud-Anbieter?", "status": "belegt", "antwort": "Ja. Die Liste umfasst fünf Anbieter mit Zweck, Ansprechperson und Vertragsende.", "nachweise": ["N-10"] },
+      { "frage": "Haben Sie mit diesen Dienstleistern Vertraulichkeit und Datenschutz vereinbart?", "status": "belegt", "antwort": "Ja. Mit allen fünf Anbietern bestehen entsprechende Verträge.", "nachweise": ["N-11"] },
+      { "frage": "Prüfen Sie die Sicherheit Ihrer Dienstleister?", "status": "fehlt", "antwort": "Nein. Wir haben bisher keine Nachweise angefordert. Das holen wir im ersten Quartal nach.", "nachweise": [], "massnahme": "Von allen fünf Anbietern Sicherheitsnachweise anfordern und ablegen", "wer": "Einkauf", "termin": "2027-03-31" },
+      { "frage": "Geben Sie Zeichnungen oder Daten von uns an Unterauftragnehmer weiter?", "status": "belegt", "antwort": "Ja, an eine Härterei und einen Beschichter. Beide haben eine Vertraulichkeitsvereinbarung unterschrieben.", "nachweise": ["N-12"] }
+    ] },
+    { "name": "Updates und Schwachstellen", "bezug": "Nr. 5 und 9", "fragen": [
+      { "frage": "Spielen Sie Sicherheitsupdates zeitnah ein?", "status": "belegt", "antwort": "Ja. Büro-PCs und Server erhalten kritische Updates innerhalb von 14 Tagen.", "nachweise": ["N-03"] },
+      { "frage": "Betreiben Sie Systeme, für die es keine Sicherheitsupdates mehr gibt?", "status": "teilweise", "antwort": "Ja, zwei Maschinensteuerungen mit Windows 7. Sie haben keinen Internetzugang. Die Trennung vom Büronetz folgt bis Ende April.", "nachweise": ["N-13"], "massnahme": "Maschinennetz vom Büronetz trennen", "wer": "IT-Systemhaus", "termin": "2027-04-30" },
+      { "frage": "Gibt es ein Verzeichnis aller IT-Geräte und Programme?", "status": "belegt", "antwort": "Ja. Das IT-Systemhaus pflegt die Liste, letzter Stand ist der 11. Januar 2027.", "nachweise": ["N-13"] },
+      { "frage": "Erfahren Sie zeitnah von neuen Schwachstellen?", "status": "belegt", "antwort": "Ja. Das IT-Systemhaus wertet Meldungen der Hersteller und des BSI aus und informiert uns per Ticket.", "nachweise": ["N-03", "N-07"] },
+      { "frage": "Lassen Sie Ihre Systeme auf Schwachstellen prüfen?", "status": "fehlt", "antwort": "Nein. Wir beauftragen einen ersten Schwachstellenscan bis Ende März 2027.", "nachweise": [], "massnahme": "Externen Schwachstellenscan beauftragen", "wer": "IT-Systemhaus", "termin": "2027-03-31" },
+      { "frage": "Liefern Sie uns Software oder vernetzte Produkte?", "status": "belegt", "antwort": "Nein. Wir liefern Dreh- und Frästeile ohne Elektronik und Software.", "nachweise": ["N-14"] }
+    ] },
+    { "name": "Schulung", "bezug": "Nr. 7", "fragen": [
+      { "frage": "Schulen Sie Ihre Beschäftigten zur IT-Sicherheit?", "status": "teilweise", "antwort": "Teilweise. 31 von 38 Beschäftigten haben die Schulung 2026 abgeschlossen. Sieben holen sie bis Ende Februar nach.", "nachweise": ["N-15"], "massnahme": "Schulung für sieben Beschäftigte nachholen", "wer": "Personal", "termin": "2027-02-26" },
+      { "frage": "Weisen Sie neue Beschäftigte vor dem ersten Zugriff ein?", "status": "belegt", "antwort": "Ja. Die Einweisung ist Teil der Einarbeitung und wird unterschrieben.", "nachweise": ["N-16"] },
+      { "frage": "Wissen Ihre Beschäftigten, wem sie verdächtige E-Mails melden?", "status": "belegt", "antwort": "Ja. Der Meldeweg steht auf der Notfallkarte und ist Teil der Schulung.", "nachweise": ["N-05", "N-15"] },
+      { "frage": "Nimmt die Geschäftsführung selbst an Schulungen teil?", "status": "belegt", "antwort": "Ja, zuletzt am 12. Mai 2026.", "nachweise": ["N-15"] }
+    ] },
+    { "name": "Verschlüsselung", "bezug": "Nr. 8", "fragen": [
+      { "frage": "Verschlüsseln Sie Notebooks und mobile Datenträger?", "status": "teilweise", "antwort": "Teilweise. Alle neun Notebooks sind verschlüsselt. Für USB-Sticks fehlt eine Regel.", "nachweise": ["N-13"], "massnahme": "Private USB-Sticks sperren und verschlüsselte Sticks ausgeben", "wer": "IT-Systemhaus", "termin": "2027-02-26" },
+      { "frage": "Übertragen Sie unsere Daten verschlüsselt?", "status": "belegt", "antwort": "Ja. Zeichnungen laufen über Ihr Kundenportal. Unser Mailserver nutzt Transportverschlüsselung (TLS).", "nachweise": ["N-17"] },
+      { "frage": "Können Sie vertrauliche Dateien verschlüsselt per E-Mail senden?", "status": "belegt", "antwort": "Ja, als verschlüsseltes Archiv (AES-256). Das Passwort geben wir telefonisch durch.", "nachweise": ["N-18"] },
+      { "frage": "Haben Sie festgelegt, welche Verschlüsselung Sie einsetzen?", "status": "fehlt", "antwort": "Nein. Eine schriftliche Vorgabe fehlt. Wir nehmen sie in die neue Leitlinie auf.", "nachweise": [], "massnahme": "Vorgaben zur Verschlüsselung in die Leitlinie aufnehmen", "wer": "Betriebsleitung, IT-Systemhaus", "termin": "2027-02-26" }
+    ] },
+    { "name": "Zugriff und Personal", "bezug": "Nr. 9", "fragen": [
+      { "frage": "Hat jede Person ein eigenes Benutzerkonto?", "status": "teilweise", "antwort": "Teilweise. Im Büro ja. An zwei Maschinen teilen sich die Schichten ein Konto.", "nachweise": ["N-19"], "massnahme": "Persönliche Anmeldung an beiden Maschinen einrichten oder Ausnahme begründen", "wer": "IT-Systemhaus", "termin": "2027-04-30" },
+      { "frage": "Vergeben Sie Zugriffsrechte nach Aufgabe?", "status": "belegt", "antwort": "Ja. Eine Rechtematrix legt fest, welche Rolle auf welche Ordner und Programme zugreift.", "nachweise": ["N-19"] },
+      { "frage": "Sperren Sie Konten am Tag des Austritts?", "status": "belegt", "antwort": "Ja. Die Personalabteilung meldet den Austritt, das IT-Systemhaus sperrt das Konto am selben Tag.", "nachweise": ["N-20"] },
+      { "frage": "Prüfen Sie Zugriffsrechte mindestens einmal im Jahr?", "status": "belegt", "antwort": "Ja, zuletzt am 9. November 2026.", "nachweise": ["N-19"] },
+      { "frage": "Trennen Sie Administratorkonten von normalen Konten?", "status": "belegt", "antwort": "Ja. Administratorrechte haben nur zwei eigene Konten des IT-Systemhauses und ein Notfallkonto im Tresor.", "nachweise": ["N-19"] },
+      { "frage": "Schützen Sie Serverraum und Fertigung vor unbefugtem Zutritt?", "status": "belegt", "antwort": "Ja. Vier Personen haben einen Schlüssel zum Serverraum. Besucher tragen sich ein und werden begleitet.", "nachweise": ["N-21"] },
+      { "frage": "Haben Ihre Beschäftigten eine Vertraulichkeitserklärung unterschrieben?", "status": "belegt", "antwort": "Ja, alle 38. Die Erklärung ist Teil des Arbeitsvertrags.", "nachweise": ["N-22"] }
+    ] },
+    { "name": "Anmeldung und Netzwerk", "bezug": "Nr. 10", "fragen": [
+      { "frage": "Schützen Sie Fernzugriffe mit einem zweiten Faktor?", "status": "belegt", "antwort": "Ja. Der VPN-Zugang verlangt zusätzlich zum Passwort eine Bestätigung per App.", "nachweise": ["N-23"] },
+      { "frage": "Schützen Sie E-Mail-Konten mit einem zweiten Faktor?", "status": "belegt", "antwort": "Ja, seit dem 1. September 2026 für alle Konten.", "nachweise": ["N-23"] },
+      { "frage": "Gibt es Vorgaben für Passwörter?", "status": "belegt", "antwort": "Ja. Mindestens zwölf Zeichen, technisch erzwungen.", "nachweise": ["N-24"] },
+      { "frage": "Nutzen Sie Virenschutz auf allen Arbeitsplätzen und Servern?", "status": "teilweise", "antwort": "Teilweise. Alle Büro-PCs und Server sind zentral geschützt. Die beiden Maschinensteuerungen aus Frage 23 haben keinen Virenschutz.", "nachweise": ["N-03", "N-13"], "massnahme": "Steuerungen über die Netztrennung aus Frage 23 absichern und Ausnahme dokumentieren", "wer": "IT-Systemhaus", "termin": "2027-04-30" },
+      { "frage": "Schützt eine gewartete Firewall Ihr Netzwerk?", "status": "belegt", "antwort": "Ja. Das IT-Systemhaus wartet sie, der Supportvertrag läuft bis Dezember 2028.", "nachweise": ["N-25"] },
+      { "frage": "Können Sie im Notfall ohne Ihre eigene IT kommunizieren?", "status": "belegt", "antwort": "Ja. Eine Telefonliste liegt auf Papier vor, dazu gibt es zwei Notfallhandys.", "nachweise": ["N-05"] }
+    ] }
+  ],
+  "nachweise": {
+    "N-01": ["Benennung der verantwortlichen Person", "2026-03-02", "Betriebsleitung"],
+    "N-02": ["IT-Nutzungsordnung und Entwurf der Leitlinie", "2027-01-12", "Betriebsleitung"],
+    "N-03": ["Monatsbericht des IT-Systemhauses, Dezember 2026", "2027-01-05", "IT-Systemhaus"],
+    "N-04": ["Versicherungsbestätigung", "2026-07-01", "Geschäftsführung"],
+    "N-05": ["Notfallplan mit Notfallkarte und Telefonliste", "2026-10-06", "Betriebsleitung"],
+    "N-06": ["Bestätigung zu Sicherheitsvorfällen", "2027-01-14", "Geschäftsführung"],
+    "N-07": ["Auszug aus dem Ticketsystem 2026", "2027-01-11", "IT-Systemhaus"],
+    "N-08": ["Backup-Protokoll, Dezember 2026", "2027-01-04", "IT-Systemhaus"],
+    "N-09": ["Backup-Konzept", "2026-04-20", "IT-Systemhaus"],
+    "N-10": ["Liste der IT-Dienstleister", "2026-12-03", "Einkauf"],
+    "N-11": ["Verträge zu Vertraulichkeit und Auftragsverarbeitung", "2026-12-03", "Einkauf"],
+    "N-12": ["Vertraulichkeitsvereinbarungen Härterei und Beschichter", "2026-02-17", "Einkauf"],
+    "N-13": ["Geräte- und Softwareliste", "2027-01-11", "IT-Systemhaus"],
+    "N-14": ["Produktübersicht", "2026-05-08", "Vertrieb"],
+    "N-15": ["Teilnahmeliste der Schulung 2026", "2026-12-15", "Personal"],
+    "N-16": ["Einarbeitungsliste mit Unterschrift, geschwärzt", "2026-09-01", "Personal"],
+    "N-17": ["Prüfprotokoll zur Mailverschlüsselung", "2027-01-13", "IT-Systemhaus"],
+    "N-18": ["Arbeitsanweisung Dateiversand", "2026-06-22", "Betriebsleitung"],
+    "N-19": ["Rechtematrix und Kontenliste, geprüft", "2026-11-09", "IT-Systemhaus"],
+    "N-20": ["Checkliste Austritt", "2026-03-16", "Personal"],
+    "N-21": ["Schlüsselliste und Besucherregelung", "2026-08-24", "Betriebsleitung"],
+    "N-22": ["Vorlage der Vertraulichkeitserklärung und Bestätigung", "2026-12-15", "Personal"],
+    "N-23": ["Bildschirmfoto der Anmelderegeln", "2027-01-13", "IT-Systemhaus"],
+    "N-24": ["Passwortrichtlinie", "2026-04-20", "IT-Systemhaus"],
+    "N-25": ["Wartungsvertrag Firewall", "2025-12-10", "IT-Systemhaus"]
+  }
+}

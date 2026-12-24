@@ -122,6 +122,12 @@ export function DatenschutzPage() {
               Lübeck) übertragen und dort gespeichert.
             </p>
             <p className="mt-4">
+              Auf der Seite „IT-Sicherheitsfragebogen“ fragen wir nur Firma und
+              E-Mail-Adresse ab. Wenn Sie dort einen Fragebogen auswählen,
+              erhalten wir die Datei als Anhang derselben E-Mail und nutzen sie,
+              um Umfang und Preis zu schätzen.
+            </p>
+            <p className="mt-4">
               Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung oder
               Erfüllung eines Vertrags) sowie Art. 6 Abs. 1 lit. f DSGVO
               (Beantwortung nicht vertragsbezogener Anfragen).

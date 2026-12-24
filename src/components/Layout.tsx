@@ -466,6 +466,12 @@ export function Layout() {
                 Kontakt
               </Link>
               <a
+                href="/it-sicherheitsfragebogen"
+                className="transition hover:text-gallery-ink"
+              >
+                IT-Sicherheitsfragebogen ausfüllen lassen
+              </a>
+              <a
                 href="https://vorlagen.soergel-design.de/"
                 className="transition hover:text-gallery-ink"
               >

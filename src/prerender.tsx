@@ -129,7 +129,8 @@ export async function prerender(data: { url: string }) {
     </StrictMode>,
   )
 
-  const links = parseLinks(html)
+  // Statische Seite aus public/ — als Route vorgerendert würde die 404-Seite sie überschreiben.
+  const links = parseLinks(html).filter((link) => link !== '/it-sicherheitsfragebogen')
 
   return {
     html,

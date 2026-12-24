@@ -18,7 +18,12 @@ import nodemailer from 'nodemailer'
  *                     keine Konfigurationsdetails preis (404).
  */
 
-type ServiceType = 'website' | 'webapp' | 'business_automation' | 'design_print'
+type ServiceType =
+  | 'website'
+  | 'webapp'
+  | 'business_automation'
+  | 'design_print'
+  | 'it_fragebogen'
 
 type ContactBody = {
   name?: string
@@ -32,6 +37,24 @@ type ContactBody = {
   notes?: string
   processDescription?: string
   designFocus?: string[]
+  attachment?: { filename?: string; contentBase64?: string }
+}
+
+const ATTACHMENT_EXTENSIONS = /\.(xlsx|xls|docx|doc|pdf)$/i
+/** Als Base64 bleibt die Datei damit unter dem 4,5-MB-Limit für Vercel-Requests. */
+const ATTACHMENT_MAX_BYTES = 3 * 1024 * 1024
+
+type Attachment = { filename: string; content: Buffer }
+
+/** Liefert `null`, wenn die Datei nach Typ oder Größe nicht angenommen wird. */
+function parseAttachment(
+  input: NonNullable<ContactBody['attachment']>,
+): Attachment | null {
+  const filename = sanitizeHeaderValue(String(input.filename ?? '')).slice(-150)
+  const content = Buffer.from(String(input.contentBase64 ?? ''), 'base64')
+  if (!ATTACHMENT_EXTENSIONS.test(filename)) return null
+  if (content.length === 0 || content.length > ATTACHMENT_MAX_BYTES) return null
+  return { filename, content }
 }
 
 function serviceTypeLabel(t: ServiceType): string {
@@ -44,6 +67,8 @@ function serviceTypeLabel(t: ServiceType): string {
       return 'Business-Automatisierung'
     case 'design_print':
       return 'Design & Druck'
+    case 'it_fragebogen':
+      return 'IT-Sicherheitsfragebogen'
     default:
       return t
   }
@@ -181,7 +206,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .filter((id) => allowedFocus.has(id))
     : []
 
-  const validTypes: ServiceType[] = ['website', 'webapp', 'business_automation', 'design_print']
+  const validTypes: ServiceType[] = [
+    'website',
+    'webapp',
+    'business_automation',
+    'design_print',
+    'it_fragebogen',
+  ]
   if (!validTypes.includes(serviceType)) {
     return res
       .status(400)
@@ -225,6 +256,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     })
   }
 
+  let attachment: Attachment | null = null
+  if (serviceType === 'it_fragebogen' && body.attachment) {
+    attachment = parseAttachment(body.attachment)
+    if (!attachment) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Bitte schicken Sie eine Excel-, Word- oder PDF-Datei bis 3 MB.',
+      })
+    }
+  }
+
   const jaNein = (v: boolean | undefined) =>
     v === true ? 'Ja' : v === false ? 'Nein' : '—'
 
@@ -252,6 +294,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       detailLines.push('Anmerkungen:')
       detailLines.push(notes)
     }
+  } else if (serviceType === 'it_fragebogen') {
+    detailLines.push(
+      attachment
+        ? `Bogen im Anhang: ${attachment.filename}`
+        : 'Kein Bogen mitgeschickt.',
+    )
   } else {
     detailLines.push(`Schwerpunkte: ${designFocus.join(', ')}`)
     detailLines.push(`Haben Sie bereits ein Logo? ${jaNein(hasLogo)}`)
@@ -347,6 +395,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       subject,
       text: textBody,
       html: htmlBody,
+      attachments: attachment ? [attachment] : [],
     })
     return res.status(200).json({ ok: true })
   } catch (error) {

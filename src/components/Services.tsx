@@ -833,6 +833,25 @@ export function Services() {
 
             <div>
               <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
+                IT-Sicherheitsfragebogen vom Großkunden erhalten?
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-shell-muted">
+                Größere Firmen fragen seit dem NIS2-Gesetz bei ihren Zulieferern nach
+                Zugängen, Backups und Notfallplänen. Unter dem Namen Bogenfertig füllen
+                wir diese Bögen zum Festpreis aus, für Betriebe mit 10 bis 100
+                Beschäftigten:{' '}
+                <a
+                  href="/it-sicherheitsfragebogen"
+                  className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
+                >
+                  IT-Sicherheitsfragebogen ausfüllen lassen
+                </a>
+                .
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
                 Website vs. Web-App: Wann macht was Sinn?
               </h2>
               <div className="mt-6 overflow-x-auto">

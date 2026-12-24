@@ -27,6 +27,7 @@ const STATIC_ROUTES = [
   { loc: '/webdesign-gunzenhausen', changefreq: 'monthly', priority: '0.88' },
   { loc: '/webdesign-mittelfranken', changefreq: 'monthly', priority: '0.88' },
   { loc: '/software', changefreq: 'monthly', priority: '0.9' },
+  { loc: '/it-sicherheitsfragebogen', changefreq: 'monthly', priority: '0.9' },
   { loc: '/referenzen', changefreq: 'monthly', priority: '0.85' },
   { loc: '/kontakt', changefreq: 'monthly', priority: '0.8' },
   { loc: '/blog', changefreq: 'daily', priority: '0.8' },

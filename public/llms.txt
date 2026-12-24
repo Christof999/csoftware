@@ -11,6 +11,7 @@ Webdesign Ansbach: /webdesign-ansbach
 Webdesign Merkendorf: /webdesign-merkendorf
 Website erstellen lassen Mittelfranken: /webdesign-mittelfranken
 Software (eigene Programme: Zeiterfassung, Auftrag & Rechnung, KI-Posteingang): /software
+IT-Sicherheitsfragebogen ausfüllen lassen (Bogenfertig: Festpreis ab 490 €, für Zulieferer mit 10 bis 100 Beschäftigten): /it-sicherheitsfragebogen
 Referenzen (umgesetzte Websites): /referenzen
 Blog: /blog
 Kontakt: /kontakt
