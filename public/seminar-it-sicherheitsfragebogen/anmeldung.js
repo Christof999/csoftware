@@ -7,6 +7,16 @@ function melde(text) {
   rueckmeldung.hidden = false;
 }
 
+for (const termin of formular.querySelectorAll('[data-beginn]')) {
+  if (new Date(termin.dataset.beginn) < new Date()) termin.closest('label').remove();
+}
+const naechster = formular.querySelector('[data-beginn]');
+if (naechster) naechster.checked = true;
+else {
+  knopf.disabled = true;
+  melde('Beide Termine sind vorbei. Schreiben Sie uns an info@soergel-design.de, wenn Sie an einem neuen Termin teilnehmen möchten.');
+}
+
 formular.addEventListener('submit', async (e) => {
   e.preventDefault();
   const daten = new FormData(formular);

@@ -193,6 +193,9 @@ summary:hover::after { transform: scale(1.14); }
 details p { max-width: 36em; padding: 0 50px 26px 0; font-size: 20px; }
 
 /* Request */
+.abschluss { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 88px); align-items: end; padding: clamp(88px, 13vh, 140px) var(--pad); }
+.abschluss p { max-width: 24em; margin-bottom: 26px; font-size: clamp(19px, 1.5vw, 24px); line-height: 1.4; }
+
 .check { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 116px var(--pad) 80px; overflow: hidden; }
 .check > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
 .check form { position: relative; display: grid; gap: 22px; width: min(43vw, 690px); }
@@ -241,11 +244,12 @@ details p { max-width: 36em; padding: 0 50px 26px 0; font-size: 20px; }
   .thema > div { right: var(--pad); max-width: none; bottom: 30px; }
   .thema h2 { font-size: 15.6vw; }
   .thema p { margin-top: 14px; }
-  .muster-brett { grid-template: none; }
+  .muster-brett, .muster-brett > div { grid-template: none / minmax(0, 1fr); }
   .muster-brett > .knopf { justify-self: stretch; }
   .antwort-karte { grid-area: auto; }
-  .rechner, .regel > div, .fragen, .felder { grid-template-columns: minmax(0, 1fr); }
-  .filter { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .rechner, .regel > div, .fragen, .abschluss, .felder { grid-template-columns: minmax(0, 1fr); }
+  .filter { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter button { padding-inline: clamp(8px, 3.4vw, 18px); }
   .antwort-karte { min-height: 600px; }
   .antwort-karte dl div { grid-template-columns: minmax(0, 1fr); }
   .ablauf li { grid-template-columns: 54px minmax(0, 1fr); }
