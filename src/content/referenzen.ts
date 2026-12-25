@@ -83,7 +83,7 @@ export const REFERENZEN: Referenz[] = [
     id: 'werkbank',
     n: '04',
     name: 'Werkbank',
-    url: 'https://werkbank.info',
+    url: 'https://werkbank.info/de',
     host: 'werkbank.info',
     location: 'Handwerkersoftware, Produkt-Landingpage',
     tags: ['Landingpage', 'Software-Produkt', 'Interaktive Demo'],

@@ -158,10 +158,12 @@ export const seoPosts = [
 <li><strong>XRechnung</strong> — XML, vor allem öffentliche Auftraggeber, oft über Leitweg-ID</li>
 <li><strong>ZUGFeRD / Factur-X</strong> — PDF, in dem das XML steckt; der Mensch sieht die Rechnung, die Maschine liest denselben Satz</li>
 </ul>
+<p>Welches Format zu welchem Auftraggeber passt, lest ihr im Ratgeber unserer Handwerkersoftware Werkbank: <a href="https://werkbank.info/de/blog/zugferd-oder-xrechnung-im-handwerk">ZUGFeRD oder XRechnung im Handwerk</a>.</p>
 
 <h2>Welche Felder der Beleg tragen muss</h2>
 <p>Unabhängig vom Format fallen Betriebe über dieselben Lücken: fehlende Leitweg-ID bei der Kommune, falsche Steuernummer, Positionen ohne Einheit, Skonto als Freitext statt als strukturierte Kondition, eine Rechnungsnummer, die schon einmal vergeben war. Das sind keine Layout-Probleme. Das sind Stammdaten- und Nummernkreis-Probleme.</p>
 <p>In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> entstehen Belege auseinander. Dieselbe Position, die im Angebot stand, steht in der Rechnung — mit Steuersatz, Menge, Artikel. Genau diese Kontinuität braucht eine E-Rechnung. Ein extra „E-Rechnungs-Button“ auf einem isolierten PDF heilt das nicht.</p>
+<p>Zwei Fälle brauchen zusätzliche Angaben: <a href="https://werkbank.info/de/blog/e-rechnung-bauleistungen-paragraph-13b-ustg">Bauleistungen nach § 13b UStG</a> und <a href="https://werkbank.info/de/blog/e-rechnung-abschlagsrechnung-schlussrechnung-aufmass">Abschlags- und Schlussrechnungen</a>. Beide beschreiben wir bei Werkbank mit Checkliste.</p>
 
 <h2>Empfang: wo die meisten Büros hängen bleiben</h2>
 <p>Lieferanten schicken XRechnung an info@, ZUGFeRD an buchhaltung@ und ein Foto vom Kassenbon an das Handy. Der <a href="/blog/ki-posteingang-lieferantenrechnungen">Posteingang</a> muss XML, PDF-mit-XML und Foto unterscheiden. Wo strukturierte Daten da sind, werden sie übernommen. Wo nur ein Bild da ist, bleiben Felder leer — raten darf die Auswertung nicht, sonst landet ein falscher Betrag in der Buchhaltung.</p>
@@ -258,6 +260,7 @@ export const seoPosts = [
 <li>Teilrechnungen, die das Soll nicht fortschreiben, Schlussrechnung als Überraschung</li>
 </ul>
 <p>Der ausführliche Weg durch das Programm steht unter <a href="/blog/auftrag-rechnung-soll-ist-nachkalkulation">Auftrag &amp; Rechnung: Soll gegen Ist</a>. Hier zählt der Zeitpunkt: Nachkalkulation ist ein Schritt <em>in</em> der Abrechnung, kein Projekt danach.</p>
+<p>Den Stundensatz im Soll rechnen wir im Ratgeber unserer Handwerkersoftware Werkbank an einem Beispiel vor: <a href="https://werkbank.info/de/blog/stundenverrechnungssatz-produktive-stunden">Stundenverrechnungssatz und produktive Stunden</a>.</p>
 <blockquote>Die Frage ist nicht, ob nachkalkuliert wird. Die Frage ist, ob das noch rechtzeitig passiert, um den Beleg zu ändern — oder erst in der Auswertung des Vorjahres.</blockquote>
 
 <h2>GAEB und Leistungsverzeichnis</h2>
@@ -287,6 +290,7 @@ export const seoPosts = [
 <h2>Skonto in der Liste, nicht im Kopf</h2>
 <p>Eine Liste, die nach Fälligkeit und Skonto sortiert, ersetzt das „ich guck später nochmal ins Postfach“. Wer 2 % in zehn Tagen liegen lässt, finanziert den Lieferanten. Das ist kein KI-Feature. Das ist eine Spalte, die sichtbar ist.</p>
 <blockquote>Rechnungen werden nicht mehr abgetippt, sondern geprüft. Skontofristen stehen in der Liste, statt ungelesen zu verfallen.</blockquote>
+<p>Wie ihr eine E-Rechnung technisch und fachlich prüft und danach ablegt, lest ihr im Ratgeber unserer Handwerkersoftware Werkbank: <a href="https://werkbank.info/de/blog/e-rechnung-pruefen-und-gobd-konform-archivieren">E-Rechnung prüfen und GoBD-konform archivieren</a>.</p>
 <p>E-Rechnung als XML gehört in denselben Eingang — <a href="/blog/e-rechnung-handwerk-xrechnung-zugferd">XRechnung und ZUGFeRD</a>. <a href="/kontakt">Posteingang anschauen</a>.</p>
 `.trim(),
   },
@@ -339,6 +343,7 @@ export const seoPosts = [
 </ul>
 <p>Die <a href="/software#zeiterfassung">Zeiterfassung</a> setzt Pausen nach Gesetz und glättet auf das Raster. Im <a href="/blog/datev-nachweis-taegliche-arbeitszeit-handwerk">DATEV-Nachweis</a> stecken sie in der Tagessumme. Wer den Zettel abschafft, muss genau das mitnehmen — sonst ist die digitale Stunde ungenauer als der Papierzettel.</p>
 <blockquote>Eine Pause, die nur im Kopf des Poliers existiert, existiert für das Gesetz nicht. Eine Pause, die die App „schönrechnet“, auch nicht.</blockquote>
+<p>Drei Fälle zum Durchspielen im Team findet ihr im Ratgeber unserer Handwerkersoftware Werkbank: <a href="https://werkbank.info/de/blog/pausen-in-der-zeiterfassung-richtig-abbilden">Pausen in der Zeiterfassung richtig abbilden</a>.</p>
 <p>Mehr zum Stempel auf der Baustelle: <a href="/blog/zeiterfassung-handwerk-baustelle-datev">Stempeln aufs Projekt</a>. <a href="/kontakt">Regelwerk am Betrieb prüfen</a>.</p>
 `.trim(),
   },
