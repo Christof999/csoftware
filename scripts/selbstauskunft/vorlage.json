@@ -1,0 +1,31 @@
+{
+ "abschnitte": [
+  {"name": "Firma", "art": "text", "zeilen": ["Firmenname und Rechtsform", "Anschrift", "Weitere Standorte", "Gründungsjahr", "Registergericht und Handelsregisternummer", "Umsatzsteuer-Identifikationsnummer", "Website", "Zugehörigkeit zu einer Unternehmensgruppe"]},
+  {"name": "Ansprechpersonen", "art": "text", "zeilen": ["Geschäftsführung", "Vertrieb und Aufträge", "Qualität", "IT-Sicherheit", "Buchhaltung", "Notfallkontakt außerhalb der Geschäftszeiten"]},
+  {"name": "Zahlen und Versicherungen", "art": "text", "zeilen": ["Zahl der Beschäftigten", "Jahresumsatz der letzten drei Jahre", "Bankverbindung", "Betriebs- und Produkthaftpflicht: Versicherer und Deckungssumme", "Rückrufkosten: Versicherer und Deckungssumme", "Cyberversicherung: Versicherer und Deckungssumme"]},
+  {"name": "Leistungen und Kapazität", "art": "text", "zeilen": ["Produkte und Leistungen", "Wichtigste Maschinen und Verfahren", "Schichten und freie Kapazität", "Übliche Lieferzeit", "Arbeiten, die andere Firmen für Sie ausführen", "Datenaustausch: EDI, Portale, CAD-Formate", "Referenzen"]},
+  {"name": "Zertifikate", "art": "zertifikat", "zeilen": ["Qualität: ISO 9001", "Qualität Automobil: IATF 16949", "Umwelt: ISO 14001", "Arbeitsschutz: ISO 45001", "Energie: ISO 50001", "Informationssicherheit: ISO 27001", "Informationssicherheit Automobil: TISAX", "Weitere Zertifikate und Zulassungen"]},
+  {"name": "Qualität", "art": "frage", "zeilen": ["Prüfen Sie eingehendes Material und halten Sie das Ergebnis fest?", "Prüfen Sie während der Fertigung nach einem festgelegten Plan?", "Lassen Sie Ihre Prüfmittel regelmäßig kalibrieren?", "Können Sie ein geliefertes Teil bis zur Materialcharge zurückverfolgen?", "Sperren und kennzeichnen Sie fehlerhafte Teile?", "Bearbeiten Sie Reklamationen mit Ursache, Maßnahme und Termin?", "Dürfen Kunden Ihren Betrieb nach Absprache auditieren?"]},
+  {"name": "Umwelt, Arbeitsschutz und Lieferkette", "art": "frage", "zeilen": ["Führen Sie ein Verzeichnis Ihrer Gefahrstoffe?", "Halten Sie für Ihre Produkte die Vorgaben von REACH und RoHS ein?", "Liegt für jeden Arbeitsplatz eine Gefährdungsbeurteilung vor?", "Unterweisen Sie Ihre Beschäftigten jährlich im Arbeitsschutz?", "Schließen Sie Kinderarbeit und Zwangsarbeit in Ihrem Betrieb aus?", "Verlangen Sie das auch von Ihren eigenen Lieferanten?", "Prüfen Sie Geschäftspartner gegen die Sanktionslisten der EU?"]},
+  {"name": "IT-Sicherheit", "art": "it", "zeilen": [
+   ["Regeln und Zuständigkeit", "Gibt es schriftliche Regeln für den Umgang mit IT und Daten?", "IT-Richtlinie mit Datum und Freigabe"],
+   ["Regeln und Zuständigkeit", "Ist eine Person für IT-Sicherheit benannt?", "Name, Aufgabe und Vertretung"],
+   ["Regeln und Zuständigkeit", "Bewerten Sie Ihre IT-Risiken mindestens einmal im Jahr?", "Risikoliste mit Datum"],
+   ["Menschen", "Schulen Sie Ihre Beschäftigten mindestens einmal im Jahr zur IT-Sicherheit?", "Teilnahmeliste mit Thema und Datum"],
+   ["Menschen", "Haben alle Beschäftigten eine Vertraulichkeitserklärung unterschrieben?", "Muster der Erklärung"],
+   ["Zugänge", "Hat jede Person nur die Zugriffsrechte, die sie für ihre Arbeit braucht?", "Rechteliste oder Export aus der Benutzerverwaltung"],
+   ["Zugänge", "Sperren Sie Zugänge am letzten Arbeitstag?", "Checkliste für den Austritt"],
+   ["Zugänge", "Schützen Sie Fernzugriffe und E-Mail-Konten mit einem zweiten Faktor?", "Bildschirmfoto der Einstellung"],
+   ["Zugänge", "Ist der Zutritt zu Büro und Serverraum geregelt?", "Schlüsselliste oder Zutrittsplan"],
+   ["Technik", "Läuft auf allen Rechnern und Servern ein aktueller Schutz vor Schadsoftware?", "Übersicht aus der Verwaltungskonsole"],
+   ["Technik", "Spielen Sie Sicherheitsupdates nach einem festen Zeitplan ein?", "Updatebericht des IT-Betreuers"],
+   ["Technik", "Trennt eine Firewall Ihr Netz vom Internet?", "Modell und Datum der letzten Prüfung"],
+   ["Technik", "Sind Notebooks und mobile Datenträger verschlüsselt?", "Geräteliste mit Status"],
+   ["Daten und Ausfall", "Sichern Sie wichtige Daten täglich und bewahren Sie eine Kopie getrennt vom Netz auf?", "Sicherungsprotokoll"],
+   ["Daten und Ausfall", "Haben Sie in den letzten zwölf Monaten eine Rücksicherung getestet?", "Testprotokoll mit Datum und Ergebnis"],
+   ["Daten und Ausfall", "Gibt es einen Notfallplan für den Ausfall der IT?", "Plan mit Telefonnummern und Reihenfolge"],
+   ["Vorfälle und Partner", "Informieren Sie betroffene Kunden nach einem Sicherheitsvorfall?", "Meldeweg mit Frist und Ansprechperson"],
+   ["Vorfälle und Partner", "Sind IT-Dienstleister vertraglich zu Sicherheit und Vertraulichkeit verpflichtet?", "Vertrag oder Vereinbarung"]
+  ]}
+ ]
+}

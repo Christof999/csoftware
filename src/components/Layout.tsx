@@ -472,6 +472,12 @@ export function Layout() {
                 IT-Sicherheitsfragebogen ausfüllen lassen
               </a>
               <a
+                href="/lieferantenselbstauskunft-vorlage"
+                className="transition hover:text-gallery-ink"
+              >
+                Vorlage Lieferantenselbstauskunft
+              </a>
+              <a
                 href="https://vorlagen.soergel-design.de/"
                 className="transition hover:text-gallery-ink"
               >
