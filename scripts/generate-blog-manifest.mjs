@@ -29,6 +29,7 @@ const STATIC_ROUTES = [
   { loc: '/software', changefreq: 'monthly', priority: '0.9' },
   { loc: '/it-sicherheitsfragebogen', changefreq: 'monthly', priority: '0.9' },
   { loc: '/lieferantenselbstauskunft-vorlage', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/seminar-it-sicherheitsfragebogen', changefreq: 'weekly', priority: '0.7' },
   { loc: '/referenzen', changefreq: 'monthly', priority: '0.85' },
   { loc: '/kontakt', changefreq: 'monthly', priority: '0.8' },
   { loc: '/blog', changefreq: 'daily', priority: '0.8' },

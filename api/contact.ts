@@ -24,6 +24,7 @@ type ServiceType =
   | 'business_automation'
   | 'design_print'
   | 'it_fragebogen'
+  | 'seminar'
 
 type ContactBody = {
   name?: string
@@ -69,6 +70,8 @@ function serviceTypeLabel(t: ServiceType): string {
       return 'Design & Druck'
     case 'it_fragebogen':
       return 'IT-Sicherheitsfragebogen'
+    case 'seminar':
+      return 'Anmeldung Online-Seminar'
     default:
       return t
   }
@@ -212,6 +215,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     'business_automation',
     'design_print',
     'it_fragebogen',
+    'seminar',
   ]
   if (!validTypes.includes(serviceType)) {
     return res
@@ -254,6 +258,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ok: false,
       error: 'Bitte beschreiben Sie Ihr Anliegen (Prozess bzw. Automatisierung).',
     })
+  }
+
+  if (serviceType === 'seminar' && !notes) {
+    return res
+      .status(400)
+      .json({ ok: false, error: 'Bitte wählen Sie einen Termin.' })
   }
 
   let attachment: Attachment | null = null
@@ -300,6 +310,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ? `Bogen im Anhang: ${attachment.filename}`
         : 'Kein Bogen mitgeschickt.',
     )
+  } else if (serviceType === 'seminar') {
+    detailLines.push(`Termin: ${notes}`)
   } else {
     detailLines.push(`Schwerpunkte: ${designFocus.join(', ')}`)
     detailLines.push(`Haben Sie bereits ein Logo? ${jaNein(hasLogo)}`)

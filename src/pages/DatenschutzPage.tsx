@@ -128,6 +128,13 @@ export function DatenschutzPage() {
               um Umfang und Preis zu schätzen.
             </p>
             <p className="mt-4">
+              Melden Sie sich zu einem Online-Seminar an, verarbeiten wir Name,
+              E-Mail-Adresse, Termin und, falls angegeben, Ihre Firma. Wir
+              nutzen die Daten nur für die Organisation des Seminars und löschen
+              sie spätestens vier Wochen danach. Den Anbieter des Videoraums
+              nennen wir Ihnen in der Einladung.
+            </p>
+            <p className="mt-4">
               Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung oder
               Erfüllung eines Vertrags) sowie Art. 6 Abs. 1 lit. f DSGVO
               (Beantwortung nicht vertragsbezogener Anfragen).

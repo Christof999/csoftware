@@ -13,6 +13,7 @@ Website erstellen lassen Mittelfranken: /webdesign-mittelfranken
 Software (eigene Programme: Zeiterfassung, Auftrag & Rechnung, KI-Posteingang): /software
 IT-Sicherheitsfragebogen ausfüllen lassen (Bogenfertig: Festpreis ab 490 €, für Zulieferer mit 10 bis 100 Beschäftigten): /it-sicherheitsfragebogen
 Vorlage für die Lieferantenselbstauskunft (Excel und Word, kostenlos, dazu eine Auswertung öffentlicher Lieferantenbögen zur IT-Sicherheit): /lieferantenselbstauskunft-vorlage
+Kostenloses Online-Seminar „So beantworten Sie den IT-Fragebogen Ihres Kunden“ (28. Januar und 18. Februar 2027, 10 Uhr, mit Anmeldung): /seminar-it-sicherheitsfragebogen
 Referenzen (umgesetzte Websites): /referenzen
 Blog: /blog
 Kontakt: /kontakt

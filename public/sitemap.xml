@@ -46,6 +46,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.soergel-design.de/seminar-it-sicherheitsfragebogen</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.soergel-design.de/referenzen</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
