@@ -8,4 +8,4 @@ npm run dev
 npm run build
 ```
 
-Deployment: Vercel (`vercel.json` mit SPA-Rewrites).
+Deployment: Vercel (`vercel.json`; unbekannte Adressen liefern `404.html`).

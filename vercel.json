@@ -4,12 +4,6 @@
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/app.html"
-    }
-  ],
   "redirects": [
     {
       "source": "/:path*",
@@ -20,11 +14,6 @@
         }
       ],
       "destination": "https://www.soergel-design.de/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/app.html",
-      "destination": "/",
       "permanent": true
     },
     {

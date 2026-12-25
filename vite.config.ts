@@ -113,22 +113,17 @@ function blogPrerenderDataPlugin(): Plugin {
 }
 
 /**
- * Erzeugt `dist/app.html` als SPA-Fallback (vercel.json → rewrites).
+ * Erzeugt `dist/404.html`. Vercel liefert sie mit Status 404 für jede Adresse
+ * ohne eigene Datei aus.
  *
- * Ohne diese Datei liefert Vercel für jede nicht vorgerenderte URL die
- * Startseite `index.html` aus — inklusive deren `<link rel="canonical">` auf
- * `/`. Google wertet solche Seiten dann als „Alternative Seite mit richtigem
- * kanonischem Tag“ und indexiert sie nicht. Das Shell-HTML enthält deshalb
- * weder Canonical noch Startseiten-Meta/-Inhalt; Titel, Description und
- * Canonical setzt die App zur Laufzeit.
- *
- * Bewusst **kein** noindex: Beiträge, die nach dem letzten Build in Firestore
- * erscheinen, werden über diesen Fallback ausgeliefert und müssen indexierbar
- * bleiben.
+ * Die App startet auch dort. Ein Beitrag, der nach dem letzten Build in Firestore
+ * erscheint, ist deshalb für Besucher lesbar und wird mit dem nächsten Build
+ * indexierbar. Aus demselben Grund enthält die Hülle weder Canonical noch
+ * Startseiten-Meta.
  */
-function spaFallbackShellPlugin(): Plugin {
+function notFoundShellPlugin(): Plugin {
   return {
-    name: 'spa-fallback-shell',
+    name: 'not-found-shell',
     apply: 'build',
     closeBundle: {
       sequential: true,
@@ -141,7 +136,7 @@ function spaFallbackShellPlugin(): Plugin {
         const headEnd = source.indexOf('</head>')
         const bodyStart = source.indexOf('<body')
         if (headEnd === -1 || bodyStart === -1) {
-          throw new Error('[spa-fallback-shell] Unerwartetes index.html (head/body fehlt).')
+          throw new Error('[not-found-shell] Unerwartetes index.html (head/body fehlt).')
         }
 
         // Genau die Tags entfernen, die buildPrerenderHeadElements() pro Route
@@ -162,7 +157,7 @@ function spaFallbackShellPlugin(): Plugin {
         const rootStart = body.indexOf('<div id="root">')
         const rootEnd = body.lastIndexOf('</div>')
         if (rootStart === -1 || rootEnd <= rootStart) {
-          throw new Error('[spa-fallback-shell] #root im index.html nicht gefunden.')
+          throw new Error('[not-found-shell] #root im index.html nicht gefunden.')
         }
 
         const shell =
@@ -181,12 +176,12 @@ function spaFallbackShellPlugin(): Plugin {
         ].filter((needle) => shell.includes(needle))
         if (leftovers.length > 0) {
           throw new Error(
-            `[spa-fallback-shell] Routen-Meta im Fallback verblieben: ${leftovers.join(', ')}`,
+            `[not-found-shell] Routen-Meta in der 404-Seite verblieben: ${leftovers.join(', ')}`,
           )
         }
 
-        writeFileSync(path.join(outDir, 'app.html'), shell)
-        console.log('[spa-fallback-shell] dist/app.html geschrieben (ohne Canonical)')
+        writeFileSync(path.join(outDir, '404.html'), shell)
+        console.log('[not-found-shell] dist/404.html geschrieben')
       },
     },
   }
@@ -227,14 +222,14 @@ export default defineConfig({
         '/webdesign-gunzenhausen',
         '/webdesign-mittelfranken',
         '/blog',
-        // Jeder Beitrag als eigene statische Seite — sonst greift der
-        // SPA-Fallback und Google sieht kein beitragsspezifisches Canonical.
+        // Jeder Beitrag als eigene statische Seite — sonst
+        // antwortet Vercel mit 404.
         ...readBlogPrerenderPosts().map(
           (post) => `/blog/${encodeURIComponent(post.slug)}`,
         ),
       ],
     }),
-    spaFallbackShellPlugin(),
+    notFoundShellPlugin(),
     exitAfterProductionBuild(),
   ],
   build: {
