@@ -8,7 +8,7 @@ import {
   fieldAsIsoDate,
   fieldAsString,
   type FirestoreFields,
-} from './firestoreValue'
+} from './firestoreValue.js'
 
 export type BlogPostJson = {
   id: string

@@ -3,7 +3,7 @@ import {
   fetchBlogListFromFirestore,
   fetchBlogPostBySlugFromFirestore,
   getBlogFirestoreConfig,
-} from './lib/blogFirestore'
+} from './lib/blogFirestore.js'
 
 /** Kurz cachen — neue Beiträge sollen zeitnah sichtbar werden. */
 const LIST_CACHE = 'public, s-maxage=60, stale-while-revalidate=300'

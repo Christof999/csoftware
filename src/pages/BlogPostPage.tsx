@@ -5,6 +5,7 @@ import { BlogProse } from '../components/blog/BlogProse'
 import { fetchBlogPostFromApi } from '../lib/blogApi'
 import { formatBlogDate } from '../lib/blogPosts'
 import { getPrerenderedPost } from '../lib/blogPrerenderStore'
+import { getLocalBlogPostBySlug } from '../lib/localBlogPosts'
 import { fadeInUp, staggerContainer } from '../lib/motion'
 import { blogPostRouteMeta, canonicalUrl } from '../seo/routeMeta'
 import { blogPostBreadcrumbJsonLd, blogPostingJsonLd } from '../seo/schema'
@@ -16,12 +17,12 @@ export function BlogPostPage() {
   const { slug: slugParam } = useParams<{ slug: string }>()
   const slug = slugParam ? decodeURIComponent(slugParam) : ''
 
-  // Beim Build-Prerender liegt der Beitrag synchron vor → statisches HTML mit
-  // echtem Inhalt. Im Browser ist das immer `null`, es bleibt beim Laden per Effekt.
-  const prerendered = getPrerenderedPost(slug)
+  // Mitgelieferte Beiträge stehen sofort da; der Effekt übernimmt danach eine
+  // Firestore-Fassung, falls es zum Slug eine gibt.
+  const initialPost = getPrerenderedPost(slug) ?? getLocalBlogPostBySlug(slug)
 
-  const [post, setPost] = useState<BlogPost | null>(prerendered)
-  const [loading, setLoading] = useState(prerendered === null)
+  const [post, setPost] = useState<BlogPost | null>(initialPost)
+  const [loading, setLoading] = useState(initialPost === null)
   const [notFound, setNotFound] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -59,9 +60,10 @@ export function BlogPostPage() {
       }
     }
 
-    setLoading(true)
+    const local = getLocalBlogPostBySlug(slug)
+    setLoading(local === null)
     setNotFound(false)
-    setPost(null)
+    setPost(local)
     void load()
 
     return () => {

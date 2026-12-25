@@ -8,17 +8,18 @@ import {
 } from '../lib/blogApi'
 import { formatBlogDate } from '../lib/blogPosts'
 import { getPrerenderedList } from '../lib/blogPrerenderStore'
+import { getLocalBlogListItems } from '../lib/localBlogPosts'
 import { fadeInUp, staggerContainer } from '../lib/motion'
 import type { BlogPostListItem } from '../types/blog'
 import { SITE_NAME } from '../site'
 
 export function BlogPage() {
-  // Beim Build-Prerender steht die Liste synchron bereit, damit /blog echte
-  // Links auf /blog/:slug ausliefert (interne Verlinkung für Crawler).
-  const prerenderedPosts = getPrerenderedList()
-
-  const [posts, setPosts] = useState<BlogPostListItem[]>(prerenderedPosts ?? [])
-  const [loading, setLoading] = useState(prerenderedPosts === null)
+  // Die Liste steht synchron bereit: im Prerender für echte Links auf
+  // /blog/:slug, im Browser aus den mitgelieferten Beiträgen.
+  const [posts, setPosts] = useState<BlogPostListItem[]>(
+    () => getPrerenderedList() ?? getLocalBlogListItems(),
+  )
+  const [loading, setLoading] = useState(posts.length === 0)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
