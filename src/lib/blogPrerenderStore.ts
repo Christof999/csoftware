@@ -3,8 +3,8 @@
  *
  * Nur `src/prerender.tsx` befüllt diesen Speicher (aus `.blog-prerender.json`).
  * Dadurch rendern `/blog` und `/blog/:slug` beim Build echtes HTML statt eines
- * Ladezustands — entscheidend, weil Crawler sonst nur die Skeleton-Ansicht und
- * (über den SPA-Fallback) fremde Meta-Tags sehen.
+ * Ladezustands — entscheidend, weil Crawler sonst nur die Skeleton-Ansicht
+ * sehen.
  *
  * Im Browser bleibt der Speicher leer: `getPrerenderedList()` /
  * `getPrerenderedPost()` liefern dort `null`, das Laufzeitverhalten
