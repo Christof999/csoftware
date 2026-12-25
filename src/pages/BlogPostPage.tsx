@@ -1,12 +1,11 @@
-import { motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Abschluss, Seitenkopf } from '../components/Bausteine'
 import { BlogProse } from '../components/blog/BlogProse'
 import { fetchBlogPostFromApi } from '../lib/blogApi'
 import { formatBlogDate } from '../lib/blogPosts'
 import { getPrerenderedPost } from '../lib/blogPrerenderStore'
-import { getLocalBlogPostBySlug } from '../lib/localBlogPosts'
-import { fadeInUp, staggerContainer } from '../lib/motion'
+import { getLocalBlogListItems, getLocalBlogPostBySlug } from '../lib/localBlogPosts'
 import { blogPostRouteMeta, canonicalUrl } from '../seo/routeMeta'
 import { blogPostBreadcrumbJsonLd, blogPostingJsonLd } from '../seo/schema'
 import { useJsonLd, usePageHead } from '../seo/usePageHead'
@@ -71,6 +70,10 @@ export function BlogPostPage() {
     }
   }, [slug])
 
+  const alle = getLocalBlogListItems()
+  const stelle = alle.findIndex((item) => item.slug === slug)
+  const weitere = [...alle.slice(stelle + 1), ...alle].filter((item) => item.slug !== slug).slice(0, 3)
+
   const pathname = slug ? `/blog/${slug}` : '/blog'
   const canonical = canonicalUrl(pathname)
 
@@ -90,7 +93,7 @@ export function BlogPostPage() {
     notFound
       ? {
           title: `Beitrag nicht gefunden | Blog · ${SITE_NAME}`,
-          description: `Der angeforderte Blog-Beitrag wurde nicht gefunden. ${SITE_NAME} — Webdesign & SEO in Ansbach.`,
+          description: `Unter diesem Link ist kein Beitrag veröffentlicht.`,
           indexable: false,
         }
       : pageMeta,
@@ -108,103 +111,81 @@ export function BlogPostPage() {
   useJsonLd('jsonld-blog-posting', postingLd)
   useJsonLd('jsonld-blog-breadcrumbs', breadcrumbLd)
 
+  if (notFound && !loading) {
+    return (
+      <Seitenkopf titel="Diesen Beitrag gibt es nicht.">
+        <p>Unter diesem Link ist kein Beitrag veröffentlicht.</p>
+        <Link to="/blog" className="btn-rot">
+          Alle Beiträge
+        </Link>
+      </Seitenkopf>
+    )
+  }
+
   return (
-    <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Brotkrumen" className="mb-8 text-sm text-shell-muted">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link to="/" className="transition hover:text-gallery-ink">
-                  Start
-                </Link>
-              </li>
-              <li aria-hidden className="text-shell-subtle">
-                /
-              </li>
-              <li>
-                <Link to="/blog" className="transition hover:text-gallery-ink">
-                  Blog
-                </Link>
-              </li>
-            </ol>
+    <>
+      <section className="bg-ink pb-14 pt-10 text-paper sm:pb-20 sm:pt-14">
+        <div className="rand">
+          <nav aria-label="Brotkrumen" className="flex items-center gap-2 text-[17px] text-paper/80">
+            <Link to="/blog" className="py-2 underline underline-offset-4 hover:text-paper">
+              Blog
+            </Link>
+            {post && (
+              <>
+                <span aria-hidden>/</span>
+                <time dateTime={post.publishedAt.toISOString()}>{formatBlogDate(post.publishedAt)}</time>
+              </>
+            )}
           </nav>
-
           {loading && (
-            <div className="animate-pulse space-y-4" role="status" aria-live="polite">
-              <span className="sr-only">Beitrag wird geladen</span>
-              <div className="h-3 w-28 rounded bg-gallery-line" />
-              <div className="h-10 w-full max-w-2xl rounded bg-gallery-line" />
-            </div>
+            <p className="mt-8 text-lg" role="status">
+              Beitrag wird geladen
+            </p>
           )}
-
-          {error && (
-            <div
-              className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-5 text-sm text-amber-950"
-              role="alert"
-            >
+          {error && !post && (
+            <p className="mt-8 text-lg" role="alert">
               {error}
-            </div>
+            </p>
           )}
-
-          {notFound && !loading && (
-            <div>
-              <h1 className="h-abschnitt">
-                Beitrag nicht gefunden
-              </h1>
-              <p className="mt-4 text-sm text-shell-muted">
-                Unter diesem Link gibt es keinen veröffentlichten Beitrag.
-              </p>
-              <Link
-                to="/blog"
-                className="mt-6 inline-flex text-sm font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4"
-              >
-                Zurück zur Übersicht
-              </Link>
-            </div>
-          )}
-
-          {post && !loading && (
-            <motion.header
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-            >
-              <motion.time
-                custom={0}
-                variants={fadeInUp}
-                dateTime={post.publishedAt.toISOString()}
-                className="text-xs font-medium uppercase tracking-widest text-shell-subtle"
-              >
-                {formatBlogDate(post.publishedAt)}
-              </motion.time>
-              <motion.h1
-                custom={1}
-                variants={fadeInUp}
-                className="mt-4 h-abschnitt"
-              >
-                {post.title}
-              </motion.h1>
-            </motion.header>
+          {post && (
+            <h1 className="plakat mt-8 max-w-[24ch] text-balance text-[clamp(min(10vw,2.6rem),5.4vw,6.25rem)] [overflow-wrap:break-word] sm:mt-12">
+              {post.title}
+            </h1>
           )}
         </div>
       </section>
 
-      {post && !loading && (
-        <section className="bg-gallery-bg py-12 sm:py-16">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <BlogProse html={post.content} />
-            <footer className="mt-12 border-t border-gallery-line pt-8">
-              <Link
-                to="/blog"
-                className="mt-6 inline-flex text-sm font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-              >
-                ← Alle Beiträge
-              </Link>
-            </footer>
-          </div>
-        </section>
+      {post && (
+        <>
+          <article className="bg-paper py-14 sm:py-20">
+            <div className="rand lg:grid lg:grid-cols-[5fr_7fr] lg:gap-16">
+              <p className="mb-10 max-w-sm self-start text-balance text-xl font-semibold leading-snug tracking-tight lg:sticky lg:top-24">
+                {post.metaDescription}
+              </p>
+              <BlogProse html={post.content} className="max-w-2xl" />
+            </div>
+          </article>
+          <section className="bg-gallery-surface py-16 sm:py-24">
+            <h2 className="rand h-abschnitt">Weiterlesen</h2>
+            <ul className="rand mt-8 grid gap-x-8 sm:mt-12 lg:grid-cols-3">
+              {weitere.map((item) => (
+                <li key={item.slug} className="border-t border-ink">
+                  <Link
+                    to={`/blog/${item.slug}`}
+                    className="block py-6 text-2xl font-semibold leading-tight tracking-tight hover:text-brand-text"
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <Abschluss titel="Passt das zu Ihrem Betrieb?">
+            Schildern Sie kurz Ihren Ablauf. Das Erstgespräch ist kostenlos, die Antwort kommt innerhalb
+            eines Werktags.
+          </Abschluss>
+        </>
       )}
-    </div>
+    </>
   )
 }

@@ -1,41 +1,17 @@
-import { motion } from 'framer-motion'
-import { fadeInUp, staggerContainer } from '../lib/motion'
-import { SITE_EMAIL, SITE_EMAIL_MAILTO, SITE_NAME } from '../site'
+import { Seitenkopf } from '../components/Bausteine'
+import { Rechtsblock } from '../components/Rechtsblock'
+import { SITE_EMAIL, SITE_EMAIL_MAILTO } from '../site'
 
 export function ImpressumPage() {
   return (
-    <div>
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <motion.p
-              custom={0}
-              variants={fadeInUp}
-              className="text-xs font-medium uppercase tracking-widest text-shell-muted"
-            >
-              Rechtliches
-            </motion.p>
-            <motion.h1
-              custom={1}
-              variants={fadeInUp}
-              className="mt-6 h-seite"
-            >
-              Impressum
-            </motion.h1>
-            <motion.p
-              custom={2}
-              variants={fadeInUp}
-              className="mt-6 text-sm text-shell-muted"
-            >
-              Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
+    <>
+      <Seitenkopf titel="Impressum">
+        <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).</p>
+      </Seitenkopf>
 
-      <section className="bg-gallery-bg py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
-          <LegalBlock title="Diensteanbieter">
+      <section className="bg-paper py-14 sm:py-20">
+        <div className="rand">
+          <Rechtsblock title="Diensteanbieter">
             <p>
               Christof Sörgel
               <br />
@@ -45,9 +21,9 @@ export function ImpressumPage() {
               <br />
               Deutschland
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="Kontakt">
+          <Rechtsblock title="Kontakt">
             <p>
               Telefon:{' '}
               <a
@@ -65,17 +41,17 @@ export function ImpressumPage() {
                 {SITE_EMAIL}
               </a>
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="Umsatzsteuer">
+          <Rechtsblock title="Umsatzsteuer">
             <p>
               Gemäß § 19 UStG (Kleinunternehmerregelung) wird keine
               Umsatzsteuer ausgewiesen. Eine Umsatzsteuer-Identifikationsnummer
               nach § 27 a UStG wird daher nicht vergeben.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="Redaktionell verantwortlich">
+          <Rechtsblock title="Redaktionell verantwortlich">
             <p>
               Christof Sörgel
               <br />
@@ -83,35 +59,17 @@ export function ImpressumPage() {
               <br />
               91732 Merkendorf
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="EU-Streitschlichtung">
-            <p>
-              Die Europäische Kommission stellt eine Plattform zur
-              Online-Streitbeilegung (OS) bereit:{' '}
-              <a
-                href="https://ec.europa.eu/consumers/odr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-              >
-                https://ec.europa.eu/consumers/odr/
-              </a>
-              .
-              <br />
-              Unsere E-Mail-Adresse finden Sie oben im Impressum.
-            </p>
-          </LegalBlock>
-
-          <LegalBlock title="Verbraucherstreitbeilegung / Universalschlichtungsstelle">
+          <Rechtsblock title="Verbraucherstreitbeilegung">
             <p>
               Wir sind nicht bereit oder verpflichtet, an
               Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
               teilzunehmen.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="Haftung für Inhalte">
+          <Rechtsblock title="Haftung für Inhalte">
             <p>
               Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene
               Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
@@ -129,9 +87,9 @@ export function ImpressumPage() {
               Bei Bekanntwerden entsprechender Rechtsverletzungen werden wir
               diese Inhalte umgehend entfernen.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="Haftung für Links">
+          <Rechtsblock title="Haftung für Links">
             <p>
               Unser Angebot enthält ggf. Links zu externen Websites Dritter,
               auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir
@@ -148,9 +106,9 @@ export function ImpressumPage() {
               zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir
               derartige Links umgehend entfernen.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="Urheberrecht">
+          <Rechtsblock title="Urheberrecht">
             <p>
               Die durch den Seitenbetreiber erstellten Inhalte und Werke auf
               diesen Seiten unterliegen dem deutschen Urheberrecht. Die
@@ -169,37 +127,10 @@ export function ImpressumPage() {
               von Rechtsverletzungen werden wir derartige Inhalte umgehend
               entfernen.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <p className="pt-6 text-xs text-shell-subtle">
-            {SITE_NAME} · Stand: {new Date().toLocaleDateString('de-DE')}
-          </p>
         </div>
       </section>
-    </div>
-  )
-}
-
-function LegalBlock({
-  title,
-  children,
-}: {
-  title: string
-  children: React.ReactNode
-}) {
-  return (
-    <motion.div
-      initial={{ y: 16 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-    >
-      <h2 className="font-display text-lg font-semibold text-gallery-ink">
-        {title}
-      </h2>
-      <div className="mt-3 text-sm leading-relaxed text-shell-muted">
-        {children}
-      </div>
-    </motion.div>
+    </>
   )
 }

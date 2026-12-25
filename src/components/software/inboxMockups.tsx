@@ -65,7 +65,7 @@ const MAILS: Mail[] = [
     unread: true,
   },
   {
-    subject: 'Badsanierung — Termin im Juli?',
+    subject: 'Badsanierung: Termin im Juli?',
     from: 'A. Weber <a.weber@example.de>',
     category: 'Anfrage',
     mailbox: 'info@',
@@ -245,7 +245,7 @@ export function InboxMockup() {
             </dl>
             <p className="mt-2 flex items-center gap-1.5 text-[9px] text-[#3c3c40]">
               <Send className="h-2.5 w-2.5 shrink-0" aria-hidden />
-              An die Buchhaltung übergeben — Eingangsrechnung im Status „Ausstehend“
+              An die Buchhaltung übergeben, Status „Ausstehend“
             </p>
           </div>
         </div>

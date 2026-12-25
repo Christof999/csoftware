@@ -1,42 +1,17 @@
-import { motion } from 'framer-motion'
-import { fadeInUp, staggerContainer } from '../lib/motion'
-import { SITE_EMAIL, SITE_EMAIL_MAILTO, SITE_NAME } from '../site'
+import { Seitenkopf } from '../components/Bausteine'
+import { Rechtsblock } from '../components/Rechtsblock'
+import { SITE_EMAIL, SITE_EMAIL_MAILTO } from '../site'
 
 export function DatenschutzPage() {
   return (
-    <div>
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <motion.p
-              custom={0}
-              variants={fadeInUp}
-              className="text-xs font-medium uppercase tracking-widest text-shell-muted"
-            >
-              Rechtliches
-            </motion.p>
-            <motion.h1
-              custom={1}
-              variants={fadeInUp}
-              className="mt-6 h-seite"
-            >
-              Datenschutz&shy;erklärung
-            </motion.h1>
-            <motion.p
-              custom={2}
-              variants={fadeInUp}
-              className="mt-6 text-sm text-shell-muted"
-            >
-              Informationen zur Verarbeitung personenbezogener Daten nach
-              Art. 13/14 DSGVO.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
+    <>
+      <Seitenkopf titel={<>Datenschutz&shy;erklärung</>}>
+        <p>Informationen zur Verarbeitung personenbezogener Daten nach Art. 13/14 DSGVO.</p>
+      </Seitenkopf>
 
-      <section className="bg-gallery-bg py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
-          <LegalBlock title="1. Verantwortlicher">
+      <section className="bg-paper py-14 sm:py-20">
+        <div className="rand">
+          <Rechtsblock title="1. Verantwortlicher">
             <p>
               Verantwortlich im Sinne der DSGVO und anderer nationaler
               Datenschutzgesetze sowie sonstiger datenschutzrechtlicher
@@ -59,9 +34,9 @@ export function DatenschutzPage() {
                 {SITE_EMAIL}
               </a>
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="2. Grundsätzliches">
+          <Rechtsblock title="2. Grundsätzliches">
             <p>
               Wir verarbeiten personenbezogene Daten nur, soweit es für die
               Bereitstellung einer funktionsfähigen Website sowie unserer
@@ -72,9 +47,9 @@ export function DatenschutzPage() {
               DSGVO) oder auf Basis berechtigter Interessen (Art. 6 Abs. 1
               lit. f DSGVO).
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="3. Hosting (Vercel)">
+          <Rechtsblock title="3. Hosting (Vercel)">
             <p>
               Diese Website wird bei Vercel Inc. (440 N Barranca Ave #4133,
               Covina, CA 91723, USA) gehostet. Beim Aufruf der Website
@@ -104,9 +79,9 @@ export function DatenschutzPage() {
               </a>
               .
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="4. Kontaktformular & E-Mail-Kontakt">
+          <Rechtsblock title="4. Kontaktformular & E-Mail-Kontakt">
             <p>
               Wenn Sie uns über das Kontaktformular oder per E-Mail eine
               Nachricht senden, verarbeiten wir die angegebenen Daten (Name,
@@ -148,33 +123,32 @@ export function DatenschutzPage() {
               IP-basierte Ratenbegrenzung; IP-Adressen werden dabei nicht
               dauerhaft gespeichert.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock id="cookies" title="5. Cookies & lokaler Speicher">
+          <Rechtsblock id="cookies" title="5. Cookies & lokaler Speicher">
             <p>
               Diese Website setzt keine Cookies und legt keine Daten im Speicher
               Ihres Browsers ab.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="6. Schriftarten">
+          <Rechtsblock title="6. Schriftarten">
             <p>
               Die Schriftarten „Archivo" und „Geist" liegen auf demselben Server
               wie diese Website. Beim Laden der Schriften werden keine Daten an
               Dritte übertragen.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="7. Verschlüsselung (TLS/SSL)">
+          <Rechtsblock title="7. Verschlüsselung (TLS/SSL)">
             <p>
-              Diese Website nutzt aus Sicherheitsgründen eine TLS/SSL-
-              Verschlüsselung. Sie erkennen eine verschlüsselte Verbindung
+              Diese Website nutzt aus Sicherheitsgründen eine TLS/SSL-Verschlüsselung. Sie erkennen eine verschlüsselte Verbindung
               daran, dass die Adresszeile des Browsers mit „https://"
               beginnt und das Schloss-Symbol angezeigt wird.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="8. Ihre Rechte">
+          <Rechtsblock title="8. Ihre Rechte">
             <p>
               Sie haben uns gegenüber folgende Rechte hinsichtlich Ihrer
               personenbezogenen Daten:
@@ -201,9 +175,9 @@ export function DatenschutzPage() {
               </a>
               .
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="9. Beschwerderecht bei der Aufsichtsbehörde">
+          <Rechtsblock title="9. Beschwerderecht bei der Aufsichtsbehörde">
             <p>
               Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde
               über die Verarbeitung Ihrer personenbezogenen Daten zu
@@ -223,49 +197,19 @@ export function DatenschutzPage() {
                 www.lda.bayern.de
               </a>
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <LegalBlock title="10. Änderungen dieser Datenschutzerklärung">
+          <Rechtsblock title="10. Änderungen dieser Datenschutzerklärung">
             <p>
               Wir passen diese Datenschutzerklärung an, wenn sich die
               Rechtslage oder die von uns eingesetzten Dienste ändern. Es
               gilt jeweils die auf dieser Seite abrufbare Fassung.
             </p>
-          </LegalBlock>
+          </Rechtsblock>
 
-          <p className="pt-6 text-xs text-shell-subtle">
-            {SITE_NAME} · Stand: {new Date().toLocaleDateString('de-DE')}
-          </p>
+          <p className="border-t border-ink pt-6 text-shell-muted">Stand: Dezember 2026</p>
         </div>
       </section>
-    </div>
-  )
-}
-
-function LegalBlock({
-  id,
-  title,
-  children,
-}: {
-  id?: string
-  title: string
-  children: React.ReactNode
-}) {
-  return (
-    <motion.div
-      id={id}
-      className={id ? 'scroll-mt-24' : undefined}
-      initial={{ y: 16 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-    >
-      <h2 className="font-display text-lg font-semibold text-gallery-ink">
-        {title}
-      </h2>
-      <div className="mt-3 text-sm leading-relaxed text-shell-muted">
-        {children}
-      </div>
-    </motion.div>
+    </>
   )
 }

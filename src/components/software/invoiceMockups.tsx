@@ -215,7 +215,7 @@ export function InvoiceDashboardMockup() {
 
         <div className="mt-2.5 grid gap-2.5 lg:grid-cols-[1.4fr_1fr]">
           <Card>
-            <p className="text-[10px] font-semibold text-[#111827]">Umsatz — letzte 6 Monate</p>
+            <p className="text-[10px] font-semibold text-[#111827]">Umsatz, letzte 6 Monate</p>
             {/* Balken und Beschriftung getrennt: eine Prozenthöhe braucht einen
                 Elternteil mit fester Höhe, sonst bleibt sie null. */}
             <div className="mt-3 flex h-20 items-end gap-1.5">

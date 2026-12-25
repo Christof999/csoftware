@@ -125,7 +125,7 @@ export function webdesignServiceJsonLd(pathname: string): object | null {
     url: `${SITE_ORIGIN}${page.path}`,
     areaServed: {
       '@type': page.areaServedType,
-      name: page.areaServedName,
+      name: page.place,
     },
     provider: {
       '@type': 'LocalBusiness',
@@ -152,7 +152,7 @@ export function howToHomeJsonLd(pathname: string): object | null {
     '@type': 'HowTo',
     name: 'Von der Idee bis zur fertigen Website',
     description:
-      'So begleiten wir Ihr Webprojekt: Kennenlernen, Konzept, Design, Umsetzung und Launch — in fünf klaren Schritten.',
+      'So begleiten wir Ihr Webprojekt: Kennenlernen, Konzept, Design, Umsetzung und Launch in fünf Schritten.',
     totalTime: 'P4W',
     step: HOME_PROCESS_STEPS.map((s, i) => ({
       '@type': 'HowToStep',
@@ -360,7 +360,7 @@ export function softwareItemListJsonLd(pathname: string): object | null {
       name: 'Zeiterfassung',
       category: 'BusinessApplication',
       description:
-        'Mobile Zeiterfassung für Baustelle und Außendienst: Stempeln aufs Projekt, Material, Fotos und Fahrzeuge am Eintrag, Pausen nach Arbeitszeitgesetz, Urlaub und Überstunden — mit Projektbericht und DATEV-Nachweis der täglichen Arbeitszeit.',
+        'Mobile Zeiterfassung für Baustelle und Außendienst: Stempeln aufs Projekt, Material, Fotos und Fahrzeuge am Eintrag, Pausen nach Arbeitszeitgesetz, Urlaub und Überstunden. Mit Projektbericht und DATEV-Nachweis der täglichen Arbeitszeit.',
     },
     {
       anchor: 'auftrag-rechnung',
@@ -374,7 +374,7 @@ export function softwareItemListJsonLd(pathname: string): object | null {
       name: 'Posteingang',
       category: 'BusinessApplication',
       description:
-        'Mehrere Postfächer in einem Eingang: KI sortiert jede Mail samt Anhang in feste Kategorien und liest bei Rechnungen Lieferant, Nummer, Betrag und Fälligkeit aus — Belege gehen von dort in die Buchhaltung.',
+        'Mehrere Postfächer in einem Eingang: KI sortiert jede Mail samt Anhang in feste Kategorien und liest bei Rechnungen Lieferant, Nummer, Betrag und Fälligkeit aus. Belege gehen von dort in die Buchhaltung.',
     },
   ]
 

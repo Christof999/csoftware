@@ -1,14 +1,15 @@
-# llms.txt — Kurzinfo für KI-Systeme und Assistenzdienste
+# llms.txt: Kurzinfo für KI-Systeme und Assistenzdienste
 # https://llmstxt.org/
 
 Name: SØRGEL-design (auch: SORGEL-design, SØRGEL design)
-Beschreibung: Eigene Unternehmenssoftware (Zeiterfassung, Auftrags- und Rechnungsprogramm, KI-Posteingang für die Buchhaltung), Automatisierung und KI-Integration in Unternehmensabläufe — dazu Webdesign, SEO, Google Ads, Web-Apps und Media Design.
+Beschreibung: Websites und Software für Betriebe in Mittelfranken, von Christof Sörgel aus Merkendorf. Eigene Programme (Zeiterfassung, Auftrag & Rechnung, KI-Posteingang), Automatisierung mit n8n, dazu lokale SEO, Google Ads und Print.
 Sprache: Deutsch (de-DE)
 
 Startseite: /
 Leistungen: /leistungen
 Webdesign Ansbach: /webdesign-ansbach
 Webdesign Merkendorf: /webdesign-merkendorf
+Webdesign Gunzenhausen: /webdesign-gunzenhausen
 Website erstellen lassen Mittelfranken: /webdesign-mittelfranken
 Software (eigene Programme: Zeiterfassung, Auftrag & Rechnung, KI-Posteingang): /software
 IT-Sicherheitsfragebogen ausfüllen lassen (Bogenfertig: Festpreis ab 490 €, für Zulieferer mit 10 bis 100 Beschäftigten): /it-sicherheitsfragebogen
@@ -17,7 +18,8 @@ Kostenloses Online-Seminar „So beantworten Sie den IT-Fragebogen Ihres Kunden�
 Referenzen (umgesetzte Websites): /referenzen
 Blog: /blog
 Kontakt: /kontakt
-Über uns (Inhaber, E-E-A-T): /ueber-uns
+Über uns (Inhaber): /ueber-uns
+Dozent für Power BI und KI: /dozent
 
 Kontakt-E-Mail: Bitte auf der Seite /kontakt unter „Direkt erreichbar“ einsehen (oder VITE_CONTACT_EMAIL in der Deployment-Umgebung setzen).
 

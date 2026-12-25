@@ -1,20 +1,19 @@
-export type LocalFaq = { q: string; a: string }
+import type { ReferenzId } from './referenzen'
 
 export type WebdesignLocalPage = {
   path: `/${string}`
   place: string
   breadcrumb: string
   h1: string
-  h1Muted: string
   metaTitle: string
   metaDescription: string
   lead: string
+  projekt: ReferenzId
   areaServedType: 'City' | 'AdministrativeArea'
-  areaServedName: string
   sections: { heading: string; paragraphs: string[] }[]
   pointsHeading: string
   points: string[]
-  faqs: LocalFaq[]
+  faqs: { q: string; a: string }[]
 }
 
 export const WEBDESIGN_LOCAL_PAGES: WebdesignLocalPage[] = [
@@ -23,55 +22,60 @@ export const WEBDESIGN_LOCAL_PAGES: WebdesignLocalPage[] = [
     place: 'Ansbach',
     breadcrumb: 'Webdesign Ansbach',
     h1: 'Webdesign in Ansbach',
-    h1Muted: 'gefunden werden, nicht nur eine Seite haben.',
-    metaTitle: `Webdesign Ansbach | Website & lokale SEO | SØRGEL-design`,
+    metaTitle: 'Webdesign Ansbach: Website und lokale SEO | SØRGEL-design',
     metaDescription:
-      'Webdesign in Ansbach: Websites für Handwerk und Betriebe, die in der Stadt und im Landkreis gefunden werden sollen. Aus Merkendorf, mit Referenzen in der Region.',
-    lead:
-      'Wer in Ansbach eine Glaserei, eine Kanzlei oder einen Handwerksbetrieb googelt, klickt selten die dritte Seite. Die Website muss das abbilden, was der Betrieb wirklich tut — und so benannt sein, dass Google sie einer Suche in Ansbach zuordnen kann. Kein Raster aus einem Baukasten, das in jeder Stadt gleich aussieht.',
+      'Websites für Handwerk und Betriebe in Ansbach und im Landkreis. Entworfen, gebaut und betreut von Christof Sörgel aus Merkendorf. Erstgespräch kostenlos.',
+    lead: 'Ihre Kunden suchen bei Google nach Gewerk und Ort. Ihre Website nennt beides klar und führt auf dem Handy direkt zum Anruf.',
+    projekt: 'glasermeister',
     areaServedType: 'City',
-    areaServedName: 'Ansbach',
     sections: [
       {
-        heading: 'Was „Webdesign Ansbach“ konkret heißen muss',
+        heading: 'So findet man Ihren Betrieb in Ansbach',
         paragraphs: [
-          'Nicht das Wort Ansbach zehnmal auf die Startseite. Sondern: Leistungen in der Sprache der Suche, Ort im Impressum und auf der Kontaktseite, ein Google-Unternehmensprofil, das denselben Namen, dieselbe Adresse, dieselbe Telefonnummer trägt. Wer „Maler Ansbach“ sucht, soll einen Betrieb finden — nicht eine Agentur-Floskel.',
-          'Wir sitzen in Merkendorf, knapp außerhalb. Das Erstgespräch kann in Ansbach, bei Ihnen oder online stattfinden. Die Umsetzung läuft nicht über eine anonyme Projektmanager-Kette. Sie sprechen mit dem, der die Seite baut.',
+          'Jede Leistung bekommt eine eigene Seite, benannt in den Worten Ihrer Kunden. Name, Adresse und Telefonnummer lauten auf der Website, im Impressum und im Google-Unternehmensprofil gleich.',
+          'So kann Google Ihren Betrieb einer Suche wie „Maler Ansbach“ zuordnen.',
         ],
       },
       {
-        heading: 'Für wen sich eine eigene Seite lohnt',
+        heading: 'Für Handwerk, Praxis, Büro und Handel',
         paragraphs: [
-          'Für Betriebe, die Anfragen aus der Stadt und dem Landkreis wollen: Handwerk, Praxis, Büro, Handel. Eine Visitenkarte mit drei Kacheln reicht nicht, wenn das Angebot spezialisiert ist — Duschkabinen sind nicht „Glasarbeiten aller Art“, Holzernte ist nicht „Garten und Landschaft“.',
-          'Wenn der Betrieb schon eine Seite hat, die niemand findet, liegt es selten am Logo. Es liegt an fehlender Struktur, veralteten Texten oder einem Profil, das eine andere Adresse zeigt als das Impressum.',
+          'Je spezieller Ihr Angebot ist, desto genauer muss die Website es benennen. Wer Duschkabinen baut, braucht eine Seite über Duschkabinen. Unter „Glasarbeiten aller Art“ sucht niemand.',
+          'Ihre Website bringt kaum Anfragen? Dann prüfen wir zuerst Aufbau, Texte und Google-Profil. Häufig zeigt das Profil noch eine alte Adresse oder die Texte passen nicht mehr zum Angebot.',
         ],
       },
       {
-        heading: 'Was wir in Ansbach und Umgebung gebaut haben',
+        heading: 'Beispiele aus dem Landkreis',
         paragraphs: [
-          'Zwei Auftritte sitzen in Merkendorf, im selben Landkreis: die Glaserei der-glasermeister.de und der Forstbetrieb weiss-forst.de. All In Handwerk ist ein Verzeichnis mit mehreren Gewerken, bundesweit — gebaut als Web-App, nicht als Broschüre. Die Adressen funktionieren; sie stehen unter den Referenzen.',
-          'Für Ansbach heißt das: dieselbe Arbeitsweise. Keine Vorlage, die wir umfärben. Eine Seite, die zum Betrieb passt und auf dem Handy denselben Weg zur Anfrage hat wie am Schreibtisch.',
+          'Die Glaserei Patrick Stettner und die Weiß Forst GbR sitzen beide in Merkendorf im Landkreis Ansbach. Ihre Websites sind online, Sie können sie direkt öffnen.',
+          'Auch für Sie entsteht eine eigene Gestaltung, die zu Ihrem Betrieb passt.',
+        ],
+      },
+      {
+        heading: 'Ihr Ansprechpartner sitzt in Merkendorf',
+        paragraphs: [
+          'Das erste Gespräch findet bei Ihnen, in Ansbach oder online statt. Danach sprechen Sie direkt mit Christof Sörgel, der Ihre Website baut.',
         ],
       },
     ],
-    pointsHeading: 'Was auf der Seite stehen sollte',
+    pointsHeading: 'Das kann Ihre Website am ersten Tag',
     points: [
-      'Leistungen so benannt, wie Kundinnen sie suchen — nicht als Agentur-Slogan',
-      'Ort, Telefon und Anfrage ohne Umweg, auch von Google Maps',
-      'Technik, die lädt und indexierbar ist: feste URLs, Impressum, keine leere Hülle',
+      'Leistungen in den Worten Ihrer Kunden erklären',
+      'Anruf und Anfrage mit einem Tipp auslösen',
+      'Schnell laden, auch im Mobilfunknetz',
+      'Google für jede Leistung eine eigene Adresse geben',
     ],
     faqs: [
       {
         q: 'Was kostet Webdesign in Ansbach?',
-        a: 'Eine klar abgegrenzte Unternehmenswebsite liegt typischerweise im unteren bis mittleren vierstelligen Bereich. Landingpages darunter, Verzeichnisse und Web-Apps darüber. Den Preis macht der Umfang, nicht die Postleitzahl. Im Erstgespräch teilen wir das in Launch und spätere Erweiterungen — ohne Paket, in dem drei Dinge stecken, die Sie nicht brauchen.',
+        a: 'Eine klar abgegrenzte Unternehmenswebsite liegt meist im unteren bis mittleren vierstelligen Bereich. Landingpages kosten weniger, Verzeichnisse und Web-Apps mehr. Im Erstgespräch trennen wir, was zum Start nötig ist und was später dazukommen kann.',
       },
       {
-        q: 'Reist jemand für das Gespräch nach Ansbach?',
-        a: 'Ja, wenn es sinnvoll ist. Merkendorf ist nah. Viele Dinge gehen per Bildschirm: Struktur, Texte, Korrekturen. Der erste Termin kann vor Ort sein, muss es aber nicht.',
+        q: 'Kommen Sie für das Gespräch nach Ansbach?',
+        a: 'Ja. Merkendorf liegt im selben Landkreis. Aufbau, Texte und Korrekturen besprechen wir danach meist am Bildschirm, das spart Ihnen Zeit.',
       },
       {
-        q: 'Reicht ein Baukasten für einen Betrieb in Ansbach?',
-        a: 'Für eine einmalige Ankündigung oft ja. Sobald Google die Seite einer Stadt und einem Gewerk zuordnen soll, werden Vorlagen eng: dieselben Überschriften, dieselben Ladezeiten, keine eigenen URLs für Leistungen. Dann trägt eine eigene Seite — nicht weil sie „schöner“ ist, sondern weil sie sich unterscheiden lässt.',
+        q: 'Reicht ein Baukasten für meinen Betrieb?',
+        a: 'Für eine einfache Ankündigung oft ja. Wenn Kunden Sie über Gewerk und Ort finden sollen, brauchen Sie eigene Seiten für Ihre Leistungen, kurze Ladezeiten und Texte, die nur zu Ihrem Betrieb passen. Damit stoßen viele Vorlagen an Grenzen.',
       },
     ],
   },
@@ -79,56 +83,54 @@ export const WEBDESIGN_LOCAL_PAGES: WebdesignLocalPage[] = [
     path: '/webdesign-merkendorf',
     place: 'Merkendorf',
     breadcrumb: 'Webdesign Merkendorf',
-    h1: 'Webdesign in Merkendorf',
-    h1Muted: 'der Auftritt sitzt dort, wo der Betrieb sitzt.',
-    metaTitle: `Webdesign Merkendorf | Websites aus dem Ort | SØRGEL-design`,
+    h1: 'Webdesign aus Merkendorf',
+    metaTitle: 'Webdesign Merkendorf: Websites aus dem Ort | SØRGEL-design',
     metaDescription:
-      'Webdesign in Merkendorf: Websites für Betriebe vor Ort — Glaserei, Forst, Handwerk. Gebaut in Merkendorf, ohne Agentur aus der Großstadt dazwischen.',
-    lead:
-      'Merkendorf ist klein genug, dass man sich kennt — und groß genug, dass ein Betrieb online auffindbar sein muss, wenn jemand aus Wolframs-Eschenbach, Ornbau oder Ansbach sucht. Eine Website aus dem Ort heißt: kurze Wege, Texte, die zum Betrieb passen, und Referenzen, die man tatsächlich aufrufen kann.',
+      'Webdesign in Merkendorf: Christof Sörgel baut Websites für Betriebe im Ort, zum Beispiel für die Glaserei Stettner und die Weiß Forst GbR.',
+    lead: 'SØRGEL-design sitzt in Heglau. Zwei Betriebe aus Merkendorf haben ihre Website schon von hier: eine Glaserei und ein Forstbetrieb.',
+    projekt: 'weiss-forst',
     areaServedType: 'City',
-    areaServedName: 'Merkendorf',
     sections: [
       {
-        heading: 'Aus Merkendorf, nicht irgendwo remote',
+        heading: 'Gebaut im selben Ort',
         paragraphs: [
-          'SØRGEL-design sitzt in Heglau, Merkendorf. Das Impressum ist dieselbe Adresse. Wer anruft, erreicht den, der die Seite kennt. Für einen Meisterbetrieb in Merkendorf ist das oft der Unterschied zu einer Agentur, die den Auftrag in ein Ticket-System legt.',
-          'Zwei der umgesetzten Sites gehören in den Ort: Patrick Stettner (Glaserei) und die Weiß Forst GbR. Die Seiten stehen, die Telefonnummern gelten. Das ist die Referenz — nicht eine Moodboard-Folie.',
+          'Wer anruft, erreicht Christof Sörgel. Er kennt Ihre Website, weil er sie gebaut hat. Für ein Gespräch kommt er bei Ihnen im Betrieb vorbei.',
         ],
       },
       {
-        heading: 'Was ein Betrieb in Merkendorf auf der Seite braucht',
+        heading: 'Was auf die Website Ihres Betriebs gehört',
         paragraphs: [
-          'Nicht „wir sind regional verwurzelt“. Sondern: welches Gewerk, welches Einsatzgebiet, wie die Anfrage läuft. Ein Forstbetrieb wird anders gesucht als eine Glaserei. Die Seite muss das benennen, sonst ordnet Google sie keiner Anfrage zu.',
-          'Mobil zählt hier mehr als in einer Broschüre: Anrufe kommen vom Acker, von der Baustelle, aus dem Auto. Der Button muss oben liegen, nicht hinter einem Hamburger, der erst lädt.',
+          'Welches Gewerk, welches Gebiet, wie läuft eine Anfrage? Diese drei Antworten stehen ganz oben. Einen Forstbetrieb sucht man anders als eine Glaserei, deshalb bekommt jeder Betrieb seinen eigenen Aufbau.',
+          'Viele Kunden rufen von unterwegs an. Der Knopf zum Anrufen ist deshalb auf jeder Seite sofort sichtbar.',
         ],
       },
       {
-        heading: 'Merkendorf, Ansbach, Landkreis',
+        heading: 'Kunden aus dem ganzen Landkreis',
         paragraphs: [
-          'Viele Aufträge kommen nicht nur aus dem Ort, sondern aus dem Landkreis Ansbach und Mittelfranken. Deshalb gehört der Ort ins Impressum und in die lokalen Angaben — und die Leistungen so, dass eine Suche aus Ansbach den Betrieb trotzdem findet.',
-          'Wer eine Seite für Merkendorf braucht und später Ads oder ein Verzeichnis anschließt, kann das auf derselben Technik aufsetzen. Erst die Seite, die trägt. Dann das, was Extra-Traffic kauft.',
+          'Ihre Aufträge kommen auch aus Ansbach, Wolframs-Eschenbach oder Ornbau. Die Website nennt den Sitz in Merkendorf und die Orte, in denen Sie arbeiten. So taucht Ihr Betrieb auch bei Suchen aus der Nachbarschaft auf.',
+          'Anzeigen, ein Buchungssystem oder eine kleine App lassen sich später auf derselben Technik ergänzen.',
         ],
       },
     ],
-    pointsHeading: 'Warum lokal bauen',
+    pointsHeading: 'Ihre Vorteile vor Ort',
     points: [
-      'Ansprechpartner im Ort, nicht eine Hotline in einer anderen Zeitzone',
-      'Referenzen aus Merkendorf, die sich im Browser öffnen lassen',
-      'Texte und Struktur für Handwerk und Familienbetriebe, nicht für Start-ups',
+      'Ein Ansprechpartner in Heglau, erreichbar am Telefon',
+      'Zwei Websites aus Merkendorf zum Anschauen',
+      'Gespräche direkt in Ihrem Betrieb',
+      'Texte, die Ihre Arbeit richtig beschreiben',
     ],
     faqs: [
       {
-        q: 'Sitzt SØRGEL-design wirklich in Merkendorf?',
-        a: 'Ja. Heglau 32, 91732 Merkendorf — wie im Impressum. Christof Sörgel ist der Ansprechpartner, nicht ein Account-Team.',
+        q: 'Wo sitzt SØRGEL-design?',
+        a: 'In Heglau 32, 91732 Merkendorf. Christof Sörgel ist Inhaber und Ihr Ansprechpartner.',
       },
       {
-        q: 'Gibt es Websites aus Merkendorf zum Ansehen?',
-        a: 'Ja. der-glasermeister.de und weiss-forst.de. Beide Betriebe sitzen hier. All In Handwerk ist die dritte Referenz, als Vermittlung über die Region hinaus.',
+        q: 'Welche Websites aus Merkendorf kann ich ansehen?',
+        a: 'der-glasermeister.de von Patrick Stettner und weiss-forst.de von der Weiß Forst GbR. Beide Betriebe sitzen in Merkendorf.',
       },
       {
-        q: 'Lohnt sich eine eigene Website für einen kleinen Betrieb im Ort?',
-        a: 'Wenn Anfragen über Google oder Maps kommen sollen: ja. Wenn die Seite nur existiert, „weil man eine braucht“, und niemand sie pflegt, bringt sie nichts. Dann ist ein sauberes Google-Profil oft der erste Schritt — und die Website die Stelle, auf die das Profil zeigt.',
+        q: 'Lohnt sich eine Website für einen kleinen Betrieb?',
+        a: 'Ja, wenn neue Kunden Sie über Google oder Maps finden sollen. Der erste Schritt ist oft ein gepflegtes Google-Unternehmensprofil. Die Website erklärt dann ausführlich, was Sie anbieten, und nimmt die Anfrage an.',
       },
     ],
   },
@@ -137,55 +139,59 @@ export const WEBDESIGN_LOCAL_PAGES: WebdesignLocalPage[] = [
     place: 'Gunzenhausen',
     breadcrumb: 'Webdesign Gunzenhausen',
     h1: 'Webdesign und SEO in Gunzenhausen',
-    h1Muted: 'für Betriebe am Altmühlsee und im Landkreis.',
-    metaTitle: `Webdesign & SEO Gunzenhausen | Website für Betriebe | SØRGEL-design`,
+    metaTitle: 'Webdesign und SEO in Gunzenhausen | SØRGEL-design',
     metaDescription:
-      'Webdesign und lokale SEO in Gunzenhausen: Websites für Handwerk, Handel und Gastgeber im Landkreis Weißenburg-Gunzenhausen — aus Merkendorf, die B13 hinunter.',
-    lead:
-      'Gunzenhausen lebt vom Handwerk, vom Handel in der Altstadt und von Gästen am Altmühlsee. Wer hier sucht, sucht mit Ort: „Schreiner Gunzenhausen“, „Ferienwohnung Altmühlsee“, „Elektriker Muhr am See“. Eine Website muss genau diese Suchen bedienen — mit klaren Leistungen, richtigem Ort und einem Anfrageweg, der auf dem Handy funktioniert.',
+      'Websites und lokale SEO für Handwerk, Handel und Gastgeber in Gunzenhausen und am Altmühlsee. Persönlich betreut aus dem nahen Merkendorf.',
+    lead: 'Für Handwerker, Händler und Gastgeber am Altmühlsee. Ihre Website erscheint bei Suchen mit Ort und führt am Handy schnell zur Anfrage.',
+    projekt: 'allinhandwerk',
     areaServedType: 'City',
-    areaServedName: 'Gunzenhausen',
     sections: [
       {
-        heading: 'Was SEO in Gunzenhausen konkret bedeutet',
+        heading: 'Was lokale SEO in Gunzenhausen bedeutet',
         paragraphs: [
-          'Die Suchen in Gunzenhausen sind klein, aber eindeutig. Wer „Dachdecker Gunzenhausen“ eingibt, will heute noch anrufen. Dafür braucht es keine Kampagne, sondern Grundlagen: eine eigene Seite je Leistung, den Ort in Titel und Text, dieselbe Adresse auf Website und Google-Unternehmensprofil, schnelle Ladezeit.',
-          'Viele Betriebe im Landkreis haben eine Seite, die vor Jahren gebaut wurde und seitdem niemand angefasst hat. Oft reicht es nicht, das Logo zu tauschen. Die Struktur muss zu dem passen, wonach heute gesucht wird.',
+          'Wer „Dachdecker Gunzenhausen“ eingibt, will meist bald anrufen. Damit Ihr Betrieb erscheint, bekommt jede Leistung eine eigene Seite. Der Ort steht in Titel und Text, die Adresse stimmt mit dem Google-Unternehmensprofil überein.',
+          'Ihre Website ist einige Jahre alt? Dann prüfen wir, ob ihr Aufbau noch zu den heutigen Suchen passt.',
         ],
       },
       {
-        heading: 'Für wen wir in Gunzenhausen bauen',
+        heading: 'Für Handwerk und Handel',
         paragraphs: [
-          'Handwerksbetriebe, die Anfragen aus der Stadt und den Orten drumherum wollen — Muhr am See, Gnotzheim, Theilenhofen, Absberg. Händler in der Altstadt, die neben dem Laden online auffindbar sein müssen. Gastgeber am See, die direkte Buchungsanfragen statt nur Portalprovisionen wollen.',
-          'Wenn zusätzlich Abläufe im Büro hängen — Stundenzettel, Rechnungen, Belege — bauen wir auf Wunsch auch die passende Software. Website und Programm laufen dann auf derselben Technik.',
+          'Handwerksbetriebe gewinnen Anfragen aus der Stadt und aus Orten wie Muhr am See, Gnotzheim, Theilenhofen und Absberg. Läden in der Altstadt zeigen Sortiment und Öffnungszeiten, bevor jemand losfährt.',
         ],
       },
       {
-        heading: 'Kurzer Weg aus Merkendorf',
+        heading: 'Für Gastgeber am Altmühlsee',
         paragraphs: [
-          'SØRGEL-design sitzt in Merkendorf, über die B13 schnell in Gunzenhausen. Ein Termin vor Ort ist kein Projektzuschlag. Sie sprechen mit dem, der die Seite baut, nicht mit einer Agentur-Hotline.',
-          'Die umgesetzten Websites stehen unter den Referenzen — eine Glaserei und ein Forstbetrieb aus dem Nachbarlandkreis, beide mit echten Adressen und Telefonnummern.',
+          'Gäste fragen direkt bei Ihnen an. Für solche Buchungen zahlen Sie keine Portalprovision. Die Website zeigt Zimmer, Preise und den Weg zur Anfrage.',
+        ],
+      },
+      {
+        heading: 'Über die B13 schnell bei Ihnen',
+        paragraphs: [
+          'SØRGEL-design sitzt in Merkendorf. Ein Termin in Gunzenhausen kostet nichts extra, und Sie sprechen direkt mit dem, der Ihre Website baut.',
+          'Hakt es auch bei Stundenzetteln, Rechnungen oder Belegen? Dafür gibt es eigene Programme, die zur Website passen.',
         ],
       },
     ],
-    pointsHeading: 'Was die Seite leisten muss',
+    pointsHeading: 'Das leistet Ihre Website',
     points: [
-      'Gefunden werden bei Suchen mit Gewerk und Ort — Gunzenhausen und die Gemeinden im Landkreis',
-      'Google-Unternehmensprofil und Website mit denselben Angaben',
-      'Anruf oder Anfrage in zwei Tipps, auch vom Handy',
+      'Sie erscheint bei Suchen mit Gewerk und Ort',
+      'Sie zeigt dieselben Daten wie Ihr Google-Profil',
+      'Sie führt in zwei Tipps zu Anruf oder Anfrage',
+      'Sie lädt schnell, auch unterwegs am See',
     ],
     faqs: [
       {
         q: 'Was kostet eine Website für einen Betrieb in Gunzenhausen?',
-        a: 'Eine klar abgegrenzte Unternehmenswebsite liegt typischerweise im unteren bis mittleren vierstelligen Bereich. Den Preis macht der Umfang: Anzahl der Leistungsseiten, Texte, Funktionen wie Buchung oder Formulare. Im Erstgespräch trennen wir, was zum Start nötig ist und was später kommen kann.',
+        a: 'Eine klar abgegrenzte Unternehmenswebsite liegt meist im unteren bis mittleren vierstelligen Bereich. Den Preis bestimmen die Zahl der Leistungsseiten, die Texte und Funktionen wie Buchung oder Formulare.',
       },
       {
-        q: 'Übernehmen Sie auch SEO für eine bestehende Website?',
-        a: 'Ja. Zuerst prüfen wir, was Google aktuell von der Seite sieht: Indexierung, Titel, Ladezeit, Google-Unternehmensprofil. Oft sind es wenige Punkte, die eine Seite für Suchen in Gunzenhausen unsichtbar machen. Lohnt sich die alte Technik nicht mehr, sagen wir das offen.',
+        q: 'Übernehmen Sie SEO für eine bestehende Website?',
+        a: 'Ja. Zuerst prüfen wir, welche Seiten Google kennt, wie die Titel lauten, wie schnell die Seite lädt und was im Google-Unternehmensprofil steht. Lohnt sich die alte Technik nicht mehr, sagen wir das offen.',
       },
       {
-        q: 'Kommen Sie für ein Gespräch nach Gunzenhausen?',
-        a: 'Ja. Von Merkendorf ist es nicht weit. Vieles geht danach auch per Bildschirm, aber den Betrieb sehen wir uns gern vorher an.',
+        q: 'Kommen Sie nach Gunzenhausen?',
+        a: 'Ja. Wir sehen uns Ihren Betrieb gern vor dem Start an. Danach besprechen wir vieles am Bildschirm.',
       },
     ],
   },
@@ -194,69 +200,63 @@ export const WEBDESIGN_LOCAL_PAGES: WebdesignLocalPage[] = [
     place: 'Mittelfranken',
     breadcrumb: 'Webdesign Mittelfranken',
     h1: 'Website erstellen lassen in Mittelfranken',
-    h1Muted: 'für Betriebe zwischen Ansbach, Rothenburg und Weißenburg.',
-    metaTitle: `Website erstellen lassen Mittelfranken | Webdesign | SØRGEL-design`,
+    metaTitle: 'Website erstellen lassen in Mittelfranken | SØRGEL-design',
     metaDescription:
-      'Website erstellen lassen in Mittelfranken: Webdesign und lokale Sichtbarkeit für Handwerk und KMU — Ansbach, Rothenburg, Gunzenhausen, Weißenburg und Umgebung.',
-    lead:
-      'Mittelfranken ist kein Marketing-Wort. Es ist das Gebiet, in dem gesucht wird: Ansbach, Gunzenhausen, Weißenburg, Rothenburg ob der Tauber, Dinkelsbühl, Treuchtlingen. Eine Website muss zur Region passen — kurze Wege, klare Leistungen — und technisch so gebaut sein, dass Google den Betrieb einem Ort zuordnen kann, nicht einer Vorlage aus einem anderen Bundesland.',
+      'Website erstellen lassen in Mittelfranken: für Handwerk und kleine Unternehmen von Ansbach und Rothenburg bis Weißenburg. Erstgespräch kostenlos.',
+    lead: 'Für Betriebe zwischen Ansbach, Rothenburg, Dinkelsbühl, Gunzenhausen und Weißenburg. Aufbau, Texte, Technik und Betreuung kommen aus Merkendorf.',
+    projekt: 'weiss-forst',
     areaServedType: 'AdministrativeArea',
-    areaServedName: 'Mittelfranken',
     sections: [
       {
-        heading: 'Region statt Großstadt-Agentur',
+        heading: 'Das ist beim Website-Auftrag dabei',
         paragraphs: [
-          'Viele Betriebe in Mittelfranken wollen keine Münchner Folie und kein Nürnberger Pitch-Deck. Sie wollen eine Seite, die der Meister erklären kann, und einen Ansprechpartner, der am nächsten Werktag antwortet. Sitz in Merkendorf, Landkreis Ansbach — die Fahrten nach Rothenburg oder Weißenburg sind Alltag, kein Projektzuschlag.',
-          'Lokale SEO in der Fläche heißt: konsistente NAP-Daten, Leistungsseiten, die echte Orte nennen, wo der Betrieb tätig ist, und ein Google-Unternehmensprofil, das nicht auf einer alten Hofadresse hängt.',
+          'Aufbau und Texte, Gestaltung für Handy und Schreibtisch, Impressum und Datenschutz, Hosting und Umzug der Domain. Auf Wunsch kommen Google-Unternehmensprofil, Anzeigen oder eine kleine App dazu.',
+          'Zuerst geht die Seite online, über die Kunden Sie anrufen. Erweiterungen folgen, wenn Sie sie brauchen.',
         ],
       },
       {
-        heading: 'Was „Website erstellen lassen Mittelfranken“ einschließt',
+        heading: 'Mehrere Orte, mehrere Gewerke',
         paragraphs: [
-          'Struktur und Texte, Impressum und Datenschutz, Mobil, Hosting, Weiterleitung der Domain. Optional: Google-Unternehmensprofil, Anzeigen, eine kleine App statt der Excel, die niemand mehr anfasst. Nicht alles am ersten Tag. Zuerst die Seite, auf der jemand anrufen kann.',
-          'Für Betriebe mit mehreren Gewerken oder mehreren Orten reicht eine Startseite mit vier Kacheln oft nicht. Dann braucht es eigene URLs — Dach, Sanitär, Einsatzgebiet — damit die Suche landet. All In Handwerk ist so gebaut; eine einzelne Unternehmensseite kann denselben Gedanken in kleinerem Maßstab nutzen.',
+          'Arbeitet Ihr Betrieb in mehreren Orten oder Gewerken, bekommt jedes Thema eine eigene Seite: Dach, Sanitär, Einsatzgebiet. Die Vermittlung All In Handwerk ist im großen Maßstab so aufgebaut.',
         ],
       },
       {
         heading: 'Beispiele aus der Region',
         paragraphs: [
-          'Glaserei und Forstbetrieb in Merkendorf, Vermittlung mit Gewerken darüber hinaus. Das sind keine Mockups. Wer eine Seite für Mittelfranken anfragt, sieht dort, wie der Ton und die Technik aussehen — und kann sagen, was davon passt und was nicht.',
+          'Die Glaserei Patrick Stettner und die Weiß Forst GbR kommen aus Merkendorf. Sehen Sie sich ihre Websites an und sagen Sie uns, was Ihnen gefällt und was bei Ihnen anders sein soll.',
+        ],
+      },
+      {
+        heading: 'Ein Ansprechpartner, kurze Fahrt',
+        paragraphs: [
+          'Christof Sörgel kommt nach Rothenburg oder Weißenburg, ohne die Fahrt extra zu berechnen. Er plant Ihre Website, baut sie und betreut sie nach dem Start.',
         ],
       },
     ],
-    pointsHeading: 'Worauf die Seite ausgelegt ist',
+    pointsHeading: 'So ist Ihre Website gebaut',
     points: [
-      'Auffindbar für Suchen mit Ort und Gewerk, nicht nur für den Markennamen',
-      'Anfrageweg, der auf dem Handy in zwei Tipps endet',
-      'Eine Technik, die später Ads, Profil und kleine Apps tragen kann',
+      'Auffindbar über Gewerk und Ort',
+      'In zwei Tipps vom Handy zur Anfrage',
+      'Erweiterbar um Anzeigen, Buchung oder App',
+      'Betreut von dem, der sie gebaut hat',
     ],
     faqs: [
       {
-        q: 'Website erstellen lassen in Mittelfranken — von wo aus arbeiten Sie?',
-        a: 'Aus Merkendorf im Landkreis Ansbach. Gespräche in der Region oder online. Die Seite hosten wir so, dass sie schnell lädt — nicht auf einem Baukasten, den niemand mehr einloggen kann.',
+        q: 'Von wo aus arbeiten Sie?',
+        a: 'Aus Merkendorf im Landkreis Ansbach. Gespräche finden bei Ihnen im Betrieb oder online statt.',
       },
       {
         q: 'Kommen Sie auch nach Rothenburg, Gunzenhausen oder Weißenburg?',
-        a: 'Ja, wenn ein Termin vor Ort hilft. Viele Korrekturen gehen schneller über Bildschirm. Den Betrieb sehen wir uns an, bevor wir Texte erfinden.',
+        a: 'Ja, wenn ein Termin vor Ort hilft. Wir sehen uns den Betrieb gern an, bevor wir Texte schreiben. Korrekturen gehen am Bildschirm schneller.',
       },
       {
-        q: 'Ist lokale SEO außerhalb von Nürnberg überhaupt möglich?',
-        a: 'Ja. Die Suchen sind kleiner, die Absicht oft klarer („Forstbetrieb Gunzenhausen“, „Glaserei Ansbach“). Genau dafür braucht es keine nationale Kampagne, sondern korrekte Daten, klare Leistungsseiten und ein gepflegtes Profil.',
+        q: 'Bringt lokale SEO auch außerhalb von Nürnberg etwas?',
+        a: 'Ja. In kleineren Orten suchen weniger Menschen, dafür wissen sie oft genau, was sie brauchen, etwa „Forstbetrieb Gunzenhausen“. Mit richtigen Daten, klaren Leistungsseiten und einem gepflegten Profil erscheinen Sie bei solchen Suchen.',
       },
     ],
   },
 ]
 
-const BY_PATH = new Map<string, WebdesignLocalPage>(
-  WEBDESIGN_LOCAL_PAGES.map((page) => [page.path, page]),
-)
-
-export function getWebdesignLocalByPath(
-  pathname: string,
-): WebdesignLocalPage | undefined {
-  return BY_PATH.get(pathname)
+export function getWebdesignLocalByPath(pathname: string): WebdesignLocalPage | undefined {
+  return WEBDESIGN_LOCAL_PAGES.find((page) => page.path === pathname)
 }
-
-export const WEBDESIGN_LOCAL_PATHS = WEBDESIGN_LOCAL_PAGES.map(
-  (page) => page.path,
-) as [string, ...string[]]

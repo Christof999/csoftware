@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import { DocumentMeta } from './components/DocumentMeta'
 import { Layout } from './components/Layout'
-import { ContactPage } from './pages/ContactPage'
+import { Contact } from './components/Contact'
 import { LocalWebdesignPage } from './pages/LocalWebdesignPage'
 import { DatenschutzPage } from './pages/DatenschutzPage'
 import { HomePage } from './pages/HomePage'
@@ -30,7 +30,7 @@ export default function App() {
           <Route path="software" element={<SoftwarePage />} />
           <Route path="blog" element={<BlogRoute />} />
           <Route path="blog/:slug" element={<BlogPostRoute />} />
-          <Route path="kontakt" element={<ContactPage />} />
+          <Route path="kontakt" element={<Contact />} />
           <Route path="ueber-uns" element={<AboutPage />} />
           <Route path="dozent" element={<DozentPage />} />
           <Route path="impressum" element={<ImpressumPage />} />

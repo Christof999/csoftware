@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Seitenkopf } from '../components/Bausteine'
 import { BlogListSkeleton } from '../components/blog/BlogListSkeleton'
 import {
   fetchBlogListFromApi,
@@ -9,9 +9,7 @@ import {
 import { formatBlogDate } from '../lib/blogPosts'
 import { getPrerenderedList } from '../lib/blogPrerenderStore'
 import { getLocalBlogListItems } from '../lib/localBlogPosts'
-import { fadeInUp, staggerContainer } from '../lib/motion'
 import type { BlogPostListItem } from '../types/blog'
-import { SITE_NAME } from '../site'
 
 export function BlogPage() {
   // Die Liste steht synchron bereit: im Prerender für echte Links auf
@@ -62,101 +60,53 @@ export function BlogPage() {
   const showSkeleton = loading && posts.length === 0
 
   return (
-    <div>
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <motion.p
-              custom={0}
-              variants={fadeInUp}
-              className="text-xs font-medium uppercase tracking-widest text-shell-muted"
-            >
-              Insights
-            </motion.p>
-            <motion.h1
-              custom={1}
-              variants={fadeInUp}
-              className="mt-6 h-seite"
-            >
-              Blog
-            </motion.h1>
-            <motion.p
-              custom={2}
-              variants={fadeInUp}
-              className="mt-6 text-base leading-relaxed text-shell-muted"
-            >
-              Praxis zu E-Rechnung, DATEV-Nachweis, Nachkalkulation und Posteingang
-              für Handwerk und Bau — plus ältere Beiträge zu Webdesign, SEO und
-              Digitalisierung von {SITE_NAME}.
-            </motion.p>
-          </motion.div>
-        </div>
+    <>
+      <Seitenkopf titel="Blog für Handwerk und Bau">
+        <p>
+          Praxis zu E-Rechnung, Arbeitszeit, Nachkalkulation und Posteingang, dazu Websites, SEO und
+          Automatisierung.
+        </p>
+      </Seitenkopf>
+
+      <section className="bg-paper pb-20 sm:pb-28">
+        {showSkeleton && (
+          <div role="status" aria-live="polite" className="rand py-14">
+            <span className="sr-only">Beiträge werden geladen</span>
+            <BlogListSkeleton />
+          </div>
+        )}
+
+        {error && (
+          <p className="rand py-14 text-lg" role="alert">
+            {error}
+          </p>
+        )}
+
+        {!loading && !error && posts.length === 0 && (
+          <p className="rand py-14 text-lg" role="status">
+            Hier erscheinen bald die ersten Beiträge.
+          </p>
+        )}
+
+        <ul>
+          {posts.map((post) => (
+            <li key={post.id} className="border-b border-ink">
+              <Link
+                to={`/blog/${encodeURIComponent(post.slug)}`}
+                className="rand grid gap-3 py-8 transition-colors duration-300 hover:bg-ink hover:text-paper lg:grid-cols-[10rem_minmax(0,1fr)_24rem] lg:gap-12 lg:py-10"
+              >
+                <time dateTime={post.publishedAt.toISOString()} className="text-[17px] opacity-75 lg:pt-1.5">
+                  {formatBlogDate(post.publishedAt)}
+                </time>
+                <h2 className="text-balance text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                  {post.title}
+                </h2>
+                <p className="text-[17px] leading-snug opacity-80 lg:pt-1.5">{post.metaDescription}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
-
-      <section className="bg-gallery-bg py-12 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          {showSkeleton && (
-            <div role="status" aria-live="polite">
-              <span className="sr-only">Beiträge werden geladen</span>
-              <BlogListSkeleton />
-            </div>
-          )}
-
-          {error && (
-            <div
-              className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-5 text-sm text-amber-950"
-              role="alert"
-            >
-              {error}
-            </div>
-          )}
-
-          {!loading && !error && posts.length === 0 && (
-            <p className="text-sm text-shell-muted" role="status">
-              Noch keine veröffentlichten Beiträge in der Datenbank.
-            </p>
-          )}
-
-          {posts.length > 0 && (
-            <ul className="divide-y divide-gallery-line border-y border-gallery-line">
-              {posts.map((post) => (
-                <li
-                  key={post.id}
-                  className="py-8 first:pt-0 last:pb-0"
-                >
-                  <article>
-                    <time
-                      dateTime={post.publishedAt.toISOString()}
-                      className="text-xs font-medium uppercase tracking-widest text-shell-subtle"
-                    >
-                      {formatBlogDate(post.publishedAt)}
-                    </time>
-                    <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-gallery-ink">
-                      <Link
-                        to={`/blog/${encodeURIComponent(post.slug)}`}
-                        className="transition hover:text-brand-text"
-                      >
-                        {post.title}
-                      </Link>
-                    </h2>
-                    {post.metaDescription ? (
-                      <p className="mt-3 text-sm leading-relaxed text-shell-muted">
-                        {post.metaDescription}
-                      </p>
-                    ) : null}
-                    <Link
-                      to={`/blog/${encodeURIComponent(post.slug)}`}
-                      className="mt-4 inline-flex text-sm font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                    >
-                      Weiterlesen
-                    </Link>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-    </div>
+    </>
   )
 }

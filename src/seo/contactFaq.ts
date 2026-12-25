@@ -1,21 +1,19 @@
-/** FAQ für Kontaktseite — gleicher Inhalt für UI und JSON-LD (FAQPage). */
+/** Fragen der Kontaktseite, auch für die strukturierten Daten (FAQPage). */
 export const CONTACT_FAQ_ITEMS = [
   {
     q: 'Was kostet eine Website?',
-    a: 'Die Kosten richten sich nach Umfang, Funktionen und Pflege: eine schlanke Landingpage mit klarem Auftritt und Kontaktfokus liegt in einer anderen Preisklasse als eine mehrsprachige Unternehmenswebsite mit Schnittstellen oder Buchungslogik. Als Orientierung: einfache, professionell umgesetzte Auftritte starten typischerweise im unteren vierstelligen Bereich; komplexere Projekte skalieren entsprechend. Im unverbindlichen Erstgespräch klären wir Ziele, Seitenstruktur und technische Anforderungen — danach erhalten Sie eine nachvollziehbare Einschätzung ohne versteckte Posten.',
+    a: 'Eine klar abgegrenzte Unternehmenswebsite liegt meist im unteren bis mittleren vierstelligen Bereich, eine Landingpage darunter. Mehrere Sprachen, Schnittstellen oder ein Buchungssystem kosten mehr. Im Erstgespräch klären wir Ziel und Umfang, danach bekommen Sie eine nachvollziehbare Einschätzung.',
   },
   {
     q: 'Wie lange dauert die Umsetzung?',
-    a: 'Für eine klar abgegrenzte Website mit abgestimmtem Content rechnen wir häufig mit etwa zwei bis vier Wochen bis zum Go-live, sofern Texte und Bilder zeitnah liegen. Größere Sites, individuelle Web-Apps oder Schnittstellen zu Drittsystemen brauchen mehr Iterationen, Tests und Abnahmen — dann sind mehrere Monate realistisch. Nach dem Kick-off legen wir Meilensteine fest (Wireframes, Designfreigabe, technische Integration), damit Sie jederzeit wissen, was als Nächstes ansteht und wann Sie mit Feedback eingebunden werden.',
+    a: 'Eine klar abgegrenzte Website ist häufig nach zwei bis vier Wochen online, sofern Texte und Bilder zeitnah vorliegen. Größere Websites, Web-Apps und Schnittstellen brauchen mehrere Monate. Zu Beginn legen wir fest, wann Sie Entwürfe sehen und wann wir Ihre Rückmeldung brauchen.',
   },
   {
-    q: 'Ich habe nur eine vage Idee — ist das okay?',
-    a: 'Ja, das ist sogar häufig der beste Ausgangspunkt. Viele Auftraggeber kommen mit einer groben Richtung, einem Problem („Wir werden online kaum gefunden“) oder einem Wunschbild — aus genau daraus entstehen gemeinsam Zielgruppe, Seitenstruktur und Tonality. Wir übersetzen Ihre Intention in ein konkretes Konzept: welche Seiten braucht es, welche Botschaft steht oben, welche Aktion sollen Besucher ausführen. Sie müssen keine fertige Spezifikation mitbringen; Klarheit entsteht Schritt für Schritt im Dialog.',
+    q: 'Ich habe nur eine grobe Idee. Reicht das?',
+    a: 'Ja. Beschreiben Sie das Problem, zum Beispiel „Wir werden online kaum gefunden“. Im Gespräch klären wir, welche Seiten Sie brauchen, was oben stehen soll und was Besucher tun sollen.',
   },
   {
-    q: 'Ich brauche nur eine Kleinigkeit — lohnt sich das Schreiben?',
-    a: 'Auf jeden Fall. Kleinere Aufgaben — ein neuer Abschnitt auf der Website, Optimierung der Meta-Daten, ein druckfertiges Update, eine technische Korrektur — sind genau der Alltag, den wir gerne übernehmen, statt nur Großprojekte zu machen. Schreiben Sie kurz, was Sie brauchen; wir sagen ehrlich, ob sich der Aufwand lohnt oder ob eine einmalige Schulung die bessere Lösung ist. So vermeiden Sie teure Pakete für Probleme, die sich mit wenigen gezielten Stunden lösen lassen.',
+    q: 'Übernehmen Sie auch kleine Aufgaben?',
+    a: 'Ja. Ein neuer Abschnitt, bessere Seitentitel, ein druckfertiger Flyer oder eine technische Korrektur gehören zum Alltag. Schreiben Sie kurz, was Sie brauchen. Sie erfahren auch, wenn sich der Aufwand nicht lohnt.',
   },
 ] as const
-
-export type ContactFaqItem = (typeof CONTACT_FAQ_ITEMS)[number]

@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Anfrage, Fragen } from '../components/Bausteine'
 import { HeldenStufe } from '../components/HeldenStufe'
-import { Schleife } from '../components/Schleife'
-import { REFERENZEN } from '../content/referenzen'
+import { Projekt, ProjektTafel } from '../components/Projekt'
+import { PERSON } from '../content/person'
 import { formatBlogDate } from '../lib/blogPosts'
 import { getLocalBlogListItems } from '../lib/localBlogPosts'
 import { HOME_PROCESS_STEPS } from '../seo/homeProcessSteps'
@@ -52,13 +52,6 @@ const PROGRAMS = [
   },
 ]
 
-const PERSON = [
-  ['Abschlüsse', 'Data Analyst (IHK), Geprüfter Wirtschaftsfachwirt (IHK)'],
-  ['Beruf', 'Product Owner für Reporting und Softwareentwicklung in der Fertigung'],
-  ['Unterricht', 'Dozent für Power BI, KI und Automatisierung'],
-  ['Standort', 'Merkendorf, Landkreis Ansbach'],
-]
-
 const QUESTIONS = [
   {
     q: 'Was kostet eine Website?',
@@ -80,59 +73,10 @@ const QUESTIONS = [
 
 const POSTS = getLocalBlogListItems().slice(0, 4)
 
-type ProjektProps = { id: string; titel: ReactNode; hell?: boolean }
-
-/** Name, Satz und echte Website eines Projekts, über dem Bild seines Betriebs. */
-function Projekt({ id, titel, hell = false }: ProjektProps) {
-  const r = REFERENZEN.find((x) => x.id === id)!
-  return (
-    <div
-      className={`rand relative flex h-full flex-col justify-end gap-8 pb-8 pt-20 sm:pb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12 ${
-        hell ? '' : 'bg-gradient-to-t from-ink via-ink/55 to-ink/10 lg:bg-gradient-to-tr lg:via-ink/50'
-      }`}
-    >
-      <a
-        href={r.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-        aria-hidden
-        className="group order-first block w-full shrink-0 overflow-hidden rounded-xl shadow-2xl shadow-black/50 ring-1 ring-white/15 sm:w-2/3 lg:order-last lg:mb-2 lg:w-[44vw]"
-      >
-        <img
-          src={r.image}
-          alt=""
-          width={1400}
-          height={875}
-          loading="lazy"
-          decoding="async"
-          className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
-        />
-      </a>
-      <div className="min-w-0">
-        <h2 className="plakat text-[clamp(4rem,10.4vw,11.5rem)]">{titel}</h2>
-        <p className={`mt-5 max-w-md text-lg leading-snug ${hell ? '' : 'text-paper/90'}`}>{r.claim}</p>
-        <a
-          href={r.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`btn mt-6 ${hell ? 'btn-schwarz hover:bg-paper' : 'bg-paper text-ink hover:bg-brand'}`}
-        >
-          {r.host}
-          <ArrowUpRight className="h-5 w-5" aria-hidden />
-        </a>
-      </div>
-    </div>
-  )
-}
-
-const TAFEL =
-  'relative overflow-hidden motion-safe:sticky motion-safe:top-16 h-[calc(100svh-4rem)] min-h-[620px] text-paper'
-
 export function HomePage() {
   return (
     <>
-      <HeldenStufe project={<Projekt id="weiss-forst" titel={<>Weiß<br />Forst</>} />}>
+      <HeldenStufe project={<Projekt id="weiss-forst" />}>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
           <h1 className="plakat text-[clamp(2.6rem,min(5.9vw,10svh),7rem)] sm:max-lg:portrait:text-[12vw]">
             Websites und Software
@@ -145,54 +89,17 @@ export function HomePage() {
             <p className="text-lg leading-snug text-paper/90">
               Christof Sörgel aus Merkendorf entwirft, baut und betreut beides selbst.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link to="/kontakt" className="btn-rot group">
-                Projekt anfragen
-                <ArrowRight className="pfeil h-5 w-5" aria-hidden />
-              </Link>
-              <a href={SITE_PHONE_TEL} className="py-2 font-medium underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
-                {SITE_PHONE_DISPLAY}
-              </a>
+            <div className="mt-5">
+              <Anfrage />
             </div>
           </div>
         </div>
       </HeldenStufe>
 
       <div id="referenzen" className="scroll-mt-16">
-        <section className={`${TAFEL} bg-ink`}>
-          <img
-            src="/projekte/glas.webp"
-            alt=""
-            width={1600}
-            height={1200}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <Projekt id="glasermeister" titel={<>Der Glaser&shy;meister</>} />
-        </section>
-        <section className={`${TAFEL} bg-ink`}>
-          <Schleife src="/projekte/handwerk.mp4" poster="/projekte/handwerk.webp" />
-          <Projekt id="allinhandwerk" titel={<>All in<br />Handwerk</>} />
-        </section>
-        <section className={`${TAFEL} bg-[#f3c300] !text-ink`}>
-          <img
-            src="/projekte/tape.webp"
-            alt=""
-            width={700}
-            height={626}
-            loading="lazy"
-            className="absolute -left-10 top-6 w-52 -rotate-12 sm:left-[4%] sm:top-[7%] sm:w-72 lg:w-[22vw]"
-          />
-          <img
-            src="/projekte/mug.webp"
-            alt=""
-            width={634}
-            height={700}
-            loading="lazy"
-            className="absolute right-4 top-2 hidden w-[13vw] rotate-6 lg:right-[5%] lg:block"
-          />
-          <Projekt id="werkbank" titel="Werkbank" hell />
-        </section>
+        <ProjektTafel id="glasermeister" haften />
+        <ProjektTafel id="allinhandwerk" haften />
+        <ProjektTafel id="werkbank" haften />
       </div>
 
       <section id="leistungen" className="relative scroll-mt-16 bg-paper py-20 sm:py-28">
@@ -308,20 +215,7 @@ export function HomePage() {
       </section>
 
       <section id="fragen" className="relative scroll-mt-16 bg-gallery-surface py-20 sm:py-28">
-        <div className="rand grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <h2 className="plakat text-[clamp(3.25rem,7.4vw,8rem)]">Häufige Fragen</h2>
-          <div className="border-t border-ink">
-            {QUESTIONS.map((item, i) => (
-              <details key={item.q} open={i === 0} className="group border-b border-ink">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <Plus className="h-6 w-6 shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden />
-                </summary>
-                <p className="max-w-2xl pb-6 text-[17px] leading-relaxed text-shell-muted">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
+        <Fragen items={QUESTIONS} />
         <div id="blog" className="rand mt-20 scroll-mt-20 sm:mt-28">
           <div className="flex items-end justify-between gap-6">
             <h2 className="h-abschnitt">Neu im Blog</h2>

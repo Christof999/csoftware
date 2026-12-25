@@ -1,265 +1,147 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-
-const FACTS = [
-  {
-    label: "Abschlüsse",
-    value: "Data Analyst (IHK), Geprüfter Wirtschaftsfachwirt (IHK)",
-  },
-  {
-    label: "Beruf",
-    value:
-      "Product Owner für Reporting und Inhouse Development in der Fertigung",
-  },
-  {
-    label: "Formate",
-    value: "Präsenz in Mittelfranken oder live online, ganze Kurstage",
-  },
-];
+import { ArrowUpRight } from 'lucide-react'
+import { Abschluss, Anfrage, Seitenkopf, Zeile } from '../components/Bausteine'
 
 const TOPICS = [
   {
-    title: "Power BI von der Quelle bis zur Kennzahl",
-    text: "Daten aus Excel und SQL in Power Query bereinigen, ein Sternschema aufbauen und DAX-Measures schreiben. Jede Kennzahl prüfen die Teilnehmenden zum Schluss gegen die Quelldaten.",
+    title: 'Power BI',
+    text: 'Daten aus Excel und SQL in Power Query bereinigen, ein Sternschema aufbauen und DAX-Measures schreiben. Zum Schluss prüfen die Teilnehmenden jede Kennzahl gegen die Quelldaten.',
   },
   {
-    title: "Microsoft Copilot und KI in Excel",
-    text: "Mit Copilot Aufgaben aus dem Büroalltag bearbeiten und mit KI Formeln und Auswertungen in Excel vorbereiten. Die Teilnehmenden lernen, wie sie eine Aufgabe beschreiben und das Ergebnis anhand ihrer Beispieldaten prüfen.",
+    title: 'Copilot & KI in Excel',
+    text: 'Mit Microsoft Copilot Aufgaben aus dem Büroalltag bearbeiten und mit KI Formeln und Auswertungen vorbereiten. Die Teilnehmenden lernen, eine Aufgabe klar zu beschreiben und das Ergebnis an Beispieldaten zu prüfen.',
   },
   {
-    title: "Automatisierung mit n8n und Power Automate",
-    text: "Abläufe über Webhooks und Schnittstellen verbinden, Fehler bewusst auslösen und im Ausführungsprotokoll verfolgen. KI-Schritte im Workflow bekommen eine Prüfung, bevor ein Ergebnis weiterläuft.",
+    title: 'n8n & Power Automate',
+    text: 'Abläufe über Webhooks und Schnittstellen verbinden, Fehler bewusst auslösen und im Ausführungsprotokoll verfolgen. Jeder KI-Schritt bekommt eine Prüfung, bevor sein Ergebnis weiterläuft.',
   },
-];
+]
 
 const PRACTICE = [
-  "In meiner Festanstellung schule ich Kolleginnen und Kollegen live online in Gruppen von vier bis zehn Personen. Die Schulungen reichen von den Grundlagen in Power BI bis zum Einsatz von Microsoft Copilot und KI in Excel.",
-  "Ich erkläre Fachbereichen, wie Kennzahlen entstehen, und prüfe Berichte mit ihnen gegen die Daten aus Microsoft Dynamics NAV.",
-  "Ich habe Fachbereiche in Power Automate geschult.",
-  "Mit SØRGEL-design baue ich Software und Workflows mit KI für Betriebe und dokumentiere sie so, dass das Team sie selbst betreibt.",
-];
+  'In meiner Festanstellung schule ich Kolleginnen und Kollegen live online in Gruppen von vier bis zehn Personen, von den Grundlagen in Power BI bis zu Microsoft Copilot und KI in Excel.',
+  'Ich erkläre Fachbereichen, wie Kennzahlen entstehen, und prüfe Berichte mit ihnen gegen die Daten aus Microsoft Dynamics NAV.',
+  'Ich habe Fachbereiche in Power Automate geschult.',
+  'Mit SØRGEL-design baue ich Software und Workflows mit KI für Betriebe und dokumentiere sie so, dass das Team sie selbst betreibt.',
+]
+
+const QUALIFICATION = [
+  ['Data Analyst (IHK)', 'Datenanalyse, Datenmodellierung und Auswertung mit SQL und Power BI'],
+  ['Geprüfter Wirtschaftsfachwirt (IHK)', 'Betriebswirtschaft, Personal und Unternehmensführung'],
+  ['Ausbildereignungsprüfung (AEVO)', 'Bestanden im April 2021 bei der IHK Nürnberg für Mittelfranken'],
+  ['Beruf', 'Product Owner für Reporting und Inhouse Development in der Fertigung'],
+]
 
 // Material, das öffentlich und frei nutzbar ist. Nur Repositories mit Anleitung aufnehmen.
 const MATERIAL = [
   {
-    title: "n8n-Monitor für Websites",
-    text: "Workflow mit Einrichtungsanleitung: HTTP-Status, Antwortzeit und Pflichtwort prüfen, Alarm per E-Mail.",
-    href: "https://github.com/Christof999/n8n-kmu-starter",
+    title: 'n8n-Monitor für Websites',
+    text: 'Workflow mit Einrichtungsanleitung: HTTP-Status, Antwortzeit und Pflichtwort prüfen, Alarm per E-Mail.',
+    href: 'https://github.com/Christof999/n8n-kmu-starter',
   },
   {
-    title: "n8n selbst hosten",
-    text: "Deutsche Anleitung für Docker Compose mit PostgreSQL und Caddy samt HTTPS.",
-    href: "https://github.com/Christof999/n8n-selbst-hosten",
+    title: 'n8n selbst hosten',
+    text: 'Deutsche Anleitung für Docker Compose mit PostgreSQL und Caddy samt HTTPS.',
+    href: 'https://github.com/Christof999/n8n-selbst-hosten',
   },
   {
-    title: "Vorlagen für Claude Code",
-    text: "Projektanweisungen, Sicherheits-Hooks und ein Review-Skill auf Deutsch.",
-    href: "https://github.com/Christof999/claude-code-vorlagen",
+    title: 'Vorlagen für Claude Code',
+    text: 'Projektanweisungen, Sicherheits-Hooks und ein Review-Skill auf Deutsch.',
+    href: 'https://github.com/Christof999/claude-code-vorlagen',
   },
-];
-
-const linkClass =
-  "font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink";
+]
 
 export function DozentPage() {
   return (
-    <div>
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <p className="text-xs font-medium uppercase tracking-widest text-shell-muted">
-            Dozent · Christof Sörgel
-          </p>
-          <h1 className="mt-10 max-w-[22ch] h-seite">
-            Dozent für Power BI und KI{" "}
-            <span className="text-shell-muted">
-              in Weiterbildung und Firmenschulung.
-            </span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-shell-muted">
-            Ich betreue das Reporting in einem Fertigungsbetrieb und schule
-            Kolleginnen und Kollegen in Power BI und im Umgang mit KI. Diese
-            Praxis bringe ich in Kurse von Bildungsträgern und in Schulungen
-            für Unternehmen.
-          </p>
-          <dl className="mt-12 grid gap-6 border-t border-gallery-line pt-8 sm:grid-cols-3">
-            {FACTS.map((fact) => (
-              <div key={fact.label}>
-                <dt className="text-xs font-medium uppercase tracking-widest text-shell-muted">
-                  {fact.label}
-                </dt>
-                <dd className="mt-2 text-base leading-relaxed text-gallery-ink">
-                  {fact.value}
-                </dd>
+    <>
+      <Seitenkopf titel="Dozent für Power BI, KI und Automatisierung.">
+        <p>
+          Ich betreue das Reporting in einem Fertigungsbetrieb und schule dort Kolleginnen und
+          Kollegen. Diese Praxis bringe ich in Kurse von Bildungsträgern und in Firmenschulungen, in
+          Mittelfranken vor Ort oder live online.
+        </p>
+        <Anfrage knopf="Lehrauftrag anfragen" />
+      </Seitenkopf>
+
+      <section className="bg-paper py-20 sm:py-28">
+        <h2 className="rand h-abschnitt">Themen, die ich unterrichte</h2>
+        <ul className="mt-10 border-t border-ink sm:mt-14">
+          {TOPICS.map((topic) => (
+            <li key={topic.title} className="border-b border-ink">
+              <div className="rand grid gap-4 py-8 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+                <h3 className="plakat text-[clamp(min(11.5vw,3rem),6.4vw,7.5rem)]">{topic.title}</h3>
+                <p className="max-w-xl text-lg leading-snug">{topic.text}</p>
               </div>
-            ))}
-          </dl>
-          <div className="mt-12">
-            <Link
-              to="/kontakt"
-              className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink"
-            >
-              Lehrauftrag anfragen
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="border-b border-gallery-line bg-gallery-bg py-16 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <h2 className="h-abschnitt">
-            Themen, die ich unterrichte
+      <section className="bg-ink py-20 text-paper sm:py-28">
+        <div className="rand grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
+          <h2 className="plakat text-balance text-[clamp(min(12vw,3.25rem),7.4vw,8.5rem)]">
+            Eine Übung: Zwei Wege, eine Zahl.
           </h2>
-          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
-            {TOPICS.map((topic) => (
-              <li
-                key={topic.title}
-                className="rounded-xl border border-gallery-line bg-gallery-surface px-6 py-6"
-              >
-                <h3 className="font-display text-lg font-semibold text-gallery-ink">
-                  {topic.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-shell-muted">
-                  {topic.text}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <div className="max-w-3xl">
-            <h2 className="h-abschnitt">
-              Beispielübung für Power BI und KI
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-shell-muted">
-              Die Gruppe lädt einen Verkaufsdatensatz in Power BI, bereinigt ihn
-              in Power Query und schreibt ein erstes DAX-Measure für den Umsatz.
-              Danach bittet sie eine KI um eine SQL-Abfrage, die denselben Wert
-              aus der Quelle liest. Stimmen beide Zahlen nicht überein, sucht
-              die Gruppe den Filter, der die Abweichung erzeugt, und erklärt
-              ihn.
+          <div className="max-w-xl space-y-4 text-lg leading-relaxed text-paper/90">
+            <p>
+              Die Gruppe lädt einen Verkaufsdatensatz in Power BI, bereinigt ihn in Power Query und
+              schreibt ein erstes DAX-Measure für den Umsatz. Danach bittet sie eine KI um eine
+              SQL-Abfrage, die denselben Wert aus der Quelle liest.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-shell-muted">
-              Die Teilnehmenden arbeiten mit Beispieldaten und erklären am
-              Ende, wie sie ihr Ergebnis geprüft haben.
+            <p>
+              Weichen die Zahlen ab, sucht die Gruppe den Filter, der den Unterschied erzeugt, und
+              erklärt ihn.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-gallery-line bg-gallery-bg py-16 sm:py-20">
-        <div className="rand mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="h-abschnitt">
-              Lehrpraxis
-            </h2>
-            <ul className="mt-8 space-y-4">
+      <section className="bg-paper pb-10 pt-20 sm:pb-14 sm:pt-28">
+        <div className="rand">
+          <Zeile titel="Lehrpraxis">
+            <ul className="-mt-4">
               {PRACTICE.map((item) => (
-                <li
-                  key={item.slice(0, 40)}
-                  className="flex gap-2.5 text-base leading-relaxed text-shell-muted"
-                >
-                  <span
-                    className="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-shell-subtle"
-                    aria-hidden
-                  />
+                <li key={item} className="border-b border-ink/30 py-4 last:border-0">
                   {item}
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <h2 className="h-abschnitt">
-              Qualifikation
-            </h2>
-            <dl className="mt-8 space-y-6">
-              <div>
-                <dt className="font-display text-lg font-semibold text-gallery-ink">
-                  Data Analyst (IHK)
-                </dt>
-                <dd className="mt-1 text-base leading-relaxed text-shell-muted">
-                  Datenanalyse, Datenmodellierung und Auswertung mit SQL und
-                  Power BI.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-display text-lg font-semibold text-gallery-ink">
-                  Geprüfter Wirtschaftsfachwirt (IHK)
-                </dt>
-                <dd className="mt-1 text-base leading-relaxed text-shell-muted">
-                  Betriebswirtschaft, Personal und Unternehmensführung.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-display text-lg font-semibold text-gallery-ink">
-                  Ausbildereignungsprüfung (AEVO)
-                </dt>
-                <dd className="mt-1 text-base leading-relaxed text-shell-muted">
-                  Bestanden im April 2021 bei der IHK Nürnberg für Mittelfranken.
-                </dd>
-              </div>
+          </Zeile>
+          <Zeile titel="Qualifikation">
+            <dl className="-mt-4">
+              {QUALIFICATION.map(([name, text]) => (
+                <div key={name} className="border-b border-ink/30 py-4 last:border-0">
+                  <dt className="text-xl font-semibold tracking-tight">{name}</dt>
+                  <dd className="mt-1 text-shell-muted">{text}</dd>
+                </div>
+              ))}
             </dl>
-          </div>
+          </Zeile>
+          <Zeile titel="Freies Lernmaterial">
+            <ul className="-mt-4">
+              {MATERIAL.map((item) => (
+                <li key={item.href} className="border-b border-ink/30 last:border-0">
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start justify-between gap-6 py-4 hover:text-brand-text"
+                  >
+                    <span>
+                      <span className="block text-xl font-semibold tracking-tight">{item.title}</span>
+                      <span className="mt-1 block text-shell-muted">{item.text}</span>
+                    </span>
+                    <ArrowUpRight className="mt-1 h-6 w-6 shrink-0" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Zeile>
         </div>
       </section>
 
-      <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <h2 className="h-abschnitt">
-            Freies Lernmaterial
-          </h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-            {MATERIAL.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block h-full rounded-xl border border-gallery-line bg-gallery-bg px-5 py-5 transition hover:-translate-y-0.5 hover:border-stone-400"
-                >
-                  <p className="font-display text-lg font-semibold text-gallery-ink">
-                    {item.title}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-shell-muted">
-                    {item.text}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-base text-shell-muted">
-            Wie ich KI in Software und Abläufen einsetze, zeigen die{" "}
-            <Link to="/software" className={linkClass}>
-              Programme von SØRGEL-design
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-brand py-14 sm:py-20">
-        <div className="rand mx-auto flex max-w-[1680px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-ink h-abschnitt">
-              Kurstage für Ihre Gruppe planen
-            </h2>
-            <p className="mt-3 max-w-xl text-base text-ink">
-              Schreiben Sie mir Kurs, Zeitraum und Vorwissen der Gruppe. Ich
-              antworte innerhalb eines Werktags.
-            </p>
-          </div>
-          <Link
-            to="/kontakt"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-paper hover:text-ink"
-          >
-            Lehrauftrag anfragen
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-      </section>
-    </div>
-  );
+      <Abschluss titel="Kurstage für Ihre Gruppe planen" knopf="Lehrauftrag anfragen">
+        Schreiben Sie mir Kurs, Zeitraum und Vorwissen der Gruppe. Ich antworte innerhalb eines
+        Werktags.
+      </Abschluss>
+    </>
+  )
 }

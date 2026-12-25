@@ -5,12 +5,8 @@
 export const SITE_NAME = 'SØRGEL-design'
 export const SITE_NAME_ASCII = 'SORGEL-design'
 
-/** Kurz für Meta-Titel / JSON-LD */
-export const SITE_TAGLINE =
-  'Unternehmenssoftware, Automatisierung & KI — dazu Webdesign, SEO, Google Ads und Media Design'
-
 export const SITE_DESCRIPTION =
-  `${SITE_NAME}: eigene Unternehmenssoftware (Zeiterfassung, Auftrag & Rechnung, KI-Posteingang), Automatisierung von Abläufen mit n8n und KI — dazu Webdesign, SEO, Google Ads und Media Design für eine einheitliche Marke online & offline.`
+  `${SITE_NAME}: Websites und Software für Betriebe in Mittelfranken. Dazu lokale SEO, Google Ads, Automatisierung mit n8n und Print, alles von Christof Sörgel aus Merkendorf.`
 
 /** Canonical & Open-Graph: z. B. https://www.example.de (ohne Slash am Ende) */
 export const SITE_ORIGIN = (

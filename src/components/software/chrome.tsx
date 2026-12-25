@@ -1,6 +1,3 @@
-import { motion } from 'framer-motion'
-import { EASE_OUT } from './mockupTokens'
-
 /**
  * Rahmen und Bausteine für die nachgebauten Programm-Ansichten.
  *
@@ -37,7 +34,7 @@ export function BrowserChrome({
       {/* Auf dem Handy ist das eine Büro-Ansicht in Taschenformat — Tabellen
           darin lassen sich schieben. Ohne Hinweis probiert das niemand. */}
       <p className="border-t border-[#e5e7eb] bg-[#f3f4f6] px-3 py-1.5 text-center text-[9px] text-[#9ca3af] sm:hidden">
-        Büro-Ansicht — seitlich scrollbar
+        Büro-Ansicht, seitlich scrollbar
       </p>
     </div>
   )
@@ -62,33 +59,5 @@ export function PhoneChrome({
       </div>
       {children}
     </div>
-  )
-}
-
-/** Hinweis unter einer Ansicht. */
-export function MockupNote({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-[11px] leading-relaxed text-shell-subtle">{children}</p>
-}
-
-/** Blendet eine Ansicht beim Scrollen ein. */
-export function Reveal({
-  children,
-  delay = 0,
-  className = '',
-}: {
-  children: React.ReactNode
-  delay?: number
-  className?: string
-}) {
-  return (
-    <motion.div
-      initial={{ y: 12 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ delay, duration: 0.45, ease: EASE_OUT }}
-      className={`min-w-0 ${className}`}
-    >
-      {children}
-    </motion.div>
   )
 }

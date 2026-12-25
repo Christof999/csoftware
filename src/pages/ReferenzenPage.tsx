@@ -1,147 +1,42 @@
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { ExternalSiteLink, SitePreview } from '../components/referenzen/SitePreview'
+import { Abschluss, Anfrage, Seitenkopf } from '../components/Bausteine'
+import { ProjektTafel } from '../components/Projekt'
 import { REFERENZEN } from '../content/referenzen'
-import { fadeInUp, staggerContainer } from '../lib/motion'
 
 export function ReferenzenPage() {
   return (
-    <div>
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
-              <motion.p
-                custom={0}
-                variants={fadeInUp}
-                className="text-xs font-medium uppercase tracking-widest text-shell-muted"
-              >
-                Referenzen
-              </motion.p>
-            </div>
+    <>
+      <Seitenkopf titel="Vier Projekte, alle online.">
+        <p>
+          Ein Forstbetrieb und eine Glaserei aus Merkendorf, eine Vermittlung für Handwerker und eine
+          Software fürs Handwerk. Öffnen Sie die Websites und klicken Sie sich durch.
+        </p>
+        <Anfrage />
+      </Seitenkopf>
 
-            <motion.h1
-              custom={1}
-              variants={fadeInUp}
-              className="mt-10 max-w-[22ch] h-seite"
-            >
-              Umgesetzte Websites,{' '}
-              <span className="text-shell-muted">die sich aufrufen lassen.</span>
-            </motion.h1>
-
-            <motion.p
-              custom={2}
-              variants={fadeInUp}
-              className="mt-8 max-w-2xl text-lg leading-relaxed text-shell-muted"
-            >
-              Vier Projekte aus der Praxis: eine Glaserei und ein Forstbetrieb in
-              Merkendorf, eine Vermittlung für Handwerksbetriebe und die
-              Landingpage der Handwerkersoftware Werkbank. Keine Mockups — die
-              Adressen funktionieren.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
-
-      {REFERENZEN.map((r, index) => (
-        <section
-          key={r.id}
-          id={r.id}
-          className={`scroll-mt-16 border-b border-gallery-line py-14 sm:py-20 ${
-            index % 2 === 0 ? 'bg-gallery-bg' : 'bg-gallery-surface'
-          }`}
-        >
-          <div className="rand mx-auto max-w-[1680px]">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
-              <a
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block min-w-0"
-              >
-                <SitePreview referenz={r} />
-                <span className="sr-only">{r.name} in neuem Tab öffnen</span>
-              </a>
-
-              <div>
-                <p className="font-mono text-xs text-shell-subtle">{r.n}</p>
-                <p className="mt-2 text-xs font-medium uppercase tracking-widest text-shell-muted">
-                  {r.location}
-                </p>
-                <h2 className="mt-4 h-abschnitt">
-                  {r.name}
-                </h2>
-                <p className="mt-5 text-base leading-relaxed text-shell-muted sm:text-lg">
-                  {r.lead}
-                </p>
-
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {r.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full border border-gallery-line bg-gallery-surface px-3 py-1 text-[11px] font-medium text-shell-muted"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                <ul className="mt-8 space-y-2.5">
-                  {r.done.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-2.5 text-sm leading-relaxed text-shell-muted"
-                    >
-                      <span
-                        className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-shell-subtle"
-                        aria-hidden
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <ExternalSiteLink
-                  href={r.url}
-                  className="mt-8 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink"
-                >
-                  {r.host} öffnen
-                </ExternalSiteLink>
-              </div>
+      {REFERENZEN.map((r) => (
+        <div key={r.id} id={r.id} className="scroll-mt-16">
+          <ProjektTafel id={r.id} />
+          <div className="bg-paper py-16 sm:py-24">
+            <div className="rand grid gap-10 lg:grid-cols-2 lg:gap-16">
+              <p className="max-w-2xl text-balance text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+                {r.lead}
+              </p>
+              <ul className="border-t border-ink">
+                {r.done.map((item) => (
+                  <li key={item} className="border-b border-ink/30 py-4 text-lg leading-snug">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </section>
+        </div>
       ))}
 
-      <section className="bg-gallery-surface py-14 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <h2 className="max-w-3xl h-abschnitt">
-            Der nächste Auftritt muss nicht wie der letzte sein.{' '}
-            <span className="text-shell-muted">Er muss zu Ihrem Betrieb passen.</span>
-          </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-shell-muted sm:text-lg">
-            Website, lokale Auffindbarkeit oder ein Verzeichnis mit mehreren
-            Gewerken — wir schauen uns an, was Sie brauchen, und bauen das.
-            Nicht das Raster einer Baukasten-Vorlage.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              to="/kontakt"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink active:scale-[0.98]"
-            >
-              Projekt anfragen
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link
-              to="/webdesign-merkendorf"
-              className="inline-flex items-center justify-center rounded-lg border border-gallery-line bg-gallery-bg px-6 py-3.5 text-sm font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98]"
-            >
-              Webdesign Merkendorf
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+      <Abschluss titel="Ihr Betrieb als Nächstes?">
+        Erzählen Sie, was Ihre Website können soll. Das Erstgespräch ist kostenlos, die Antwort kommt
+        innerhalb eines Werktags.
+      </Abschluss>
+    </>
   )
 }

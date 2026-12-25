@@ -1,236 +1,107 @@
-import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { fadeInUp, staggerContainer } from '../lib/motion'
+import { Abschluss, Anfrage, Seitenkopf, Zeile } from '../components/Bausteine'
+import { ProjektTafel } from '../components/Projekt'
+import { PERSON } from '../content/person'
 import {
   SITE_EMAIL,
   SITE_EMAIL_MAILTO,
   SITE_GOOGLE_BUSINESS_URL,
   SITE_LOCALITY,
-  SITE_NAME,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
   SITE_POSTAL_CODE,
   SITE_STREET,
 } from '../site'
-import { CursorGlow } from '../components/home/tech/CursorGlow'
+
+const link = 'font-semibold underline underline-offset-4 hover:text-brand-text'
 
 export function AboutPage() {
   return (
-    <div>
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <motion.p
-              custom={0}
-              variants={fadeInUp}
-              className="text-xs font-medium uppercase tracking-widest text-shell-muted"
-            >
-              Über uns
-            </motion.p>
-            <motion.h1
-              custom={1}
-              variants={fadeInUp}
-              className="mt-6 h-seite"
-            >
-              Wer hinter <span className="whitespace-nowrap">{SITE_NAME}</span> steht
-            </motion.h1>
-            <motion.p
-              custom={2}
-              variants={fadeInUp}
-              className="mt-6 text-base leading-relaxed text-shell-muted"
-            >
-              {SITE_NAME} ist die Einzelunternehmung von Christof Sörgel — mit Sitz in
-              Merkendorf und Fokus auf Kunden in Ansbach, Mittelfranken und der Region.
-              Websites, Web-Apps und Print entstehen bei uns aus einer Hand: klar
-              strukturiert, technisch solide und ohne unnötigen Ballast.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
+    <>
+      <Seitenkopf titel="Ich bin Christof Sörgel.">
+        <p>
+          Unter dem Namen SØRGEL-design baue ich Websites und Software für Betriebe in Mittelfranken.
+          Wer mich beauftragt, spricht vom ersten Gespräch bis zur letzten Korrektur mit mir.
+        </p>
+        <Anfrage />
+      </Seitenkopf>
 
-      <section className="border-b border-gallery-line bg-gallery-bg py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
-          <motion.article
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-40px' }}
-            variants={staggerContainer}
-          >
-            <motion.h2
-              custom={0}
-              variants={fadeInUp}
-              className="h-abschnitt"
-            >
-              Christof Sörgel — Inhaber & Ansprechpartner
-            </motion.h2>
-            <motion.p
-              custom={1}
-              variants={fadeInUp}
-              className="mt-4 text-sm leading-relaxed text-shell-muted"
-            >
-              Ich begleite Unternehmen dabei, online und offline professionell
-              aufzutreten: von der ersten Struktur-Idee über Design und Umsetzung bis
-              zum Launch und kleineren Anpassungen danach. Technisch setze ich auf
-              moderne Web-Standards (u. a. React, TypeScript, schnelles Hosting), bei
-              Print und Corporate Design auf konsistente Markenführung. Besonders
-              gerne arbeite ich mit Handwerk, Dienstleistern und kleineren Teams
-              zusammen, die eine verlässliche Partnerin oder einen verlässlichen
-              Partner für digitale Themen suchen — ohne Agentur-Pathos, dafür mit
-              direkter Kommunikation. Umgesetzte Websites liegen unter den{' '}
-              <Link
-                to="/referenzen"
-                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
-              >
+      <section className="bg-paper pb-10 pt-20 sm:pb-14 sm:pt-28">
+        <div className="rand">
+          <dl className="mb-20 border-t border-ink sm:mb-28">
+            {PERSON.map(([label, value]) => (
+              <div key={label} className="grid gap-1 border-b border-ink/30 py-5 sm:grid-cols-[5fr_7fr] sm:gap-16">
+                <dt className="text-lg text-shell-muted">{label}</dt>
+                <dd className="text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <Zeile titel="Aus der Praxis im Betrieb">
+            <p>
+              Im Hauptberuf betreue ich Reporting und Softwareentwicklung in einem
+              Fertigungsbetrieb. Von dort kenne ich Daten, Kennzahlen und Abläufe, wie sie in
+              Betrieben vorkommen. Darauf baue ich meine Programme auf.
+            </p>
+          </Zeile>
+          <Zeile titel="Für Handwerk und kleine Teams">
+            <p>
+              Am liebsten arbeite ich mit Handwerk, Dienstleistern und kleinen Teams. Wir klären, was
+              die Website oder das Programm leisten soll. Dann entwerfe und programmiere ich, und nach
+              dem Start kümmere ich mich um Änderungen.
+            </p>
+            <p>
+              Beispiele aus der Region finden Sie unter{' '}
+              <Link to="/referenzen" className={link}>
                 Referenzen
               </Link>
-              . Webdesign vor Ort:{' '}
-              <Link
-                to="/webdesign-merkendorf"
-                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
-              >
-                Merkendorf
-              </Link>
-              ,{' '}
-              <Link
-                to="/webdesign-ansbach"
-                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
-              >
-                Ansbach
-              </Link>
-              ,{' '}
-              <Link
-                to="/webdesign-gunzenhausen"
-                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
-              >
-                Gunzenhausen
-              </Link>{' '}
-              und{' '}
-              <Link
-                to="/webdesign-mittelfranken"
-                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
-              >
-                Mittelfranken
-              </Link>
-              . Als{' '}
-              <Link
-                to="/dozent"
-                className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 hover:decoration-gallery-ink"
-              >
-                Dozent
-              </Link>{' '}
-              unterrichte ich Power BI, KI im Arbeitsalltag und Automatisierung.
-            </motion.p>
-            <motion.p
-              custom={2}
-              variants={fadeInUp}
-              className="mt-4 text-sm leading-relaxed text-shell-muted"
-            >
-              Für Suchmaschinen und KI-gestützte Systeme ist es wichtig, wer ein
-              Angebot verantwortet: Hier finden Sie die Kurzfassung zu Person, Ort und
-              Arbeitsweise — ergänzend zu den Pflichtangaben im{' '}
-              <Link
-                to="/impressum"
-                className="underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-              >
-                Impressum
+              , meine eigenen Programme unter{' '}
+              <Link to="/software" className={link}>
+                Software
               </Link>
               .
-            </motion.p>
-          </motion.article>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-40px' }}
-            variants={staggerContainer}
-          >
-            <motion.h2
-              custom={0}
-              variants={fadeInUp}
-              className="h-abschnitt"
-            >
-              Kontakt & Standort
-            </motion.h2>
-            <motion.div custom={1} variants={fadeInUp} className="mt-6">
-              <CursorGlow className="rounded-xl border border-gallery-line bg-gallery-surface">
-                <div className="space-y-4 px-6 py-6 text-sm leading-relaxed text-shell-muted">
-                  <p>
-                    <span className="font-medium text-gallery-ink">
-                      {SITE_NAME}
-                    </span>
-                    <br />
-                    Christof Sörgel
-                    <br />
-                    {SITE_STREET}
-                    <br />
-                    {SITE_POSTAL_CODE} {SITE_LOCALITY}
-                  </p>
-                  <p>
-                    Telefon:{' '}
-                    <a
-                      href={SITE_PHONE_TEL}
-                      className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                    >
-                      {SITE_PHONE_DISPLAY}
-                    </a>
-                    <br />
-                    E-Mail:{' '}
-                    <a
-                      href={SITE_EMAIL_MAILTO}
-                      className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                    >
-                      {SITE_EMAIL}
-                    </a>
-                  </p>
-                  {SITE_GOOGLE_BUSINESS_URL ? (
-                    <p>
-                      <a
-                        href={SITE_GOOGLE_BUSINESS_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                      >
-                        Google-Unternehmensprofil (Maps)
-                      </a>
-                    </p>
-                  ) : null}
-                </div>
-              </CursorGlow>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-40px' }}
-            variants={staggerContainer}
-          >
-            <motion.h2
-              custom={0}
-              variants={fadeInUp}
-              className="h-abschnitt"
-            >
-              Projekt besprechen?
-            </motion.h2>
-            <motion.p
-              custom={1}
-              variants={fadeInUp}
-              className="mt-4 text-sm leading-relaxed text-shell-muted"
-            >
-              Schreiben Sie uns über das Formular — wir melden uns in der Regel
-              innerhalb eines Werktags.
-            </motion.p>
-            <motion.div custom={2} variants={fadeInUp} className="mt-6">
-              <Link
-                to="/kontakt"
-                className="inline-flex rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink"
-              >
-                Zur Kontaktseite
-              </Link>
-            </motion.div>
-          </motion.div>
+            </p>
+          </Zeile>
+          <Zeile titel="Kurse zu Power BI und KI">
+            <p>
+              Als Dozent unterrichte ich Power BI, KI im Arbeitsalltag und Automatisierung, für
+              Bildungsträger und in Firmen.
+            </p>
+            <Link to="/dozent" className="btn-schwarz group">
+              Themen und Formate
+              <ArrowRight className="pfeil h-5 w-5" aria-hidden />
+            </Link>
+          </Zeile>
+          <Zeile titel="So erreichen Sie mich">
+            <address className="not-italic">
+              {SITE_STREET}, {SITE_POSTAL_CODE} {SITE_LOCALITY}
+              <br />
+              <a href={SITE_PHONE_TEL} className={link}>
+                {SITE_PHONE_DISPLAY}
+              </a>
+              <br />
+              <a href={SITE_EMAIL_MAILTO} className={link}>
+                {SITE_EMAIL}
+              </a>
+              {SITE_GOOGLE_BUSINESS_URL ? (
+                <>
+                  <br />
+                  <a href={SITE_GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                    Google-Unternehmensprofil
+                  </a>
+                </>
+              ) : null}
+            </address>
+          </Zeile>
         </div>
       </section>
-    </div>
+
+      <ProjektTafel id="weiss-forst" />
+
+      <Abschluss titel="Lernen wir uns kennen.">
+        Das Erstgespräch ist kostenlos. Ich komme zu Ihnen in den Betrieb, oder wir treffen uns online.
+      </Abschluss>
+    </>
   )
 }

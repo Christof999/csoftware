@@ -21,7 +21,7 @@ export function BlogProse({ html, className = '' }: BlogProseProps) {
 
   return (
     <div
-      className={`blog-prose text-base leading-relaxed text-shell-muted ${className}`.trim()}
+      className={`blog-prose text-lg leading-relaxed ${className}`.trim()}
       dangerouslySetInnerHTML={{ __html: safeHtml }}
     />
   )

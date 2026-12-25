@@ -1,5 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, CheckCircle, Loader2, Mail, Send } from 'lucide-react'
+import { AlertCircle, Loader2 } from 'lucide-react'
 import {
   type FormEvent,
   type TextareaHTMLAttributes,
@@ -8,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { fadeInUp, staggerContainer } from '../lib/motion'
+import { Link } from 'react-router-dom'
 import {
   SITE_EMAIL,
   SITE_EMAIL_MAILTO,
@@ -20,7 +19,7 @@ import {
   SITE_STREET,
 } from '../site'
 import { CONTACT_FAQ_ITEMS } from '../seo/contactFaq'
-import { CursorGlow } from './home/tech/CursorGlow'
+import { Fragen } from './Bausteine'
 import {
   DESIGN_FOCUS_OPTIONS,
   type ServiceType,
@@ -28,18 +27,9 @@ import {
   type DesignFocusId,
 } from './contactFormTypes'
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
-const PROMISES = [
-  {
-    title: 'Antwort in 24 Stunden',
-    text: 'Innerhalb eines Werktags hören Sie von uns',
-  },
-  {
-    title: 'Erstes Gespräch kostenlos',
-    text: 'Wir hören zu, stellen Fragen und klären, ob und wie wir helfen können',
-  },
-]
+/** Auswahlfeld als Knopf: Radio-Feld im Label oder Schalter mit aria-pressed. */
+const AUSWAHL =
+  'inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-ink/50 bg-white px-4 text-base transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper'
 
 // ─── Auto-resize textarea ────────────────────────────────────────────────────
 
@@ -90,12 +80,9 @@ function BooleanRadios({
   legend: string
   required?: boolean
 }) {
-  const chip =
-    'inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gallery-line bg-gallery-bg px-4 py-2.5 text-sm transition has-[:checked]:border-gallery-ink has-[:checked]:bg-gallery-surface has-[:checked]:font-medium'
-
   return (
     <fieldset className="block w-full">
-      <legend className="mb-2 text-xs font-medium uppercase tracking-wide text-shell-subtle">
+      <legend className="mb-2 text-base font-semibold">
         {legend}
         {_required ? (
           <>
@@ -106,7 +93,7 @@ function BooleanRadios({
         ) : null}
       </legend>
       <div className="flex flex-wrap gap-3">
-        <label className={chip}>
+        <label className={AUSWAHL}>
           <input
             type="radio"
             name={name}
@@ -117,7 +104,7 @@ function BooleanRadios({
           />
           Ja
         </label>
-        <label className={chip}>
+        <label className={AUSWAHL}>
           <input
             type="radio"
             name={name}
@@ -254,111 +241,44 @@ export function Contact() {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-gallery-line bg-gallery-bg px-4 py-3 text-sm text-gallery-ink placeholder:text-shell-subtle focus:border-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400 transition-colors'
+    'w-full rounded-lg border border-ink/50 bg-white px-4 py-3 text-base placeholder:text-shell-subtle focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink'
   const textareaClass = `${inputClass} resize-none overflow-hidden`
 
   return (
     <div>
-      {/* Page header */}
-      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-            <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
-              <motion.p
-                custom={0}
-                variants={fadeInUp}
-                className="text-xs font-medium uppercase tracking-widest text-shell-muted"
-              >
-                Kontakt
-              </motion.p>
-            </div>
-
-            <div className="mt-10 flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
-              <motion.h1
-                custom={1}
-                variants={fadeInUp}
-                className="h-seite"
-              >
-                Lassen Sie uns
-                <br />
-                <span className="text-shell-muted">über Ihr Projekt reden.</span>
-              </motion.h1>
-
-              <motion.nav
-                custom={2}
-                variants={fadeInUp}
-                className="flex flex-wrap gap-2 sm:justify-end"
-                aria-label="Abschnitte"
-              >
-                <a
-                  href="#formular"
-                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400"
-                >
-                  <span className="font-mono text-shell-subtle">01</span>
-                  Formular
-                </a>
-                <a
-                  href="#faq"
-                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400"
-                >
-                  <span className="font-mono text-shell-subtle">02</span>
-                  Häufige Fragen
-                </a>
-              </motion.nav>
-            </div>
-          </motion.div>
+      <section className="bg-ink pb-12 pt-12 text-paper sm:pb-16 sm:pt-20">
+        <div className="rand">
+          <h1 className="h-abschnitt">Projekt anfragen</h1>
+          <a
+            href={SITE_PHONE_TEL}
+            className="plakat mt-5 block whitespace-nowrap text-[min(18.9vw,23rem)] leading-[0.9] tabular-nums transition-colors hover:text-brand"
+          >
+            {SITE_PHONE_DISPLAY}
+          </a>
+          <p className="mt-6 max-w-xl text-lg leading-snug text-paper/90 sm:mt-8">
+            Rufen Sie an oder schreiben Sie über das Formular. Das Erstgespräch ist kostenlos, die
+            Antwort kommt innerhalb eines Werktags.
+          </p>
         </div>
       </section>
 
-      <section
-        id="formular"
-        className="border-b border-gallery-line bg-gallery-bg py-14 sm:py-20"
-      >
-        <div className="rand mx-auto max-w-[1680px]">
-          <div className="grid gap-16 lg:grid-cols-2 lg:items-start lg:gap-20">
-            <motion.div
-              initial={{ y: 24 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="lg:order-last"
-            >
-              <AnimatePresence mode="wait">
-                {sent ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex flex-col items-center justify-center rounded-xl border border-gallery-line bg-gallery-surface px-8 py-16 text-center"
-                    role="status"
-                    aria-live="polite"
-                  >
-                    <CheckCircle
-                      className="h-9 w-9 text-gallery-ink"
-                      strokeWidth={1.5}
-                      aria-hidden
-                    />
-                    <h2 className="mt-5 font-display text-xl font-semibold text-gallery-ink">
-                      Danke für Ihre Nachricht!
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-shell-muted">
-                      Wir melden uns innerhalb eines Werktags persönlich bei Ihnen.
+      <section id="formular" className="scroll-mt-16 bg-paper py-16 sm:py-24">
+        <div className="rand">
+          <div className="grid gap-16 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-16">
+            <div className="lg:order-last">
+              {sent ? (
+                  <div className="rounded-xl bg-ink px-8 py-16 text-paper" role="status">
+                    <h2 className="h-abschnitt">Danke für Ihre Nachricht.</h2>
+                    <p className="mt-4 text-lg">
+                      Christof Sörgel meldet sich innerhalb eines Werktags bei Ihnen.
                     </p>
-                  </motion.div>
+                  </div>
                 ) : (
-                  <motion.form
-                    key="form"
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.2 }}
+                  <form
                     onSubmit={handleSubmit}
                     aria-label="Kontaktformular"
-                    className="rounded-xl border border-gallery-line bg-gallery-surface p-6 sm:p-8"
+                    className="rounded-xl bg-gallery-surface p-5 sm:p-10"
                   >
-                    <p className="mb-6 border-b border-gallery-line pb-6 text-xs font-medium uppercase tracking-widest text-shell-muted">
-                      Nachricht schreiben
-                    </p>
-
                     <div aria-hidden="true" className="hidden">
                       <label>
                         Website
@@ -373,7 +293,7 @@ export function Contact() {
                     </div>
 
                     <fieldset className="mb-8 block border-0 p-0">
-                      <legend className="mb-3 text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                      <legend className="mb-3 text-base font-semibold">
                         Art der Dienstleistung{' '}
                         <span aria-hidden="true">*</span>
                         <span className="sr-only">Pflichtfeld</span>
@@ -392,11 +312,7 @@ export function Contact() {
                         ).map(([value, label]) => (
                           <label
                             key={value}
-                            className={`flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-3 text-sm transition ${
-                              serviceType === value
-                                ? 'border-gallery-ink bg-gallery-bg font-medium text-gallery-ink'
-                                : 'border-gallery-line bg-gallery-bg text-shell-muted hover:border-stone-400'
-                            }`}
+                            className={AUSWAHL}
                           >
                             <input
                               type="radio"
@@ -420,7 +336,7 @@ export function Contact() {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <label htmlFor="contact-name" className="block">
-                        <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                        <span className="mb-2 block text-base font-semibold">
                           Name <span aria-hidden="true">*</span>
                           <span className="sr-only">Pflichtfeld</span>
                         </span>
@@ -436,7 +352,7 @@ export function Contact() {
                         />
                       </label>
                       <label htmlFor="contact-company" className="block">
-                        <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                        <span className="mb-2 block text-base font-semibold">
                           Firma / Projekt
                         </span>
                         <input
@@ -449,7 +365,7 @@ export function Contact() {
                         />
                       </label>
                       <label htmlFor="contact-email" className="block sm:col-span-2">
-                        <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                        <span className="mb-2 block text-base font-semibold">
                           E-Mail <span aria-hidden="true">*</span>
                           <span className="sr-only">Pflichtfeld</span>
                         </span>
@@ -466,15 +382,8 @@ export function Contact() {
                         />
                       </label>
 
-                      <AnimatePresence mode="wait">
                         {serviceType === 'website' && (
-                          <motion.div
-                            key="website-fields"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            transition={{ duration: 0.2 }}
-                            className="col-span-1 space-y-5 sm:col-span-2"
+                          <div key="website-fields" className="col-span-1 space-y-5 sm:col-span-2"
                           >
                             <BooleanRadios
                               name="hasWebsite"
@@ -491,7 +400,7 @@ export function Contact() {
                               required
                             />
                             <label htmlFor="contact-notes-website" className="block w-full">
-                              <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                              <span className="mb-2 block text-base font-semibold">
                                 Anmerkungen
                               </span>
                               <AutoGrowTextarea
@@ -500,23 +409,17 @@ export function Contact() {
                                 maxLength={5000}
                                 minRows={3}
                                 className={textareaClass}
-                                placeholder="Optional — z. B. Wünsche, Zeitrahmen, Links …"
+                                placeholder="Optional, zum Beispiel Wünsche, Zeitrahmen, Links"
                               />
                             </label>
-                          </motion.div>
+                          </div>
                         )}
 
                         {serviceType === 'webapp' || serviceType === 'business_automation' ? (
-                          <motion.div
-                            key={`process-fields-${serviceType}`}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            transition={{ duration: 0.2 }}
-                            className="col-span-1 space-y-5 sm:col-span-2"
+                          <div key={`process-fields-${serviceType}`} className="col-span-1 space-y-5 sm:col-span-2"
                           >
                             <label htmlFor="contact-process" className="block w-full">
-                              <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                              <span className="mb-2 block text-base font-semibold">
                                 {serviceType === 'webapp' ? (
                                   <>
                                     Beschreiben Sie Ihren Prozess{' '}
@@ -542,12 +445,12 @@ export function Contact() {
                                 placeholder={
                                   serviceType === 'webapp'
                                     ? 'Was soll verbessert oder digital abgebildet werden?'
-                                    : 'z. B. E-Mails mit Rechnungs-PDF erkennen und drucken, KI-Telefonassistent, n8n-Anbindung an CRM …'
+                                    : 'Zum Beispiel: Rechnungen aus E-Mails erkennen und drucken'
                                 }
                               />
                             </label>
                             <label htmlFor="contact-notes-process" className="block w-full">
-                              <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                              <span className="mb-2 block text-base font-semibold">
                                 Anmerkungen
                               </span>
                               <AutoGrowTextarea
@@ -559,20 +462,14 @@ export function Contact() {
                                 placeholder="Optional"
                               />
                             </label>
-                          </motion.div>
+                          </div>
                         ) : null}
 
                         {serviceType === 'design_print' && (
-                          <motion.div
-                            key="design-fields"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            transition={{ duration: 0.2 }}
-                            className="col-span-1 space-y-5 sm:col-span-2"
+                          <div key="design-fields" className="col-span-1 space-y-5 sm:col-span-2"
                           >
                             <fieldset className="block w-full">
-                              <legend className="mb-2 text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                              <legend className="mb-2 text-base font-semibold">
                                 Worum geht es?{' '}
                                 <span aria-hidden="true">*</span>
                                 <span className="sr-only">
@@ -587,11 +484,7 @@ export function Contact() {
                                       key={id}
                                       type="button"
                                       onClick={() => toggleDesignFocus(id)}
-                                      className={`rounded-lg border px-3 py-2 text-sm transition ${
-                                        checked
-                                          ? 'border-gallery-ink bg-gallery-bg font-medium text-gallery-ink'
-                                          : 'border-gallery-line bg-gallery-bg text-shell-muted hover:border-stone-400'
-                                      }`}
+                                      className={AUSWAHL}
                                       aria-pressed={checked}
                                     >
                                       {label}
@@ -599,7 +492,7 @@ export function Contact() {
                                   )
                                 })}
                               </div>
-                              <p className="mt-2 text-xs text-shell-subtle">
+                              <p className="mt-2 text-shell-muted">
                                 Mehrfachauswahl möglich.
                               </p>
                             </fieldset>
@@ -611,7 +504,7 @@ export function Contact() {
                               required
                             />
                             <label htmlFor="contact-notes-design" className="block w-full">
-                              <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-shell-subtle">
+                              <span className="mb-2 block text-base font-semibold">
                                 Anmerkungen
                               </span>
                               <AutoGrowTextarea
@@ -623,16 +516,15 @@ export function Contact() {
                                 placeholder="Optional"
                               />
                             </label>
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
                     </div>
 
                     {errorMessage && (
                       <div
                         id="contact-error"
                         role="alert"
-                        className="mt-6 flex items-start gap-3 rounded-lg border border-red-300/60 bg-red-50 px-4 py-3 text-sm text-red-800"
+                        className="mt-6 flex items-start gap-3 rounded-lg border border-red-300/60 bg-red-50 px-4 py-3 text-base text-red-800"
                       >
                         <AlertCircle
                           className="mt-0.5 h-4 w-4 shrink-0"
@@ -644,13 +536,17 @@ export function Contact() {
                     )}
 
                     <div className="mt-6 flex flex-col gap-4 border-t border-gallery-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-xs text-shell-subtle">
-                        Mit dem Absenden stimmen Sie der Kontaktaufnahme zu.
+                      <p className="text-[15px] leading-snug text-shell-muted">
+                        Mit dem Absenden stimmen Sie der Kontaktaufnahme zu. Mehr dazu im{' '}
+                        <Link to="/datenschutz" className="underline underline-offset-4">
+                          Datenschutz
+                        </Link>
+                        .
                       </p>
                       <button
                         type="submit"
                         disabled={submitting || !serviceType}
-                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+                        className="btn-schwarz shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {submitting ? (
                           <>
@@ -658,160 +554,50 @@ export function Contact() {
                             Wird gesendet…
                           </>
                         ) : (
-                          <>
-                            <Send className="h-4 w-4" aria-hidden />
-                            Nachricht senden
-                          </>
+                          'Nachricht senden'
                         )}
                       </button>
                     </div>
-                  </motion.form>
+                  </form>
                 )}
-              </AnimatePresence>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              variants={staggerContainer}
-              className="space-y-12 lg:order-first"
-            >
-              <div>
-                <motion.p
-                  custom={0}
-                  variants={fadeInUp}
-                  className="border-b border-gallery-line pb-6 mb-8 text-xs font-medium uppercase tracking-widest text-shell-muted"
-                >
-                  Direkt erreichbar
-                </motion.p>
-                <motion.div custom={1} variants={fadeInUp} className="space-y-3">
-                  <CursorGlow className="rounded-xl border border-gallery-line bg-gallery-surface">
-                    <div className="flex items-start gap-5 px-6 py-5">
-                      <span className="mt-0.5 shrink-0 text-gallery-ink">
-                        <Mail className="h-5 w-5" strokeWidth={1.5} aria-hidden />
-                      </span>
-                      <div>
-                        <p className="text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-                          E-Mail
-                        </p>
-                        <a
-                          href={SITE_EMAIL_MAILTO}
-                          className="mt-1 inline-block font-display text-sm font-semibold text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                        >
-                          {SITE_EMAIL}
-                        </a>
-                        <p className="mt-0.5 text-xs text-shell-muted">Am schnellsten</p>
-                      </div>
-                    </div>
-                  </CursorGlow>
-                  <CursorGlow className="rounded-xl border border-gallery-line bg-gallery-surface">
-                    <div className="px-6 py-5 text-sm leading-relaxed text-shell-muted">
-                      <p className="text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-                        Adresse
-                      </p>
-                      <p className="mt-2 font-display text-sm font-semibold text-gallery-ink">
-                        {SITE_STREET}
-                        <br />
-                        {SITE_POSTAL_CODE} {SITE_LOCALITY}
-                      </p>
-                      <p className="mt-4 text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-                        Telefon
-                      </p>
-                      <a
-                        href={SITE_PHONE_TEL}
-                        className="mt-1 inline-block font-display text-sm font-semibold text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                      >
-                        {SITE_PHONE_DISPLAY}
+            <div>
+              <h2 className="h-abschnitt">Direkt erreichbar</h2>
+              <dl className="mt-8 border-t border-ink text-lg sm:mt-10">
+                <div className="border-b border-ink/30 py-4">
+                  <dt className="text-shell-muted">E-Mail</dt>
+                  <dd>
+                    <a href={SITE_EMAIL_MAILTO} className="text-xl font-semibold tracking-tight underline underline-offset-4 hover:text-brand-text">
+                      {SITE_EMAIL}
+                    </a>
+                  </dd>
+                </div>
+                <div className="border-b border-ink/30 py-4">
+                  <dt className="text-shell-muted">Adresse</dt>
+                  <dd className="text-xl font-semibold tracking-tight">
+                    {SITE_STREET}, {SITE_POSTAL_CODE} {SITE_LOCALITY}
+                  </dd>
+                  {SITE_GOOGLE_BUSINESS_URL ? (
+                    <dd className="mt-1">
+                      <a href={SITE_GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-brand-text">
+                        Auf Google Maps ansehen
                       </a>
-                      {SITE_GOOGLE_BUSINESS_URL ? (
-                        <p className="mt-4">
-                          <a
-                            href={SITE_GOOGLE_BUSINESS_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm font-medium text-gallery-ink underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-                          >
-                            Google-Unternehmensprofil
-                          </a>
-                        </p>
-                      ) : null}
-                    </div>
-                  </CursorGlow>
-                </motion.div>
-              </div>
-
-              <div>
-                <motion.p
-                  custom={2}
-                  variants={fadeInUp}
-                  className="border-b border-gallery-line pb-6 mb-8 text-xs font-medium uppercase tracking-widest text-shell-muted"
-                >
-                  Was Sie erwartet
-                </motion.p>
-                <motion.ul
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={staggerContainer}
-                  className="space-y-6"
-                >
-                  {PROMISES.map((item, i) => (
-                    <motion.li
-                      key={item.title}
-                      custom={i}
-                      variants={fadeInUp}
-                      className="border-b border-gallery-line pb-6 last:border-0 last:pb-0"
-                    >
-                      <p className="font-display text-sm font-semibold text-gallery-ink">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 text-sm text-shell-muted">{item.text}</p>
-                    </motion.li>
-                  ))}
-                </motion.ul>
-              </div>
-            </motion.div>
+                    </dd>
+                  ) : null}
+                </div>
+                <div className="border-b border-ink/30 py-4">
+                  <dt className="text-shell-muted">Erstes Gespräch</dt>
+                  <dd className="text-xl font-semibold tracking-tight">Bei Ihnen, in Ansbach oder online</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
-      {/*
-       * FAQ ohne Framer-Motion-Wrapper: Antworten müssen im prerenderten HTML
-       * von Anfang an sichtbar sein (kein opacity:0 / kein whileInView), damit
-       * AEO/SEO-Crawler ohne JS-Ausführung die Inhalte erfassen.
-       */}
-      <section id="faq" className="bg-gallery-surface py-14 sm:py-20">
-        <div className="rand mx-auto max-w-[1680px]">
-          <div>
-            <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
-              <span className="font-mono text-xs text-shell-subtle">02</span>
-              <p className="text-xs font-medium uppercase tracking-widest text-shell-muted">
-                Häufige Fragen
-              </p>
-            </div>
-            <h2 className="mt-10 max-w-xl h-abschnitt">
-              Was andere auch gefragt haben.
-            </h2>
-          </div>
-
-          <ul className="mt-10 space-y-3">
-            {CONTACT_FAQ_ITEMS.map((item) => (
-              <li key={item.q}>
-                <CursorGlow className="rounded-xl border border-gallery-line bg-gallery-bg">
-                  <div className="px-6 py-5">
-                    <h3 className="font-display text-sm font-semibold text-gallery-ink">
-                      {item.q}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-shell-muted">
-                      {item.a}
-                    </p>
-                  </div>
-                </CursorGlow>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section id="faq" className="scroll-mt-16 bg-gallery-surface py-20 sm:py-28">
+        <Fragen items={CONTACT_FAQ_ITEMS} />
       </section>
     </div>
   )

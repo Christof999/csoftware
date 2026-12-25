@@ -52,25 +52,25 @@ export const seoPosts = [
   {
     id: 'local-website-handwerk',
     slug: 'website-handwerk-leistungen-anfrage',
-    title: 'Website fürs Handwerk: Leistungen, Anfahrt, Anruf — der Rest ist Beiwerk',
+    title: 'Website fürs Handwerk: Leistungen, Anfahrt, Anruf',
     metaDescription:
-      'Website für Handwerk: welche Seiten wirklich nötig sind, wie Leistungen gesucht werden und warum der Anruf auf dem Handy oben liegen muss — ohne Baukasten-Floskeln.',
+      'Website für Handwerk: welche Seiten nötig sind, wie Leistungen gesucht werden und warum der Anruf auf dem Handy oben stehen muss.',
     publishedAt: '2026-09-15T12:00:00.000Z',
     content: `
 <p>Eine Handwerker-Website scheitert selten am Logo. Sie scheitert, weil niemand in drei Sekunden versteht, was der Betrieb tut, wo er tätig ist und wie man ihn erreicht. Die Startseite erzählt von „Qualität und Tradition“. Die Suche lautete „Glastür Merkendorf“ oder „Holzernte Landkreis Ansbach“.</p>
-<p>Was drauf muss, ist kurz. Der Rest — Animationen, Zitate ohne Namen, ein Slider mit vier identischen Baustellenfotos — hält nur auf.</p>
+<p>Was drauf muss, ist kurz. Animationen, Zitate ohne Namen und ein Slider mit vier identischen Baustellenfotos halten nur auf.</p>
 
 <h2>Drei Dinge, die oben stehen</h2>
 <ul>
 <li><strong>Das Gewerk in der Sprache der Suche.</strong> Duschkabinen, nicht „Glasarbeiten aller Art“. Durchforstung, nicht „alles rund um den Wald“.</li>
-<li><strong>Das Einsatzgebiet.</strong> Merkendorf, Ansbach, Mittelfranken — so, wie der Betrieb wirklich fährt. Nicht „deutschlandweit“, wenn der Radius 40 Kilometer ist.</li>
+<li><strong>Das Einsatzgebiet.</strong> Merkendorf, Ansbach, Mittelfranken, so weit der Betrieb tatsächlich fährt. Nicht „deutschlandweit“, wenn der Radius 40 Kilometer ist.</li>
 <li><strong>Der Weg zur Anfrage.</strong> Telefon und Formular auf dem Handy ohne Scrollen durch ein Manifest. Anrufe kommen von der Baustelle, nicht vom Schreibtisch.</li>
 </ul>
 <p>Impressum, Datenschutz, echte Adresse: Pflicht, nicht Folie. Google prüft, ob Name, Adresse und Telefon auf der Seite dieselben sind wie im Unternehmensprofil. Weichen sie ab, gewinnt oft keins von beiden.</p>
 
 <h2>Welche Unterseiten sich lohnen</h2>
 <p>Eine Startseite mit vier Kacheln reicht, wenn das Angebot schmal ist. Sobald zwei Gewerke oder zwei Orte durcheinandergehen, brauchen sie eigene URLs. Sonst rankt nichts davon, und die Startseite bleibt eine Mischung, der Google kein Thema zuordnet.</p>
-<p>Beispiele, die online stehen: die Glaserei <a href="https://www.der-glasermeister.de">der-glasermeister.de</a>, der Forstbetrieb <a href="https://weiss-forst.de">weiss-forst.de</a>, die Vermittlung <a href="https://www.allinhandwerk.de">allinhandwerk.de</a> — beschrieben unter den <a href="/referenzen">Referenzen</a>. Nicht als Moodboard. Als Adressen.</p>
+<p>Beispiele, die online stehen: die Glaserei <a href="https://www.der-glasermeister.de">der-glasermeister.de</a>, der Forstbetrieb <a href="https://weiss-forst.de">weiss-forst.de</a>, die Vermittlung <a href="https://www.allinhandwerk.de">allinhandwerk.de</a>, beschrieben unter den <a href="/referenzen">Referenzen</a>. Nicht als Moodboard. Als Adressen.</p>
 
 <h2>Was Sie weglassen können</h2>
 <p>Stockfotos von Händeschütteln. „Ihre Zufriedenheit ist unser Antrieb.“ Eine Galerie ohne Beschriftung, in der niemand erkennt, ob das die eigene Baustelle war. Ein Chat-Widget, das nachts „gleich antwortet“ und tagsüber niemand liest.</p>
@@ -81,12 +81,12 @@ export const seoPosts = [
   {
     id: 'local-website-baukasten',
     slug: 'website-baukasten-oder-individuell',
-    title: 'Website: Baukasten oder eigene Seite — wann die Vorlage kippt',
+    title: 'Website: Baukasten oder eigene Seite? Wann die Vorlage nicht mehr reicht',
     metaDescription:
-      'Wix, Jimdo, Homepage-Baukasten oder eigene Website: wann die Vorlage reicht, wann Google sie nicht zuordnen kann, und was eine individuelle Seite für Handwerk wirklich ändert.',
+      'Wix, Jimdo, Homepage-Baukasten oder eigene Website: wann die Vorlage reicht, wann Google sie nicht zuordnen kann, und was eine individuelle Seite für Handwerk ändert.',
     publishedAt: '2026-09-15T11:00:00.000Z',
     content: `
-<p>Ein Baukasten ist nicht „unprofessionell“. Er ist schnell, oft günstig und für eine einmalige Ankündigung völlig in Ordnung. Er kippt, wenn die Seite gefunden werden soll — und zwar von Leuten, die nicht den Firmennamen googeln, sondern das Gewerk und den Ort.</p>
+<p>Ein Baukasten ist nicht „unprofessionell“. Er ist schnell, oft günstig und für eine einmalige Ankündigung völlig in Ordnung. Er kippt, wenn die Seite gefunden werden soll, und zwar von Leuten, die nach Gewerk und Ort googeln.</p>
 <p>Dann sehen Vorlagen gleich aus: dieselben Überschriften, dieselben Ladezeiten, keine eigenen Adressen für Leistungen. Google hat wenig, woran es den Betrieb von zwölf anderen im Landkreis unterscheiden kann.</p>
 
 <h2>Der Baukasten reicht, wenn</h2>
@@ -107,7 +107,7 @@ export const seoPosts = [
 <p>Dann ist „individuell“ kein Geschmack. Es ist: eigene URLs, eigener Code, Hosting, das Ihnen gehört, Texte, die nicht in einem Theme-Slot enden. Unter <a href="/leistungen">Leistungen</a> ist das der Web-Teil. Die Programme unter <a href="/software">Software</a> sind derselbe Gedanke für den Betrieb hinter der Website.</p>
 
 <h2>Was individuell nicht heißen muss</h2>
-<p>Kein sechsmonatiges Branding-Projekt. Kein Shop, den niemand bestellt. Eine Unternehmensseite mit klaren Leistungen, Impressum, Kontakt, mobil bedienbar — in Wochen, nicht in Quartalen, wenn Texte und Bilder liegen.</p>
+<p>Kein sechsmonatiges Branding-Projekt. Kein Shop, den niemand bestellt. Eine Unternehmensseite mit klaren Leistungen, Impressum, Kontakt, mobil bedienbar: Das ist in wenigen Wochen fertig, wenn Texte und Bilder vorliegen.</p>
 <blockquote>Der Baukasten spart den Start. Er wird teuer, wenn Sie ihn verlassen müssen und nichts mitnehmen außer einem PDF-Export.</blockquote>
 <p>Was auf einer Handwerker-Seite stehen muss: <a href="/blog/website-handwerk-leistungen-anfrage">Leistungen, Anfahrt, Anruf</a>. Ortsseiten: <a href="/webdesign-ansbach">Webdesign Ansbach</a>. Beispiele: <a href="/referenzen">Referenzen</a>. <a href="/kontakt">An Ihrer bestehenden Seite festmachen</a>.</p>
 `.trim(),
@@ -120,21 +120,21 @@ export const seoPosts = [
       'Google-Unternehmensprofil im Handwerk: Name, Adresse, Telefon wie im Impressum, Kategorien, Fotos, ohne dass Maps und Website zwei verschiedene Betriebe erzählen.',
     publishedAt: '2026-09-15T10:00:00.000Z',
     content: `
-<p>Viele Anfragen kommen nicht über die Website-Suche. Sie kommen über die Karte. Das Unternehmensprofil ist dann die Tür — und die Website die Werkstatt dahinter. Zeigen beide eine andere Adresse, eine andere Telefonnummer, einen anderen Namen, glaubt Google keinem von beiden so recht.</p>
+<p>Viele Anfragen kommen nicht über die Website-Suche. Sie kommen über die Karte. Das Unternehmensprofil ist dann die Tür und die Website die Werkstatt dahinter. Zeigen beide eine andere Adresse, eine andere Telefonnummer, einen anderen Namen, glaubt Google keinem von beiden so recht.</p>
 <p>Lokale Sichtbarkeit ist kein Trick mit Keywords in der Beschreibung. Es ist Konsistenz: NAP (Name, Adresse, Telefon) an einer Wahrheit, Kategorien, die zum Gewerk passen, Fotos, die den Betrieb zeigen, Öffnungszeiten, die stimmen.</p>
 
 <h2>Was im Profil stehen muss</h2>
 <ul>
-<li>Genau der Name wie im Impressum — ohne erfundenes „24h Notdienst“, wenn niemand nachts rangeht</li>
+<li>Genau der Name wie im Impressum, ohne erfundenes „24h Notdienst“, wenn niemand nachts rangeht</li>
 <li>Straße, PLZ, Ort wie auf der Website</li>
-<li>Die Telefonnummer, die jemand wirklich abnimmt</li>
-<li>Die Website-URL, die auch geladen werden kann — nicht eine Facebook-Seite als Ersatz</li>
+<li>Die Telefonnummer, unter der jemand abnimmt</li>
+<li>Die Website-URL, die auch lädt. Eine Facebook-Seite ist kein Ersatz.</li>
 <li>Eine Hauptkategorie, die das Gewerk trifft, plus wenige Zusatzkategorien, keine zwanzig</li>
 </ul>
-<p>Beschreibungen, die „bester Handwerker Mittelfranken“ behaupten, ohne Beleg, helfen nicht. Sätze, die sagen, was der Betrieb tut und wo, schon. Bewertungen kommen, wenn Kunden sie hinterlassen — nicht, wenn jemand welche erfindet. Erfundene Sterne sind ein Risiko, kein SEO-Hack.</p>
+<p>Beschreibungen, die „bester Handwerker Mittelfranken“ behaupten, ohne Beleg, helfen nicht. Sätze, die sagen, was der Betrieb tut und wo, schon. Bewertungen kommen, wenn Kunden sie hinterlassen. Erfundene Bewertungen sind verboten und fallen auf. Erfundene Sterne sind ein Risiko, kein SEO-Hack.</p>
 
 <h2>Website und Profil zusammen denken</h2>
-<p>Das Profil schickt Leute auf die Seite. Die Seite muss denselben Betrieb zeigen: Kontakt, Leistungen, Impressum. Wenn die Website ein Baukasten ohne Ort ist, kann das Profil noch so gepflegt sein — die Landung überzeugt nicht.</p>
+<p>Das Profil schickt Leute auf die Seite. Die Seite muss denselben Betrieb zeigen: Kontakt, Leistungen, Impressum. Wenn die Website ein Baukasten ohne Ort ist, kann das Profil noch so gepflegt sein: Die Seite dahinter überzeugt nicht.</p>
 <p>Für Betriebe in der Fläche (Merkendorf, Ansbach, Gunzenhausen) zählt das Profil oft mehr als ein Blogtext. Die Suche ist lokal und mit Absicht. Deshalb gehören die Ortsseiten wie <a href="/webdesign-ansbach">Webdesign Ansbach</a> oder <a href="/webdesign-gunzenhausen">Webdesign Gunzenhausen</a> und das Profil zusammen, nicht nacheinander „irgendwann“.</p>
 <blockquote>Maps ist die Einfahrt. Die Website ist, was man sieht, wenn man reinkommt. Beides muss denselben Hof zeigen.</blockquote>
 <p>Was die Website selbst tragen muss: <a href="/blog/website-handwerk-leistungen-anfrage">Website fürs Handwerk</a>. Wann ein Baukasten nicht mehr reicht: <a href="/blog/website-baukasten-oder-individuell">Baukasten oder individuell</a>. <a href="/kontakt">Profil und Seite gegeneinanderhalten</a>.</p>
@@ -148,30 +148,30 @@ export const seoPosts = [
       'E-Rechnungspflicht im Handwerk: Empfang seit 2025, XRechnung und ZUGFeRD erklärt. Welche Felder der Beleg braucht und wie Angebot, Rechnung und Archiv zusammenpassen.',
     publishedAt: '2026-09-14T19:00:00.000Z',
     content: `
-<p>Seit 2025 müssen inländische Unternehmen E-Rechnungen empfangen können. Nicht „irgendwann digital“, sondern strukturiert: XML, das eine Maschine liest, nicht nur ein PDF, das jemand ausdruckt. Viele Betriebe haben das Empfangspostfach umgestellt und den Ausgang noch nicht — und merken erst bei der ersten Ablehnung, dass der eigene Beleg die Pflichtfelder nicht trägt.</p>
-<p>Der Fehler ist, die E-Rechnung als extra Modul zu denken. Sie ist dasselbe Angebot, dieselbe Position, dieselbe Steuer — nur in einem Format, das das Finanzamt und das Steuerbüro maschinell prüfen. Wer Angebot, Lieferschein und Rechnung schon auseinander entstehen lässt, hat die Daten. Wer jeden Beleg neu tippt, baut die Pflicht zweimal.</p>
+<p>Seit 2025 müssen inländische Unternehmen E-Rechnungen empfangen können. Nicht „irgendwann digital“, sondern strukturiert: XML, das eine Maschine liest, nicht nur ein PDF, das jemand ausdruckt. Viele Betriebe haben das Empfangspostfach umgestellt und den Ausgang noch nicht. Sie merken erst bei der ersten Ablehnung, dass der eigene Beleg die Pflichtfelder nicht trägt.</p>
+<p>Der Fehler ist, die E-Rechnung als extra Modul zu denken. Sie ist dasselbe Angebot, dieselbe Position, dieselbe Steuer, in einem Format, das das Finanzamt und das Steuerbüro maschinell prüfen. Wer Angebot, Lieferschein und Rechnung schon auseinander entstehen lässt, hat die Daten. Wer jeden Beleg neu tippt, baut die Pflicht zweimal.</p>
 
-<h2>Was Pflicht ist — und was noch Übergangszeit hat</h2>
-<p>Empfangen müssen inländische B2B-Rechnungen im strukturierten Format seit dem 1. Januar 2025 möglich sein. Ausstellen dürfen viele Betriebe in der Übergangszeit noch als PDF; die Ausstellungspflicht kommt gestaffelt (größere Unternehmen früher, die übrigen später). Stichtage verschieben sich in der politischen Debatte — maßgeblich ist, was euer Steuerbüro für <em>euren</em> Umsatz und eure Rechtsform ansetzt, nicht ein Blogtext.</p>
+<h2>Was Pflicht ist und was noch Übergangszeit hat</h2>
+<p>Empfangen müssen inländische B2B-Rechnungen im strukturierten Format seit dem 1. Januar 2025 möglich sein. Ausstellen dürfen viele Betriebe in der Übergangszeit noch als PDF; die Ausstellungspflicht kommt gestaffelt (größere Unternehmen früher, die übrigen später). Stichtage verschieben sich in der politischen Debatte. Maßgeblich ist, was euer Steuerbüro für <em>euren</em> Umsatz und eure Rechtsform ansetzt.</p>
 <p>Was sich nicht verschiebt: ein reines Fotos vom Papierbeleg reicht auf Dauer nicht als E-Rechnung. Es braucht strukturierte Daten. Die gängigen Wege:</p>
 <ul>
-<li><strong>XRechnung</strong> — XML, vor allem öffentliche Auftraggeber, oft über Leitweg-ID</li>
-<li><strong>ZUGFeRD / Factur-X</strong> — PDF, in dem das XML steckt; der Mensch sieht die Rechnung, die Maschine liest denselben Satz</li>
+<li><strong>XRechnung</strong>: XML, vor allem öffentliche Auftraggeber, oft über Leitweg-ID</li>
+<li><strong>ZUGFeRD / Factur-X</strong>: PDF, in dem das XML steckt; der Mensch sieht die Rechnung, die Maschine liest denselben Satz</li>
 </ul>
 <p>Welches Format zu welchem Auftraggeber passt, lest ihr im Ratgeber unserer Handwerkersoftware Werkbank: <a href="https://werkbank.info/de/blog/zugferd-oder-xrechnung-im-handwerk">ZUGFeRD oder XRechnung im Handwerk</a>.</p>
 
 <h2>Welche Felder der Beleg tragen muss</h2>
 <p>Unabhängig vom Format fallen Betriebe über dieselben Lücken: fehlende Leitweg-ID bei der Kommune, falsche Steuernummer, Positionen ohne Einheit, Skonto als Freitext statt als strukturierte Kondition, eine Rechnungsnummer, die schon einmal vergeben war. Das sind keine Layout-Probleme. Das sind Stammdaten- und Nummernkreis-Probleme.</p>
-<p>In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> entstehen Belege auseinander. Dieselbe Position, die im Angebot stand, steht in der Rechnung — mit Steuersatz, Menge, Artikel. Genau diese Kontinuität braucht eine E-Rechnung. Ein extra „E-Rechnungs-Button“ auf einem isolierten PDF heilt das nicht.</p>
+<p>In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> entstehen Belege auseinander. Dieselbe Position, die im Angebot stand, steht in der Rechnung, mit Steuersatz, Menge und Artikel. Genau diese Kontinuität braucht eine E-Rechnung. Ein extra „E-Rechnungs-Button“ auf einem isolierten PDF heilt das nicht.</p>
 <p>Zwei Fälle brauchen zusätzliche Angaben: <a href="https://werkbank.info/de/blog/e-rechnung-bauleistungen-paragraph-13b-ustg">Bauleistungen nach § 13b UStG</a> und <a href="https://werkbank.info/de/blog/e-rechnung-abschlagsrechnung-schlussrechnung-aufmass">Abschlags- und Schlussrechnungen</a>. Beide beschreiben wir bei Werkbank mit Checkliste.</p>
 
 <h2>Empfang: wo die meisten Büros hängen bleiben</h2>
-<p>Lieferanten schicken XRechnung an info@, ZUGFeRD an buchhaltung@ und ein Foto vom Kassenbon an das Handy. Der <a href="/blog/ki-posteingang-lieferantenrechnungen">Posteingang</a> muss XML, PDF-mit-XML und Foto unterscheiden. Wo strukturierte Daten da sind, werden sie übernommen. Wo nur ein Bild da ist, bleiben Felder leer — raten darf die Auswertung nicht, sonst landet ein falscher Betrag in der Buchhaltung.</p>
+<p>Lieferanten schicken XRechnung an info@, ZUGFeRD an buchhaltung@ und ein Foto vom Kassenbon an das Handy. Der <a href="/blog/ki-posteingang-lieferantenrechnungen">Posteingang</a> muss XML, PDF-mit-XML und Foto unterscheiden. Wo strukturierte Daten da sind, werden sie übernommen. Wo nur ein Bild da ist, bleiben Felder leer. Raten darf die Auswertung nicht, sonst landet ein falscher Betrag in der Buchhaltung.</p>
 <blockquote>Die E-Rechnung ist kein neues Programm. Sie ist der Test, ob Angebot, Rechnung und Archiv schon denselben Satz sprechen.</blockquote>
 
 <h2>Was ihr intern klären solltet</h2>
 <ul>
-<li>Welche Adresse Empfangsrechnungen entgegennimmt — eine, nicht vier</li>
+<li>Welche Adresse Empfangsrechnungen entgegennimmt, am besten nur eine</li>
 <li>Ob das Steuerbüro XRechnung, ZUGFeRD oder DATEV-Belegbild erwartet</li>
 <li>Ob eure Ausgangsrechnungen die Pflichtfelder schon im Beleg haben, bevor jemand „exportieren“ drückt</li>
 </ul>
@@ -186,15 +186,15 @@ export const seoPosts = [
       'DATEV-Nachweis der täglichen Arbeitszeit im Handwerk: eine Zeile pro Tag, Abwesenheit mit Regelarbeitszeit, Azubi-Kürzel, keine stillen Korrekturen nach dem Abschluss.',
     publishedAt: '2026-09-14T18:00:00.000Z',
     content: `
-<p>Das Lohnbüro will nicht eure Fotos von der Baustelle. Es will den Nachweis der täglichen Arbeitszeit: eine nachvollziehbare Zeile pro Kalendertag, im Format, das DATEV schluckt. Kommt der Nachweis als zusammenkopierte Excel, kommen jeden Monat dieselben Rückfragen — und die Abrechnung wartet.</p>
+<p>Das Lohnbüro will nicht eure Fotos von der Baustelle. Es will den Nachweis der täglichen Arbeitszeit: eine nachvollziehbare Zeile pro Kalendertag, im Format, das DATEV schluckt. Kommt der Nachweis als zusammenkopierte Excel, kommen jeden Monat dieselben Rückfragen, und die Abrechnung wartet.</p>
 <p>§ 16 Arbeitszeitgesetz verpflichtet den Arbeitgeber, die über die werktägliche Arbeitszeit hinausgehende Arbeitszeit aufzuzeichnen. In der Praxis verlangt das Lohnbüro oft den ganzen Monat, inklusive der Tage, an denen niemand gestempelt hat. Genau darin unterscheiden sich „wir haben eine App“ und „das Büro akzeptiert den Export“.</p>
 
 <h2>Was in der DATEV-Zeile stehen muss</h2>
-<p>Mehrere Stempelungen eines Tages werden zusammengefasst. Abwesenheitstage stehen mit ihrer Regelarbeitszeit drin — Urlaub, Krank, Feiertag — sonst weist das Blatt nur die gestempelten Stunden aus, nicht die bezahlten. Ein Kürzel sagt, woher die Stunden kommen. Azubis brauchen ein eigenes Kürzel für Berufsschultage; das ist kein nettes Extra, das ist das, wonach die Lohnbuchhaltung ausdrücklich fragt.</p>
+<p>Mehrere Stempelungen eines Tages werden zusammengefasst. Abwesenheitstage (Urlaub, Krank, Feiertag) stehen mit ihrer Regelarbeitszeit drin. Sonst fehlen im Blatt bezahlte Stunden. Ein Kürzel sagt, woher die Stunden kommen. Azubis brauchen ein eigenes Kürzel für Berufsschultage; das ist kein nettes Extra, das ist das, wonach die Lohnbuchhaltung ausdrücklich fragt.</p>
 <p>Was einmal abgerechnet ist, darf sich nicht stillschweigend ändern. Eine Korrektur nach dem Export ohne Bearbeiter, Zeitpunkt und Grund ist für das Lohnbüro dasselbe wie kein Nachweis.</p>
 
 <h2>Was das Lohnbüro nicht braucht</h2>
-<p>Den Projektbericht mit Material und Fotos. Den braucht ihr im Haus, für Nachkalkulation und Nachträge. Ans Lohnbüro geht ein schmales PDF: Tage, Stunden, Kürzel. Zwei Berichte, ein Knopf — nicht eine Tabelle, die jemand für beide Zwecke zurechtschneidet.</p>
+<p>Den Projektbericht mit Material und Fotos. Den braucht ihr im Haus, für Nachkalkulation und Nachträge. Ans Lohnbüro geht ein schmales PDF: Tage, Stunden, Kürzel. Ein Knopf erzeugt beide Berichte, niemand schneidet dafür eine Tabelle zurecht.</p>
 <p>Wie die <a href="/software#zeiterfassung">Zeiterfassung</a> das DATEV-Format baut, steht im Beitrag <a href="/blog/zeiterfassung-handwerk-baustelle-datev">Stempeln aufs Projekt</a>. Hier zählt die Schnittstelle nach draußen: welche Spalte das Büro erwartet, und dass Pausen schon nach Gesetz in der Summe stecken, nicht als nachträglicher Abzug in der Kanzlei.</p>
 
 <h2>Typische Gründe, warum der Export zurückkommt</h2>
@@ -216,7 +216,7 @@ export const seoPosts = [
       'Stundenzettel im Handwerk ersetzen: stempeln aufs Projekt, Material und Fotos am Eintrag, Stunden ohne Abtippen in die Nachkalkulation und die Rechnung übernehmen.',
     publishedAt: '2026-09-14T17:00:00.000Z',
     content: `
-<p>Der Stundenzettel ist selten das Problem. Das Problem ist der Weg danach: jemand entziffert ihn, tippt ihn ab, legt ihn neben das Angebot und hofft, dass Nachträge noch im Kopf sind. Bis die Rechnung rausgeht, ist die Stunde drei Mal angefasst — und einmal verloren.</p>
+<p>Der Stundenzettel ist selten das Problem. Das Problem ist der Weg danach: jemand entziffert ihn, tippt ihn ab, legt ihn neben das Angebot und hofft, dass Nachträge noch im Kopf sind. Bis die Rechnung rausgeht, ist die Stunde dreimal angefasst und einmal verloren.</p>
 <p>Abschaffen heißt nicht „keine Zeiten mehr erfassen“. Es heißt, die Stunde dort festzuhalten, wo sie entsteht, und sie danach nur noch zu bewegen. Nicht neu zu tippen.</p>
 
 <h2>Warum der Zettel immer hinterherhinkt</h2>
@@ -225,7 +225,7 @@ export const seoPosts = [
 
 <h2>Der Weg, der ohne Zettel auskommt</h2>
 <ol>
-<li>Stempeln auf das Projekt, Pause nach Gesetz, Material und Foto am selben Eintrag — auch im Funkloch, nachgeschoben sobald Netz da ist.</li>
+<li>Stempeln auf das Projekt, Pause nach Gesetz, Material und Foto am selben Eintrag. Im Funkloch wartet er auf dem Handy, bis wieder Netz da ist.</li>
 <li>Am Abend sieht die Bauleitung denselben Eintrag. Korrekturen mit Grund, nicht mit Radiergummi.</li>
 <li>Die Nachkalkulation legt Soll aus dem Angebot neben Ist aus den Stunden. Angehakt wird übernommen.</li>
 <li>Die Rechnung enthält Nachträge als eigene Zeile, mit dem Foto als Nachweis.</li>
@@ -233,35 +233,35 @@ export const seoPosts = [
 <p>Die App dafür ist die <a href="/software#zeiterfassung">Zeiterfassung</a>, beschrieben unter <a href="/blog/zeiterfassung-handwerk-baustelle-datev">Stempeln aufs Projekt, nicht ins Leere</a>. Die Übernahme in den Beleg steht in <a href="/blog/nachkalkulation-soll-ist-handwerk">Nachkalkulation Soll/Ist</a> und im Programm <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a>.</p>
 
 <h2>Was ihr nicht digitalisieren müsst, bevor der Zettel wegkann</h2>
-<p>Nicht das ganze ERP. Nicht die Finanzbuchhaltung. Den einen Medienbruch zwischen Baustelle und Rechnung. Wer parallel noch DATEV fürs Lohnbüro braucht, hängt denselben Eintrag an den <a href="/blog/datev-nachweis-taegliche-arbeitszeit-handwerk">Nachweis der täglichen Arbeitszeit</a> — zwei Exporte, eine Erfassung.</p>
+<p>Nicht das ganze ERP. Nicht die Finanzbuchhaltung. Den einen Medienbruch zwischen Baustelle und Rechnung. Wer parallel noch DATEV fürs Lohnbüro braucht, hängt denselben Eintrag an den <a href="/blog/datev-nachweis-taegliche-arbeitszeit-handwerk">Nachweis der täglichen Arbeitszeit</a>. Eine Erfassung reicht für beide Exporte.</p>
 <blockquote>Der Stundenzettel verschwindet nicht, indem man ihn scannt. Er verschwindet, wenn niemand mehr etwas abtippt.</blockquote>
-<p><a href="/kontakt">Ablauf anschauen</a> — oft reicht, den ersten Gewerk oder die erste Kolonne umzustellen, nicht den ganzen Betrieb an einem Montag.</p>
+<p><a href="/kontakt">Ablauf anschauen</a>: Oft reicht es, mit einem Gewerk oder einer Kolonne anzufangen.</p>
 `.trim(),
   },
   {
     id: 'local-nachkalkulation-seo',
     slug: 'nachkalkulation-soll-ist-handwerk',
-    title: 'Nachkalkulation Soll/Ist im Handwerk — bevor die Rechnung rausgeht',
+    title: 'Nachkalkulation Soll/Ist im Handwerk: vor der Rechnung prüfen',
     metaDescription:
       'Nachkalkulation im Handwerk: Angebot als Soll, Zeiterfassung als Ist, Nachträge belegbar. Warum Excel nach der Schlussrechnung zu spät kommt.',
     publishedAt: '2026-09-14T16:00:00.000Z',
     content: `
 <p>Nachkalkulation nach der Schlussrechnung ist Buchhaltung der Vergangenheit. Sie erklärt, warum das Projekt nichts gebracht hat. Sie ändert den Beleg nicht mehr. Betriebe, die mit Aufmaß, Nachträgen und Teilrechnungen arbeiten, brauchen den Vergleich, <em>bevor</em> die Position rausgeht.</p>
-<p>Soll ist das Angebot. Ist sind die gestempelten Stunden, die Mengen, der Azubi-Satz. Stehen beide Zeile für Zeile, sieht man die Abweichung — und kann sie als Nachtrag schreiben, statt sie zu schlucken.</p>
+<p>Soll ist das Angebot. Ist sind die gestempelten Stunden, die Mengen, der Azubi-Satz. Stehen beide Zeile für Zeile, sieht man die Abweichung und kann sie als Nachtrag schreiben, statt sie zu schlucken.</p>
 
 <h2>Warum Excel dafür die falsche Stelle ist</h2>
 <p>Excel kennt das Angebot als Kopie, die Stunden als dritte Tabelle, die Azubis als Handnotiz. Sobald jemand eine Position im Angebot ändert, driftet die Kalkulation. Sobald Stunden „ungefähr“ zugeordnet werden, lügt das Ist. Und Fotos vom Mehrverbrauch liegen nicht in der Tabelle.</p>
-<p>Die Stelle, an der Soll und Ist zusammengehören, ist die Rechnung — nicht ein Controlling-Ordner. In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> holt die Nachkalkulation die Stunden aus der <a href="/software#zeiterfassung">Zeiterfassung</a>. Angehakt wird übernommen. Was zusätzlich verbaut wurde, steht als eigene Zeile, mit Baustellenfoto.</p>
+<p>Die Stelle, an der Soll und Ist zusammengehören, ist die Rechnung. In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> holt die Nachkalkulation die Stunden aus der <a href="/software#zeiterfassung">Zeiterfassung</a>. Angehakt wird übernommen. Was zusätzlich verbaut wurde, steht als eigene Zeile, mit Baustellenfoto.</p>
 
 <h2>Was schiefgeht, wenn der Satz fehlt</h2>
 <ul>
-<li>Azubi-Stunden laufen über den Facharbeitersatz — das Angebot war kalkuliert, die Rechnung nicht</li>
+<li>Azubi-Stunden laufen über den Facharbeitersatz, obwohl das Angebot sie anders kalkuliert hat</li>
 <li>Nachträge ohne Menge und Nachweis, der Kunde streicht sie</li>
 <li>Teilrechnungen, die das Soll nicht fortschreiben, Schlussrechnung als Überraschung</li>
 </ul>
 <p>Der ausführliche Weg durch das Programm steht unter <a href="/blog/auftrag-rechnung-soll-ist-nachkalkulation">Auftrag &amp; Rechnung: Soll gegen Ist</a>. Hier zählt der Zeitpunkt: Nachkalkulation ist ein Schritt <em>in</em> der Abrechnung, kein Projekt danach.</p>
 <p>Den Stundensatz im Soll rechnen wir im Ratgeber unserer Handwerkersoftware Werkbank an einem Beispiel vor: <a href="https://werkbank.info/de/blog/stundenverrechnungssatz-produktive-stunden">Stundenverrechnungssatz und produktive Stunden</a>.</p>
-<blockquote>Die Frage ist nicht, ob nachkalkuliert wird. Die Frage ist, ob das noch rechtzeitig passiert, um den Beleg zu ändern — oder erst in der Auswertung des Vorjahres.</blockquote>
+<blockquote>Die Frage ist nicht, ob nachkalkuliert wird. Die Frage ist, ob das noch rechtzeitig passiert, um den Beleg zu ändern, oder erst in der Auswertung des Vorjahres.</blockquote>
 
 <h2>GAEB und Leistungsverzeichnis</h2>
 <p>Kommt das Soll aus einer Ausschreibung, muss das Leistungsverzeichnis maschinell rein, nicht abgeschrieben. Sonst ist schon das Soll falsch, und jeder Ist-Vergleich misst gegen einen Tippfehler. Dazu: <a href="/blog/gaeb-leistungsverzeichnis-angebot">GAEB ins Angebot</a>.</p>
@@ -276,22 +276,22 @@ export const seoPosts = [
       'Eingangsrechnungen aus E-Mail und PDF auslesen: Lieferant, Betrag, Skontofrist. Warum der Anhang mit muss und leere Felder besser sind als geratene Beträge.',
     publishedAt: '2026-09-14T15:00:00.000Z',
     content: `
-<p>Skonto verfällt nicht, weil niemand zahlen wollte. Es verfällt, weil die Rechnung in info@ lag, das PDF nicht geöffnet war und die Frist in keiner Liste stand. Vier Postfächer, ein Chef auf dem Handy, ein Ordner „Rechnungen 2026“ auf dem Desktop — das ist der typische Eingang.</p>
+<p>Skonto verfällt nicht, weil niemand zahlen wollte. Es verfällt, weil die Rechnung in info@ lag, das PDF nicht geöffnet war und die Frist in keiner Liste stand. Vier Postfächer, ein Chef auf dem Handy, ein Ordner „Rechnungen 2026“ auf dem Desktop: Das ist der typische Eingang.</p>
 <p>Abtippen löst das nicht. Bis die Nummer in der Tabelle steht, ist die Frist oft vorbei. Lesen lassen löst es nur, wenn der Anhang mitgeht und ein Mensch freigibt.</p>
 
 <h2>Warum der Mailtext nicht reicht</h2>
 <p>„Anbei unsere Rechnung“ enthält keinen Betrag. Der steht im PDF, in der XRechnung, auf dem Foto vom Papier. Eine Auswertung, die nur den Mailkörper sieht, sortiert höflich und lässt die Arbeit liegen. Deshalb geht der Anhang in dieselbe Auswertung wie der Text.</p>
-<p>Herauskommen müssen Kategorie, Lieferant, Nummer, Netto, Steuer, Rechnungsdatum, Fälligkeit, Skontofrist, IBAN — oder ein leeres Feld, wenn es im Beleg nicht steht. Ein geratener Betrag in der Buchhaltung ist teurer als ein leeres Feld.</p>
+<p>Herauskommen müssen Kategorie, Lieferant, Nummer, Netto, Steuer, Rechnungsdatum, Fälligkeit, Skontofrist und IBAN, oder ein leeres Feld, wenn es im Beleg nicht steht. Ein geratener Betrag in der Buchhaltung ist teurer als ein leeres Feld.</p>
 
 <h2>Was automatisch weitergeht</h2>
-<p>Rechnung und Mahnung landen als Eingangsrechnung im Status „Ausstehend“, Beleg inklusive. Freigabe, Kostenstelle, Zahlung bleibt beim Menschen. Dieselbe Mail darf nicht zweimal zur Rechnung werden (Message-ID). Eigene Ausgangsrechnungen, intern weitergeleitet, bleiben draußen — erkannt am Rechnungssteller, nicht am Absender.</p>
+<p>Rechnung und Mahnung landen als Eingangsrechnung im Status „Ausstehend“, Beleg inklusive. Freigabe, Kostenstelle, Zahlung bleibt beim Menschen. Dieselbe Mail darf nicht zweimal zur Rechnung werden (Message-ID). Eigene Ausgangsrechnungen, intern weitergeleitet, bleiben draußen. Das Programm erkennt sie am Rechnungssteller.</p>
 <p>Der <a href="/software#posteingang">Posteingang</a> macht genau das; der Praxisablauf steht unter <a href="/blog/ki-posteingang-lieferantenrechnungen">KI-Posteingang</a>. Von dort in <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a>, später ins <a href="/blog/lieferantenrechnung-freigabe-datev-monatsbuendel">Monatsbündel fürs Steuerbüro</a>.</p>
 
 <h2>Skonto in der Liste, nicht im Kopf</h2>
 <p>Eine Liste, die nach Fälligkeit und Skonto sortiert, ersetzt das „ich guck später nochmal ins Postfach“. Wer 2 % in zehn Tagen liegen lässt, finanziert den Lieferanten. Das ist kein KI-Feature. Das ist eine Spalte, die sichtbar ist.</p>
-<blockquote>Rechnungen werden nicht mehr abgetippt, sondern geprüft. Skontofristen stehen in der Liste, statt ungelesen zu verfallen.</blockquote>
+<blockquote>Rechnungen werden nur noch geprüft, niemand tippt sie ab. Skontofristen stehen in der Liste, statt ungelesen zu verfallen.</blockquote>
 <p>Wie ihr eine E-Rechnung technisch und fachlich prüft und danach ablegt, lest ihr im Ratgeber unserer Handwerkersoftware Werkbank: <a href="https://werkbank.info/de/blog/e-rechnung-pruefen-und-gobd-konform-archivieren">E-Rechnung prüfen und GoBD-konform archivieren</a>.</p>
-<p>E-Rechnung als XML gehört in denselben Eingang — <a href="/blog/e-rechnung-handwerk-xrechnung-zugferd">XRechnung und ZUGFeRD</a>. <a href="/kontakt">Posteingang anschauen</a>.</p>
+<p>E-Rechnung als XML gehört in denselben Eingang, mehr dazu unter <a href="/blog/e-rechnung-handwerk-xrechnung-zugferd">XRechnung und ZUGFeRD</a>. <a href="/kontakt">Posteingang anschauen</a>.</p>
 `.trim(),
   },
   {
@@ -303,7 +303,7 @@ export const seoPosts = [
     publishedAt: '2026-09-14T14:00:00.000Z',
     content: `
 <p>Ausschreibungen kommen als GAEB-Datei und parallel als PDF, das „zum Lesen“ gedacht ist. Wer die Positionen aus dem PDF abschreibt, baut Tippfehler ins Soll. Jede spätere Nachkalkulation misst dann gegen einen Satz, den es so nie gab.</p>
-<p>GAEB ist die maschinenlesbare Form des Leistungsverzeichnisses. Einlesen heißt: Ordnungszahlen, Mengen, Einheiten, Langtexte bleiben die der Ausschreibung. Kalkuliert wird darauf — nicht auf einer Abschrift.</p>
+<p>GAEB ist die maschinenlesbare Form des Leistungsverzeichnisses. Einlesen heißt: Ordnungszahlen, Mengen, Einheiten, Langtexte bleiben die der Ausschreibung. Kalkuliert wird direkt darauf.</p>
 
 <h2>Was schiefgeht beim Abschreiben</h2>
 <ul>
@@ -311,7 +311,7 @@ export const seoPosts = [
 <li>Nachträge lassen sich nicht mehr der Originalposition zuordnen</li>
 <li>Die Rechnung enthält „ungefähr den Text“, der Prüfer der Vergabestelle kennt den Originalsatz</li>
 </ul>
-<p>In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> gehören Leistungsverzeichnisse und GAEB-Import ins Menü Kalkulation, nicht ins Nice-to-have. Daraus entsteht das Angebot. Aus dem Angebot Lieferschein und Rechnung — derselbe Positionsstamm.</p>
+<p>In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> gehören Leistungsverzeichnisse und GAEB-Import ins Menü Kalkulation, nicht ins Nice-to-have. Daraus entsteht das Angebot. Lieferschein und Rechnung entstehen aus dem Angebot, mit denselben Positionen.</p>
 
 <h2>Was GAEB nicht ersetzt</h2>
 <p>Das Aufmaß vor Ort. Die Entscheidung, welche Position ihr anbietet und welche nicht. Die Nachkalkulation, sobald gestempelt wird. GAEB liefert das Soll in einer Form, die sich nicht vertippt. Das Ist kommt aus der <a href="/blog/zeiterfassung-handwerk-baustelle-datev">Zeiterfassung</a>.</p>
@@ -323,25 +323,25 @@ export const seoPosts = [
   {
     id: 'local-pausen-arbzg',
     slug: 'pausen-arbeitszeitgesetz-zeiterfassung',
-    title: 'Pausen nach Arbeitszeitgesetz in der Zeiterfassung — nicht nach Gefühl',
+    title: 'Pausen nach Arbeitszeitgesetz in der Zeiterfassung',
     metaDescription:
       'Pausen im Handwerk nach Arbeitszeitgesetz: 30 Minuten ab 6 Stunden, 45 ab 9, Raster und vergessenes Ausstempeln. Was die App setzen muss, bevor das Lohnbüro fragt.',
     publishedAt: '2026-09-14T13:00:00.000Z',
     content: `
 <p>Pausen nach Gefühl heißen: jemand schreibt 30 Minuten, obwohl der Tag neun Stunden hatte, oder niemand schreibt etwas, obwohl mittags auf der Baustelle gegessen wurde. Beides rächt sich nicht am Nachmittag. Es rächt sich im Nachweis, in der Prüfung, im Streit um Überstunden.</p>
-<p>Das Arbeitszeitgesetz ist hier eindeutig genug, dass eine App es setzen kann — und eindeutig genug, dass ihr den Einzelfall trotzdem mit Steuerberatung oder Anwalt klärt. Software ersetzt keine Rechtsberatung. Sie verhindert, dass der Standardfall jedes Mal neu verhandelt wird.</p>
+<p>Das Arbeitszeitgesetz ist hier eindeutig genug, dass eine App die Pausen setzen kann. Den Einzelfall klärt ihr trotzdem mit Steuerberatung oder Anwalt. Software ersetzt keine Rechtsberatung. Sie verhindert, dass der Standardfall jedes Mal neu verhandelt wird.</p>
 
 <h2>Die Regel, die die Stempelung kennen muss</h2>
-<p>Arbeitet jemand mehr als sechs Stunden, ist eine Pause von mindestens 30 Minuten vorgesehen; bei mehr als neun Stunden mindestens 45 Minuten. Die Pause kann gesplittet werden, aber nicht in beliebig kurze Fetzen. Kommen und Gehen auf ein 15-Minuten-Raster zu glätten, ist in vielen Betrieben vereinbart — dann muss das Raster für alle gelten, nicht nur wenn es dem Büro nützt.</p>
+<p>Arbeitet jemand mehr als sechs Stunden, ist eine Pause von mindestens 30 Minuten vorgesehen; bei mehr als neun Stunden mindestens 45 Minuten. Die Pause kann gesplittet werden, aber nicht in beliebig kurze Fetzen. Kommen und Gehen auf ein 15-Minuten-Raster zu glätten, ist in vielen Betrieben vereinbart. Dann muss das Raster für alle gelten, nicht nur wenn es dem Büro nützt.</p>
 <p>Regionale Feiertage gehören hinterlegt, nicht jedes Jahr per Hand in die Liste. Vergessenes Ausstempeln darf nicht stillschweigend „Feierabend um 17 Uhr“ werden. Es muss auffallen.</p>
 
-<h2>Was die App tun sollte — und was nicht</h2>
+<h2>Was die App tun sollte und was nicht</h2>
 <ul>
 <li>Setzen: Pause vorschlagen oder Pflichtfeld beim Ausstempeln, wenn die Dauer die Schwelle überschreitet</li>
 <li>Dokumentieren: Korrektur mit Bearbeiter, Zeitpunkt, Grund</li>
 <li>Nicht tun: Pausen erfinden, wo niemand eine genommen hat, nur damit der Export „sauber“ aussieht</li>
 </ul>
-<p>Die <a href="/software#zeiterfassung">Zeiterfassung</a> setzt Pausen nach Gesetz und glättet auf das Raster. Im <a href="/blog/datev-nachweis-taegliche-arbeitszeit-handwerk">DATEV-Nachweis</a> stecken sie in der Tagessumme. Wer den Zettel abschafft, muss genau das mitnehmen — sonst ist die digitale Stunde ungenauer als der Papierzettel.</p>
+<p>Die <a href="/software#zeiterfassung">Zeiterfassung</a> setzt Pausen nach Gesetz und glättet auf das Raster. Im <a href="/blog/datev-nachweis-taegliche-arbeitszeit-handwerk">DATEV-Nachweis</a> stecken sie in der Tagessumme. Wer den Zettel abschafft, muss genau das mitnehmen, sonst ist die digitale Stunde ungenauer als der Papierzettel.</p>
 <blockquote>Eine Pause, die nur im Kopf des Poliers existiert, existiert für das Gesetz nicht. Eine Pause, die die App „schönrechnet“, auch nicht.</blockquote>
 <p>Drei Fälle zum Durchspielen im Team findet ihr im Ratgeber unserer Handwerkersoftware Werkbank: <a href="https://werkbank.info/de/blog/pausen-in-der-zeiterfassung-richtig-abbilden">Pausen in der Zeiterfassung richtig abbilden</a>.</p>
 <p>Mehr zum Stempel auf der Baustelle: <a href="/blog/zeiterfassung-handwerk-baustelle-datev">Stempeln aufs Projekt</a>. <a href="/kontakt">Regelwerk am Betrieb prüfen</a>.</p>
@@ -350,13 +350,13 @@ export const seoPosts = [
   {
     id: 'local-vergleich-standard',
     slug: 'handwerkersoftware-vergleich-standard-individuell',
-    title: 'Clockin, Planvo, Lexware oder eigene Software — wann Standard reicht',
+    title: 'Clockin, Planvo, Lexware oder eigene Software: wann Standard reicht',
     metaDescription:
-      'Handwerkersoftware vergleichen: Wann Clockin, Planvo oder Lexware reichen — und wann Soll/Ist, GAEB, DATEV-Nachweis und mehrere Firmen eine eigene Lösung brauchen.',
+      'Handwerkersoftware vergleichen: Wann Clockin, Planvo oder Lexware reichen und wann Soll/Ist, GAEB, DATEV-Nachweis und mehrere Firmen eine eigene Lösung brauchen.',
     publishedAt: '2026-09-14T12:00:00.000Z',
     content: `
 <p>Standardsoftware ist nicht falsch. Sie ist falsch, wenn der Betrieb um das Programm herumgebaut wird: Extra-Excel für Nachträge, extra Ordner für GAEB, extra Mail an das Lohnbüro, weil der Export die Azubis nicht kann. Dann zahlt ihr die Lizenz und die Schattenprozesse.</p>
-<p>Clockin, Planvo, Lexware und vergleichbare Pakete sind gut, wenn der Ablauf in ihr Raster passt: stempeln, einfach abrechnen, Stammdaten aus der Schublade. Sie werden eng, sobald Aufmaß, Nachträge, mehrere Firmen oder ein DATEV-Nachweis dazukommen, den das Lohnbüro ohne Rückfragen nimmt.</p>
+<p>Clockin, Planvo, Lexware und vergleichbare Pakete sind gut, wenn der Ablauf in ihr Raster passt: stempeln, abrechnen, Stammdaten aus der Schublade. Sie werden eng, sobald Aufmaß, Nachträge, mehrere Firmen oder ein DATEV-Nachweis dazukommen, den das Lohnbüro ohne Rückfragen nimmt.</p>
 
 <h2>Wann Standard die bessere Wahl ist</h2>
 <ul>
@@ -388,21 +388,21 @@ export const seoPosts = [
     slug: 'lieferantenrechnung-freigabe-datev-monatsbuendel',
     title: 'Vom Lieferanten-PDF ins Steuerbüro: Beleg, Freigabe, DATEV-Monatsbündel',
     metaDescription:
-      'Lieferantenrechnung aus der Mail, prüfen, freigeben, zum Monatsende ein PDF-Bündel ans Steuerbüro — mit Liste der fehlenden Belege, ohne doppeltes Verschicken.',
+      'Lieferantenrechnung aus der Mail, prüfen, freigeben, zum Monatsende ein PDF-Bündel ans Steuerbüro, mit Liste der fehlenden Belege.',
     publishedAt: '2026-09-14T11:00:00.000Z',
     content: `
-<p>Das Steuerbüro bekommt zum Monatsende oft einen Ordner und eine mündliche Liste, was noch fehlt. Beides entsteht in der Hetze. Was fehlt, fällt auf, wenn die Buchhaltung nachfragt — nicht wenn ihr den Ordner zubindet.</p>
+<p>Das Steuerbüro bekommt zum Monatsende oft einen Ordner und eine mündliche Liste, was noch fehlt. Beides entsteht in der Hetze. Was fehlt, fällt erst auf, wenn die Buchhaltung nachfragt.</p>
 <p>Der Weg dorthin kann kurz sein: Mail wird zum Beleg, Beleg zur Eingangsrechnung, Eingangsrechnung zum Monatsbündel. Drei Stationen, eine Datei am Ende, plus eine Liste der Lücken.</p>
 
-<h2>Station 1 — der Beleg kommt an</h2>
+<h2>Station 1: Der Beleg kommt an</h2>
 <p>PDF, Foto, XRechnung. Der <a href="/blog/eingangsrechnungen-email-skonto-ocr">Eingang aus der Mail</a> liest, was da ist, und lässt leer, was nicht da ist. Dubletten über die Message-ID. Weiterleitung aus dem eigenen Postfach bleibt eine Lieferantenrechnung, wenn der Rechnungssteller fremd ist.</p>
 
-<h2>Station 2 — ein Mensch gibt frei</h2>
+<h2>Station 2: Ein Mensch gibt frei</h2>
 <p>Kategorie, Kostenstelle, „passt der Betrag“. KI darf hier nicht zahlen und nicht kontieren, als wäre sie die Buchhaltung. Freigabe mit Namen. Danach darf eine Korrektur der ausgelesenen Felder die Freigabe nicht überschreiben.</p>
 
-<h2>Station 3 — das Bündel</h2>
-<p>Alle Belege des Monats als ein PDF, auf Knopfdruck, an das Steuerbüro. Eine Begleitliste: was noch fehlt. Zweimal verschicken verhindert das Programm — sonst liegen zwei leicht verschiedene Stände in der Kanzlei. Der Bankabgleich hängt daran, weil Zahlung und Beleg zusammengehören; dazu <a href="/blog/bankabgleich-handwerk-kontoauszug">Kontoauszug zuordnen</a>.</p>
-<p>Das sitzt in <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a>, gespeist vom <a href="/software#posteingang">Posteingang</a>. n8n kann denselben Weg bauen, wenn die Systeme schon stehen — <a href="/blog/n8n-automatisierung-handwerk-buero">n8n im Handwerksbüro</a>. Fertig gekauft oder gebaut: die Stationen bleiben dieselben.</p>
+<h2>Station 3: Das Bündel</h2>
+<p>Alle Belege des Monats als ein PDF, auf Knopfdruck, an das Steuerbüro. Eine Begleitliste: was noch fehlt. Zweimal verschicken verhindert das Programm, sonst liegen zwei leicht verschiedene Stände in der Kanzlei. Der Bankabgleich hängt daran, weil Zahlung und Beleg zusammengehören; dazu <a href="/blog/bankabgleich-handwerk-kontoauszug">Kontoauszug zuordnen</a>.</p>
+<p>Das sitzt in <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a>, gespeist vom <a href="/software#posteingang">Posteingang</a>. n8n kann denselben Weg bauen, wenn die Systeme schon stehen, siehe <a href="/blog/n8n-automatisierung-handwerk-buero">n8n im Handwerksbüro</a>. Fertig gekauft oder gebaut: die Stationen bleiben dieselben.</p>
 <blockquote>Ein Monatsbündel ohne fehlende-Belege-Liste ist ein Ordner mit Hoffnung.</blockquote>
 <p><a href="/kontakt">Monatsabschluss mit dem Steuerbüro durchgehen</a>.</p>
 `.trim(),
@@ -415,20 +415,20 @@ export const seoPosts = [
       'Bankabgleich für Handwerk: Kontoauszug einlesen, Umsätze Belegen zuordnen, denselben Auszug zweimal importieren ohne Doppelbuchung. Offene Posten sichtbar halten.',
     publishedAt: '2026-09-14T10:00:00.000Z',
     content: `
-<p>Zahlungseingänge per Kontoauszug gegen offene Rechnungen zu halten, ist keine Hexerei — bis jemand denselben CSV-Export zweimal einliest oder eine Teilzahlung an die falsche Rechnung hängt. Dann ist der offene Posten „ausgeglichen“ und das Geld war für eine andere Baustelle.</p>
+<p>Zahlungseingänge per Kontoauszug gegen offene Rechnungen zu halten, ist keine Hexerei, bis jemand denselben CSV-Export zweimal einliest oder eine Teilzahlung an die falsche Rechnung hängt. Dann ist der offene Posten „ausgeglichen“ und das Geld war für eine andere Baustelle.</p>
 <p>Bankabgleich heißt: Umsätze kommen maschinell rein, Zuordnung wird vorgeschlagen, bestätigt wird von Hand. Ein zweiter Import desselben Auszugs darf nichts verdoppeln und darf bestätigte Zuordnungen nicht anfassen.</p>
 
 <h2>Was der Abgleich können muss</h2>
 <ul>
-<li>Kontoauszug einlesen (was die Bank hergibt — CSV, CAMT, das Format ist zweitrangig, die Idempotenz nicht)</li>
+<li>Kontoauszug einlesen (CSV oder CAMT, je nach Bank; wichtig ist, dass ein doppelt eingelesener Auszug nichts doppelt bucht)</li>
 <li>Vorschlag: dieser Umsatz zu diesem offenen Posten, über Betrag, Verwendungszweck, Debitor</li>
-<li>Teilzahlungen und Skontoabzüge als das, was sie sind — nicht als „passt nicht, ignoriere ich“</li>
+<li>Teilzahlungen und Skontoabzüge als solche verbuchen</li>
 <li>Ausgangsseite: Lieferantenüberweisungen gegen freigegebene Eingangsrechnungen</li>
 </ul>
 <p>In <a href="/software#auftrag-rechnung">Auftrag &amp; Rechnung</a> ist der Bankabgleich Teil der Buchhaltung, nicht ein Extra-Tool. Offene Posten, Mahnstufen und Zahlungseingänge laufen in derselben Liste, aus der auch das <a href="/blog/lieferantenrechnung-freigabe-datev-monatsbuendel">Monatsbündel</a> gebaut wird.</p>
 
 <h2>Was schiefgeht, wenn Excel den Abgleich macht</h2>
-<p>Zwei Leute haken dieselben Zeilen, einer im Online-Banking, einer in der Rechnungsdatei. Am Freitag stimmt die Liquidität „ungefähr“. Am Montag fehlt eine Rechnung, die längst bezahlt war — oder umgekehrt. Ohne Kennung des Umsatzes (Bankreferenz) gibt es keine Idempotenz.</p>
+<p>Zwei Leute haken dieselben Zeilen, einer im Online-Banking, einer in der Rechnungsdatei. Am Freitag stimmt die Liquidität „ungefähr“. Am Montag fehlt eine Rechnung, die längst bezahlt war, oder umgekehrt. Ohne Kennung des Umsatzes (Bankreferenz) gibt es keine Idempotenz.</p>
 <blockquote>Denselben Auszug zweimal einzulesen muss harmlos sein. Sonst traut sich niemand, den Import zu wiederholen, wenn die erste Datei unvollständig war.</blockquote>
 <p>Eingangsseite: <a href="/blog/eingangsrechnungen-email-skonto-ocr">Rechnungen aus der Mail</a>. Ausgangsseite: <a href="/blog/auftrag-rechnung-soll-ist-nachkalkulation">Rechnung aus dem Angebot</a>. <a href="/kontakt">Abgleich am eigenen Konto durchspielen</a>.</p>
 `.trim(),
@@ -436,15 +436,15 @@ export const seoPosts = [
   {
     id: 'local-n8n-handwerk',
     slug: 'n8n-automatisierung-handwerk-buero',
-    title: 'n8n im Handwerksbüro: welche Mails und Belege sich lohnen — und was KI nicht darf',
+    title: 'n8n im Handwerksbüro: welche Mails und Belege sich lohnen',
     metaDescription:
-      'n8n-Automatisierung im Handwerk: Postfach, Belege, Drucker, CRM. Wo Workflows Tipparbeit sparen — und warum Freigabe, Zahlung und Zeitkorrektur beim Menschen bleiben.',
+      'n8n-Automatisierung im Handwerk: Postfach, Belege, Drucker, CRM. Wo Workflows Tipparbeit sparen und warum Freigabe, Zahlung und Zeitkorrektur beim Menschen bleiben.',
     publishedAt: '2026-09-14T09:00:00.000Z',
     content: `
 <p>n8n ist kein zweites ERP. Es ist die Klammer zwischen Dingen, die ihr schon habt: Postfach, Ordner, Drucker, Steuerbüro, manchmal ein CRM. Im Handwerk lohnt es sich, wo dieselbe Mail jeden Tag dieselbe Klickfolge auslöst. Es lohnt sich nicht, wo jemand mit Namen geradesteht.</p>
 <p>Die fertigen Programme unter <a href="/software">Software</a> decken Zeiterfassung, Rechnung und Posteingang ab. n8n greift, wenn etwas <em>daneben</em> liegt: ein alter Lexware-Export, ein Netzwerkdrucker in der Buchhaltung, eine Google-Tabelle, die das Büro nicht hergeben will, ein Telefonassistent für Standardanfragen.</p>
 
-<h2>Workflows, die im Büro wirklich Zeit fressen</h2>
+<h2>Workflows, die im Büro Zeit fressen</h2>
 <ul>
 <li>Rechnung per Mail → PDF speichern → umbenennen → drucken oder ins Archiv</li>
 <li>Anfrage an info@ → Kategorie → Weiterleitung an den richtigen Meister</li>
@@ -453,7 +453,7 @@ export const seoPosts = [
 </ul>
 <p>Das sind Kandidaten. Nicht „KI entscheidet, ob wir den Nachtrag anerkennen“.</p>
 
-<h2>Wo KI helfen darf — und wo nicht</h2>
+<h2>Wo KI helfen darf und wo nicht</h2>
 <p>Helfen: Beleg lesen, Mail in einem Satz zusammenfassen, Freitext von der Baustelle in Positionen vorschlagen, eine Frage an den eigenen Datenbestand. Nicht: Beträge raten, Rechnungen freigeben, Zahlungen auslösen, Arbeitszeiten korrigieren. Dieselbe Grenze steht in den Programmen; ein n8n-Workflow, der sie überschreitet, ist nur schneller falsch.</p>
 <p>Datenschutz: Belege und Personalzeiten gehören in die EU, mit Auftragsverarbeitung. Ein Workflow, der PDFs an irgendein öffentliches Modell schickt, ist keine Automatisierung, sondern eine Datenweitergabe.</p>
 
@@ -468,10 +468,10 @@ export const seoPosts = [
     slug: 'web-app-statt-excel-handwerk',
     title: 'Web-App statt Excel: wann Tabellen im Handwerk nicht mehr tragen',
     metaDescription:
-      'Excel im Handwerk ersetzen: wann eine Web-App für Stunden, Aufträge oder ein Kundenportal sinnvoll ist — und wann eine Tabelle völlig reicht.',
+      'Excel im Handwerk ersetzen: wann eine Web-App für Stunden, Aufträge oder ein Kundenportal sinnvoll ist und wann eine Tabelle reicht.',
     publishedAt: '2026-09-14T08:00:00.000Z',
     content: `
-<p>Excel ist das beste Werkzeug der Welt — bis drei Leute dieselbe Datei meinen, der Polier sie auf dem Handy nicht bedienen kann und die Version „final_wirklich_v3“ die Wahrheit ist. Dann ist die Tabelle kein Werkzeug mehr, sondern ein Ort, an dem Arbeit verschwindet.</p>
+<p>Excel ist das beste Werkzeug der Welt, bis drei Leute dieselbe Datei meinen, der Polier sie auf dem Handy nicht bedienen kann und die Version „final_wirklich_v3“ die Wahrheit ist. Dann ist die Tabelle kein Werkzeug mehr, sondern ein Ort, an dem Arbeit verschwindet.</p>
 <p>Eine Web-App ist keine Website. Die Website wirbt. Die App erledigt denselben Schritt jeden Tag: stempeln, Auftrag anlegen, Status sehen, Beleg prüfen. Hier geht es um die Schwelle, an der Excel kippt.</p>
 
 <h2>Excel reicht, wenn</h2>
@@ -484,12 +484,12 @@ export const seoPosts = [
 
 <h2>Excel kippt, wenn</h2>
 <ul>
-<li>Stunden, Material und Fotos zusammengehören — und das Funkloch ein Randfall ist, der oft eintritt</li>
+<li>Stunden, Material und Fotos zusammengehören und auf der Baustelle oft das Netz fehlt</li>
 <li>zwei Büros und eine Kolonne gleichzeitig schreiben</li>
 <li>das Lohnbüro DATEV erwartet, nicht eine bunte Tabelle</li>
 <li>Kunden einen Status sehen sollen, ohne eure Kalkulation zu sehen</li>
 </ul>
-<p>Dann ist die richtige Form oft klein: eine App für einen Ablauf, nicht „das neue ERP“. Zeiterfassung, Auftrag, Posteingang sind drei solche Abläufe — unter <a href="/software">Software</a> nachgebaut, nicht als Broschüre. Andere Betriebe brauchen ein Buchungsfenster, ein Kundenportal, eine interne Übersicht. Das sitzt unter <a href="/leistungen#chapter-02">digitale Lösungen</a>.</p>
+<p>Dann ist die richtige Form oft klein: eine App für einen Ablauf, nicht „das neue ERP“. Zeiterfassung, Auftrag, Posteingang sind drei solche Abläufe, unter <a href="/software">Software</a> zum Ansehen nachgebaut. Andere Betriebe brauchen ein Buchungsfenster, ein Kundenportal, eine interne Übersicht. Das sitzt unter <a href="/leistungen#chapter-02">digitale Lösungen</a>.</p>
 
 <h2>Was eine Web-App mitbringen muss, das Excel nicht hat</h2>
 <p>Rollen in der Datenbank, nicht nur ausgeblendete Spalten. Offline oder Warteschlange. Export, der euch gehört. Hosting in der EU. Keine Lizenz, die die Daten als Druckmittel behält.</p>

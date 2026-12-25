@@ -1,3 +1,4 @@
+import { getWebdesignLocalByPath } from '../content/webdesignLocal'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from '../site'
 
 export type RouteMeta = {
@@ -53,76 +54,56 @@ export function isKnownPath(pathname: string): boolean {
   return KNOWN_SET.has(normalizeRoutePath(pathname))
 }
 
-const ROUTE_META: Record<KnownPath, Omit<RouteMeta, 'indexable'>> = {
+type SeitenMeta = Omit<RouteMeta, 'indexable'>
+
+const ROUTE_META: Record<Exclude<KnownPath, `/webdesign-${string}`>, SeitenMeta> = {
   '/': {
     title: HOME_TITLE,
     description:
       'Christof Sörgel aus Merkendorf baut Websites und Software für Betriebe in Mittelfranken. Erstgespräch kostenlos, Antwort innerhalb eines Werktags.',
   },
   '/leistungen': {
-    title: `SEO Ansbach, Google Ads & Web-Apps | ${SITE_NAME}`,
+    title: `Webdesign, SEO, Google Ads & Software | ${SITE_NAME}`,
     description:
-      'Websites, lokale SEO, Google Ads, Web-Apps, Business-Automatisierung mit n8n und KI sowie Printdesign aus einer Hand — für Handwerk, Dienstleister und KMU in Ansbach und Mittelfranken. Leistungen ansehen und Kontakt aufnehmen.',
-  },
-  '/webdesign-ansbach': {
-    title: `Webdesign Ansbach | Website & lokale SEO | ${SITE_NAME}`,
-    description:
-      'Webdesign in Ansbach: Websites für Handwerk und Betriebe, die in der Stadt und im Landkreis gefunden werden sollen. Aus Merkendorf, mit Referenzen in der Region.',
-  },
-  '/webdesign-merkendorf': {
-    title: `Webdesign Merkendorf | Websites aus dem Ort | ${SITE_NAME}`,
-    description:
-      'Webdesign in Merkendorf: Websites für Betriebe vor Ort — Glaserei, Forst, Handwerk. Gebaut in Merkendorf, ohne Agentur aus der Großstadt dazwischen.',
-  },
-  '/webdesign-gunzenhausen': {
-    title: `Webdesign & SEO Gunzenhausen | Website für Betriebe | ${SITE_NAME}`,
-    description:
-      'Webdesign und lokale SEO in Gunzenhausen: Websites für Handwerk, Handel und Gastgeber im Landkreis Weißenburg-Gunzenhausen — aus Merkendorf, die B13 hinunter.',
-  },
-  '/webdesign-mittelfranken': {
-    title: `Website erstellen lassen Mittelfranken | Webdesign | ${SITE_NAME}`,
-    description:
-      'Website erstellen lassen in Mittelfranken: Webdesign und lokale Sichtbarkeit für Handwerk und KMU — Ansbach, Rothenburg, Gunzenhausen, Weißenburg und Umgebung.',
+      'Websites, lokale SEO, Google Ads, Software, Automatisierung mit n8n und Print für Betriebe in Ansbach und Mittelfranken. Ein Ansprechpartner für alles.',
   },
   '/software': {
-    title: `Software für Unternehmen | Zeiterfassung, Rechnung & KI-Posteingang | ${SITE_NAME}`,
+    title: `Zeiterfassung, Rechnung, Posteingang | ${SITE_NAME}`,
     description:
-      'Eigene Programme für den Betrieb: mobile Zeiterfassung mit DATEV-Nachweis, Auftrags- und Rechnungsprogramm mit Nachkalkulation und Buchhaltung sowie KI-Posteingang für Belege. Einzeln oder als zusammenhängendes System — mit echten Praxisbeispielen.',
+      'Software für Handwerk: Zeiterfassung mit DATEV-Nachweis, Rechnungsprogramm mit Nachkalkulation und KI-Posteingang. Einzeln oder zusammen nutzbar.',
   },
   '/referenzen': {
-    title: `Referenzen | Umgesetzte Websites · ${SITE_NAME}`,
+    title: `Referenzen: umgesetzte Websites | ${SITE_NAME}`,
     description:
-      'Umgesetzte Websites: Glaserei der-glasermeister.de, Forstbetrieb weiss-forst.de, Handwerkervermittlung allinhandwerk.de und Handwerkersoftware werkbank.info — Webdesign aus Merkendorf für Handwerk und Betriebe in Mittelfranken.',
+      'Vier Websites, die online sind: Weiß Forst, Glaserei Patrick Stettner, AllinHandwerk und Werkbank. Gestaltet und gebaut von Christof Sörgel in Merkendorf.',
   },
   '/blog': {
-    title: `Blog | E-Rechnung, Zeiterfassung & Handwerk · ${SITE_NAME}`,
+    title: `Blog für Handwerk und Bau | ${SITE_NAME}`,
     description:
-      'Praxisblog für Handwerk und Bau: E-Rechnung, DATEV-Nachweis, Nachkalkulation, Zeiterfassung und KI-Posteingang — plus Webdesign und SEO von SØRGEL-design in Ansbach und Mittelfranken.',
+      'Praxis für Handwerk und Bau: E-Rechnung, Arbeitszeit, Nachkalkulation und Posteingang, dazu Beiträge über Websites, SEO und Automatisierung.',
   },
   '/kontakt': {
-    title: `Kontakt & Projekt anfragen | ${SITE_NAME}`,
+    title: `Kontakt und Projektanfrage | ${SITE_NAME}`,
     description:
-      'Projekt anfragen: Webdesign Ansbach, Web-Apps, Business-Automatisierung (n8n, KI) und Print — Antwort innerhalb eines Werktags, Erstgespräch kostenlos. Schreiben Sie uns oder rufen Sie an.',
+      'Website, Software oder Automatisierung anfragen: per Telefon, E-Mail oder Formular. Erstgespräch kostenlos, Antwort innerhalb eines Werktags.',
   },
   '/ueber-uns': {
-    title: `Über uns & Inhaber | ${SITE_NAME}`,
+    title: `Christof Sörgel, Inhaber | ${SITE_NAME}`,
     description:
-      'Christof Sörgel, SØRGEL-design: Webentwicklung, SEO und Design aus Merkendorf — für Kunden in Ansbach und Mittelfranken. Erfahrung, Arbeitsweise und Kontakt.',
+      'Christof Sörgel plant, gestaltet und programmiert Websites und Software in Merkendorf für Betriebe in Ansbach und Mittelfranken.',
   },
   '/dozent': {
-    title: `Dozent für Power BI und KI | Christof Sörgel | ${SITE_NAME}`,
+    title: `Dozent für Power BI und KI | ${SITE_NAME}`,
     description:
-      'Christof Sörgel, Data Analyst (IHK) und Product Owner für Business Intelligence, unterrichtet Power BI, KI im Arbeitsalltag und Automatisierung mit n8n. Für Bildungsträger und Firmenschulungen, in Präsenz oder live online.',
+      'Christof Sörgel, Data Analyst (IHK), unterrichtet Power BI, KI im Arbeitsalltag und Automatisierung mit n8n. Für Bildungsträger und Firmen, vor Ort oder online.',
   },
   '/impressum': {
     title: `Impressum | ${SITE_NAME}`,
-    description:
-      `Impressum und rechtliche Anbieterkennzeichnung von ${SITE_NAME}: Adresse Merkendorf, Kontakt, Umsatzsteuer-Hinweis.`,
+    description: `Anbieterkennzeichnung von ${SITE_NAME}: Adresse in Merkendorf, Kontakt und Umsatzsteuer-Hinweis.`,
   },
   '/datenschutz': {
     title: `Datenschutz | ${SITE_NAME}`,
-    description:
-      `Datenschutzerklärung ${SITE_NAME}: Cookies, Kontaktformular, Hosting (Vercel), Rechte nach DSGVO — transparent erklärt.`,
+    description: `Datenschutzerklärung von ${SITE_NAME}: Kontaktformular, Hosting bei Vercel und Ihre Rechte nach der DSGVO.`,
   },
 }
 
@@ -139,7 +120,7 @@ export function blogPostRouteMeta(post: {
     title: `${title} | ${SITE_NAME}`,
     description:
       post.metaDescription?.trim() ||
-      `${title} — Blog von ${SITE_NAME} zu Webdesign, SEO und digitaler Sichtbarkeit in Ansbach und Mittelfranken.`,
+      `${title}. Ein Beitrag aus dem Blog von ${SITE_NAME} in Merkendorf.`,
     indexable: true,
   }
 }
@@ -150,13 +131,16 @@ export function getRouteMeta(pathname: string): RouteMeta {
     return {
       title: `Blog | ${SITE_NAME}`,
       description:
-        'Blog-Beitrag zu Webdesign, SEO und digitaler Sichtbarkeit — SØRGEL-design aus Ansbach und Mittelfranken.',
+        'Beitrag aus dem Blog für Handwerk und Bau von SØRGEL-design in Merkendorf.',
       indexable: true,
     }
   }
-  if (isKnownPath(path)) {
-    const base = ROUTE_META[path as KnownPath]
-    return { ...base, indexable: true }
+  const lokal = getWebdesignLocalByPath(path)
+  if (lokal) {
+    return { title: lokal.metaTitle, description: lokal.metaDescription, indexable: true }
+  }
+  if (path in ROUTE_META) {
+    return { ...ROUTE_META[path as keyof typeof ROUTE_META], indexable: true }
   }
   return {
     title: `Seite nicht gefunden | ${SITE_NAME}`,
