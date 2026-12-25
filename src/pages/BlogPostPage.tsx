@@ -140,7 +140,7 @@ export function BlogPostPage() {
 
           {error && (
             <div
-              className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-5 text-sm text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100"
+              className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-5 text-sm text-amber-950"
               role="alert"
             >
               {error}
@@ -149,7 +149,7 @@ export function BlogPostPage() {
 
           {notFound && !loading && (
             <div>
-              <h1 className="font-display text-3xl font-semibold text-gallery-ink">
+              <h1 className="h-abschnitt">
                 Beitrag nicht gefunden
               </h1>
               <p className="mt-4 text-sm text-shell-muted">
@@ -181,7 +181,7 @@ export function BlogPostPage() {
               <motion.h1
                 custom={1}
                 variants={fadeInUp}
-                className="mt-4 font-display text-3xl font-semibold tracking-tight text-gallery-ink sm:text-4xl"
+                className="mt-4 h-abschnitt"
               >
                 {post.title}
               </motion.h1>

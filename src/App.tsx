@@ -1,5 +1,4 @@
 import { Route, Routes } from 'react-router-dom'
-import { CookieBanner } from './components/CookieBanner'
 import { DocumentMeta } from './components/DocumentMeta'
 import { Layout } from './components/Layout'
 import { ContactPage } from './pages/ContactPage'
@@ -39,7 +38,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-      <CookieBanner />
     </>
   )
 }

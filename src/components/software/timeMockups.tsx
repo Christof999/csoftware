@@ -223,8 +223,7 @@ export function DatevReportMockup() {
                 {DATEV_ROWS.map((row, i) => (
                   <motion.tr
                     key={row[0]}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
+                    initial={false}
                     viewport={{ once: true }}
                     transition={{ delay: 0.1 + i * 0.05, duration: 0.3, ease: EASE_OUT }}
                     className="border-b border-[#f3f4f6] last:border-0"
@@ -289,8 +288,8 @@ export function TimeAdminOverviewMockup() {
           {TILES.map((t, i) => (
             <motion.div
               key={t.l}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 8 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 + i * 0.05, duration: 0.35, ease: EASE_OUT }}
               className="rounded-lg bg-white p-2.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"

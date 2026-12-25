@@ -1,537 +1,248 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Menu, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Menu, Phone, X } from 'lucide-react'
+import { useRef } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { useCookieConsent } from '../consent/useCookieConsent'
-import { SITE_GOOGLE_BUSINESS_URL, SITE_NAME, SITE_SAME_AS } from '../site'
+import { WEBDESIGN_LOCAL_PAGES } from '../content/webdesignLocal'
+import {
+  SITE_EMAIL,
+  SITE_EMAIL_MAILTO,
+  SITE_GOOGLE_BUSINESS_URL,
+  SITE_LOCALITY,
+  SITE_NAME,
+  SITE_PHONE_DISPLAY,
+  SITE_PHONE_TEL,
+  SITE_POSTAL_CODE,
+  SITE_SAME_AS,
+  SITE_STREET,
+} from '../site'
 import { HashScroller } from './HashScroller'
 import { ScrollToTop } from './ScrollToTop'
-import { ThemeToggle } from './ThemeToggle'
+import { Wortmarke } from './Wortmarke'
 
-// ─── Nav data ────────────────────────────────────────────────────────────────
-
-const nav = [
-  {
-    to: '/',
-    label: 'Übersicht',
-    n: '01',
-    end: true,
-    subs: [
-      { label: 'Software',           to: '/#software' },
-      { label: 'Automatisierung',    to: '/#automatisierung' },
-      { label: 'Websites',           to: '/#websites' },
-      { label: 'Referenzen',         to: '/#referenzen' },
-      { label: 'Blog',               to: '/#blog' },
-      { label: 'Web Apps',           to: '/#webapps' },
-      { label: 'Print & Media',      to: '/#print-media' },
-      { label: 'Ihre Vorteile',      to: '/#ihre-vorteile' },
-      { label: 'Unser Versprechen',  to: '/#unser-versprechen' },
-      { label: 'Ablauf',             to: '/#ablauf' },
-      { label: 'Leistungsfeld',      to: '/#leistungsfeld' },
-    ],
-  },
-  {
-    to: '/software',
-    label: 'Software',
-    n: '02',
-    end: false,
-    subs: [
-      { label: 'Zeiterfassung',      to: '/software#zeiterfassung' },
-      { label: 'Auftrag & Rechnung', to: '/software#auftrag-rechnung' },
-      { label: 'Posteingang',        to: '/software#posteingang' },
-      { label: 'Zusammenspiel',      to: '/software#symbiose' },
-      { label: 'Praxisbeispiele',    to: '/software#praxis' },
-    ],
-  },
-  {
-    to: '/leistungen',
-    label: 'Leistungen',
-    n: '03',
-    end: false,
-    subs: [] as { label: string; to: string }[],
-  },
-  {
-    to: '/referenzen',
-    label: 'Referenzen',
-    n: '04',
-    end: false,
-    subs: [
-      { label: 'der-glasermeister', to: '/referenzen#glasermeister' },
-      { label: 'Weiß Forst', to: '/referenzen#weiss-forst' },
-      { label: 'All In Handwerk', to: '/referenzen#allinhandwerk' },
-      { label: 'Werkbank', to: '/referenzen#werkbank' },
-    ],
-  },
-  {
-    to: '/blog',
-    label: 'Blog',
-    n: '05',
-    end: false,
-    subs: [] as { label: string; to: string }[],
-  },
-  {
-    to: '/ueber-uns',
-    label: 'Über uns',
-    n: '06',
-    end: false,
-    subs: [] as { label: string; to: string }[],
-  },
-  {
-    to: '/kontakt',
-    label: 'Kontakt',
-    n: '07',
-    end: false,
-    subs: [] as { label: string; to: string }[],
-  },
+const NAV = [
+  { to: '/leistungen', label: 'Leistungen' },
+  { to: '/software', label: 'Software' },
+  { to: '/referenzen', label: 'Referenzen' },
+  { to: '/ueber-uns', label: 'Über uns' },
+  { to: '/blog', label: 'Blog' },
 ]
 
 function socialLabel(url: string): string {
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, '')
-    if (host.includes('linkedin')) return 'LinkedIn'
-    if (host.includes('instagram')) return 'Instagram'
-    if (host.includes('xing')) return 'Xing'
-    if (host.includes('facebook')) return 'Facebook'
-    return host
-  } catch {
-    return 'Profil'
-  }
+  const host = new URL(url).hostname.replace(/^www\./, '')
+  const names = { linkedin: 'LinkedIn', instagram: 'Instagram', xing: 'Xing', facebook: 'Facebook' }
+  return Object.entries(names).find(([key]) => host.includes(key))?.[1] ?? host
 }
 
-// ─── Layout ──────────────────────────────────────────────────────────────────
+const footerLink = 'inline-block py-1.5 text-[15px] text-paper/80 transition-colors hover:text-paper'
+const footerHead = 'text-[15px] font-semibold'
 
 export function Layout() {
-  const [open, setOpen] = useState(false)
-  const [expanded, setExpanded] = useState<string | null>(null)
-  const [scrolled, setScrolled] = useState(false)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLElement>(null)
-  const { openBanner } = useCookieConsent()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [open])
-
-  function close() {
-    setOpen(false)
-    setExpanded(null)
-    requestAnimationFrame(() => menuButtonRef.current?.focus())
-  }
-
-  useEffect(() => {
-    if (!open) return
-
-    const panel = panelRef.current
-    const firstFocusable = panel?.querySelector<HTMLElement>(
-      'a, button, [tabindex]:not([tabindex="-1"])',
-    )
-    firstFocusable?.focus()
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        close()
-        return
-      }
-      if (e.key !== 'Tab' || !panel) return
-      const focusables = Array.from(
-        panel.querySelectorAll<HTMLElement>(
-          'a, button, [tabindex]:not([tabindex="-1"])',
-        ),
-      ).filter(el => !el.hasAttribute('disabled'))
-      if (focusables.length === 0) return
-      const first = focusables[0]!
-      const last = focusables[focusables.length - 1]!
-      const active = document.activeElement as HTMLElement | null
-      if (e.shiftKey && (active === first || !panel.contains(active))) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open])
-
-  function toggle() {
-    if (open) {
-      close()
-    } else {
-      setOpen(true)
-      setExpanded(null)
-    }
-  }
-
-  function toggleExpand(key: string) {
-    setExpanded((prev) => (prev === key ? null : key))
-  }
+  const menu = useRef<HTMLDialogElement>(null)
+  const closeMenu = () => menu.current?.close()
 
   return (
     <div className="min-h-screen bg-gallery-bg">
       <a
         href="#main-content"
-        className="pointer-events-none fixed left-4 top-0 z-[100] -translate-y-full rounded-b-lg bg-gallery-ink px-4 py-2 text-sm text-gallery-bg shadow-lg transition-transform focus:pointer-events-auto focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-stone-400"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[100] focus:bg-brand focus:px-4 focus:py-3 focus:text-ink"
       >
         Zum Inhalt springen
       </a>
       <ScrollToTop />
       <HashScroller />
 
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <header
-        className={`sticky top-0 z-50 border-b transition-colors ${
-          scrolled
-            ? 'border-gallery-line bg-gallery-surface/95 backdrop-blur-md'
-            : 'border-transparent bg-gallery-bg/90 backdrop-blur-sm'
-        }`}
-      >
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <NavLink
-            to="/"
-            className="font-display text-[15px] font-semibold tracking-tight text-gallery-ink"
-            onClick={close}
-          >
-            {SITE_NAME}
-          </NavLink>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gallery-line text-gallery-ink transition hover:bg-gallery-bg"
-              onClick={toggle}
-              aria-expanded={open}
-              aria-controls="nav-panel"
-              aria-haspopup="menu"
-              aria-label={open ? 'Menü schließen' : 'Hauptmenü öffnen'}
+      <header className="sticky top-0 z-50 bg-ink text-paper">
+        <div className="rand flex h-16 items-center justify-between gap-6">
+          <Link to="/" aria-label={SITE_NAME} className="flex items-baseline gap-1.5">
+            <Wortmarke className="h-[1.6rem] w-auto translate-y-[0.12rem]" />
+            <span className="text-lg font-medium tracking-tight">design</span>
+          </Link>
+          <nav aria-label="Hauptnavigation" className="hidden items-center gap-8 lg:flex">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `text-[15px] font-medium transition-colors hover:text-paper ${
+                    isActive ? 'text-paper underline decoration-brand decoration-2 underline-offset-8' : 'text-paper/75'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2 sm:gap-6">
+            <a
+              href={SITE_PHONE_TEL}
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 text-[15px] font-medium hover:text-brand"
+              aria-label={`Anrufen: ${SITE_PHONE_DISPLAY}`}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {open ? (
-                  <motion.span
-                    key="close"
-                    initial={{ opacity: 0, rotate: -45, scale: 0.5 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: 45, scale: 0.5 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute"
-                  >
-                    <X className="h-[18px] w-[18px]" aria-hidden />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="open"
-                    initial={{ opacity: 0, rotate: 45, scale: 0.5 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: -45, scale: 0.5 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute"
-                  >
-                    <Menu className="h-[18px] w-[18px]" aria-hidden />
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              <Phone className="h-5 w-5 xl:hidden" aria-hidden />
+              <span className="hidden xl:inline">{SITE_PHONE_DISPLAY}</span>
+            </a>
+            <Link
+              to="/kontakt"
+              className="hidden h-10 items-center rounded-lg bg-paper px-4 text-[15px] font-semibold text-ink transition-colors hover:bg-brand sm:inline-flex"
+            >
+              Projekt anfragen
+            </Link>
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+              onClick={() => menu.current?.showModal()}
+              aria-haspopup="dialog"
+              aria-label="Menü öffnen"
+            >
+              <Menu className="h-7 w-7" aria-hidden />
             </button>
           </div>
         </div>
       </header>
 
-      {/* ── Slide-over ──────────────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {open && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              key="backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="fixed inset-0 z-40 bg-stone-950/30 backdrop-blur-sm"
-              onClick={close}
-              aria-hidden
-            />
-
-            {/* Panel */}
-            <motion.aside
-              ref={panelRef}
-              key="panel"
-              id="nav-panel"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Hauptmenü"
-              initial={{ x: '100%' }}
-              animate={{
-                x: 0,
-                transition: { type: 'spring', damping: 28, stiffness: 260 },
-              }}
-              exit={{
-                x: '100%',
-                transition: { duration: 0.22, ease: 'easeIn' },
-              }}
-              className="fixed inset-y-0 right-0 z-[60] flex w-80 flex-col bg-gallery-surface shadow-2xl"
+      <dialog
+        ref={menu}
+        aria-label="Menü"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-brand p-0 text-ink"
+      >
+        <div className="rand flex h-full flex-col pb-6">
+          <div className="flex h-16 shrink-0 items-center justify-end">
+            <button
+              type="button"
+              onClick={closeMenu}
+              className="inline-flex h-11 w-11 items-center justify-center"
+              aria-label="Menü schließen"
             >
-              {/* Panel header */}
-              <div className="flex h-14 shrink-0 items-center justify-between border-b border-gallery-line px-5">
-                <NavLink
-                  to="/"
-                  onClick={close}
-                  className="font-display text-[15px] font-semibold tracking-tight text-gallery-ink"
-                >
-                  {SITE_NAME}
-                </NavLink>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gallery-line text-gallery-ink transition hover:bg-gallery-bg"
-                  aria-label="Menü schließen"
-                >
-                  <X className="h-[18px] w-[18px]" aria-hidden />
-                </button>
-              </div>
+              <X className="h-7 w-7" aria-hidden />
+            </button>
+          </div>
+          <nav aria-label="Mobile Navigation" className="mt-4 flex flex-1 flex-col">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={closeMenu}
+                className="plakat py-1.5 text-[clamp(3rem,17vw,5.5rem)]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-8 grid gap-3">
+            <Link to="/kontakt" onClick={closeMenu} className="btn bg-ink text-paper">
+              Projekt anfragen
+            </Link>
+            <a href={SITE_PHONE_TEL} className="btn border border-ink">
+              <Phone className="h-5 w-5" aria-hidden />
+              {SITE_PHONE_DISPLAY}
+            </a>
+          </div>
+        </div>
+      </dialog>
 
-              {/* Nav */}
-              <nav className="flex-1 overflow-y-auto p-3" aria-label="Hauptnavigation">
-                {nav.map((item, i) => (
-                  <motion.div
-                    key={item.to}
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.06 + 0.08, duration: 0.22, ease: 'easeOut' }}
-                  >
-                    {/* Main item */}
-                    {item.subs.length > 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleExpand(item.to)}
-                        aria-expanded={expanded === item.to}
-                        className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left transition-colors hover:bg-gallery-bg"
-                      >
-                        <span className="font-display text-lg font-semibold text-gallery-ink">
-                          {item.label}
-                        </span>
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-mono text-xs text-shell-subtle">{item.n}</span>
-                          <motion.span
-                            animate={{ rotate: expanded === item.to ? 180 : 0 }}
-                            transition={{ duration: 0.22 }}
-                            className="text-shell-subtle"
-                          >
-                            <ChevronDown className="h-4 w-4" aria-hidden />
-                          </motion.span>
-                        </div>
-                      </button>
-                    ) : (
-                      <Link
-                        to={item.to}
-                        onClick={close}
-                        className="flex items-center justify-between rounded-xl px-4 py-3.5 transition-colors hover:bg-gallery-bg"
-                      >
-                        <span className="font-display text-lg font-semibold text-gallery-ink">
-                          {item.label}
-                        </span>
-                        <span className="font-mono text-xs text-shell-subtle">{item.n}</span>
-                      </Link>
-                    )}
-
-                    {/* Sub-items */}
-                    <AnimatePresence initial={false}>
-                      {expanded === item.to && (
-                        <motion.div
-                          key="subs"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.24, ease: 'easeInOut' }}
-                          className="overflow-hidden"
-                        >
-                          <ul className="mb-1 ml-4 space-y-0.5 border-l border-gallery-line pl-4">
-                            {item.subs.map((sub, si) => (
-                              <motion.li
-                                key={sub.label}
-                                initial={{ opacity: 0, x: 8 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{
-                                  delay: si * 0.045,
-                                  duration: 0.18,
-                                  ease: 'easeOut',
-                                }}
-                              >
-                                <Link
-                                  to={sub.to}
-                                  onClick={close}
-                                  className="block rounded-lg px-3 py-2.5 text-sm text-shell-muted transition-colors hover:bg-gallery-bg hover:text-gallery-ink"
-                                >
-                                  {sub.label}
-                                </Link>
-                              </motion.li>
-                            ))}
-                          </ul>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                ))}
-              </nav>
-
-              {/* CTA */}
-              <div className="shrink-0 border-t border-gallery-line p-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.28, duration: 0.22, ease: 'easeOut' }}
-                >
-                  <Link
-                    to="/kontakt"
-                    onClick={close}
-                    className="block rounded-xl bg-stone-900 px-4 py-3.5 text-center text-sm font-medium text-white transition hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
-                  >
-                    Unverbindlich anfragen
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* ── Page ───────────────────────────────────────────────────────────── */}
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
 
-      <footer className="border-t border-gallery-line bg-gallery-surface py-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="text-sm font-medium text-gallery-ink">{SITE_NAME}</p>
-              <p className="mt-1 text-sm text-shell-muted">
-                Software, Automatisierung und Websites — klar, direkt, für Sie gebaut.
+      <footer className="overflow-hidden bg-ink pt-14 text-paper sm:pt-20">
+        <div className="rand">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <address className="not-italic">
+              <p className={footerHead}>{SITE_NAME}</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-paper/80">
+                Christof Sörgel
+                <br />
+                {SITE_STREET}
+                <br />
+                {SITE_POSTAL_CODE} {SITE_LOCALITY}
               </p>
-            </div>
-            <nav
-              aria-label="Seiten und Profile"
-              className="flex flex-col gap-3 text-xs text-shell-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2"
-            >
-              <Link
-                to="/software"
-                className="transition hover:text-gallery-ink"
-              >
-                Software
-              </Link>
-              <Link
-                to="/leistungen"
-                className="transition hover:text-gallery-ink"
-              >
-                Leistungen
-              </Link>
-              <Link
-                to="/referenzen"
-                className="transition hover:text-gallery-ink"
-              >
-                Referenzen
-              </Link>
-              <Link
-                to="/blog"
-                className="transition hover:text-gallery-ink"
-              >
-                Blog
-              </Link>
-              <Link
-                to="/ueber-uns"
-                className="transition hover:text-gallery-ink"
-              >
-                Über uns
-              </Link>
-              <Link
-                to="/dozent"
-                className="transition hover:text-gallery-ink"
-              >
-                Dozent für Power BI &amp; KI
-              </Link>
-              <Link
-                to="/kontakt"
-                className="transition hover:text-gallery-ink"
-              >
-                Kontakt
-              </Link>
-              <a
-                href="/it-sicherheitsfragebogen"
-                className="transition hover:text-gallery-ink"
-              >
-                IT-Sicherheitsfragebogen ausfüllen lassen
+              <a href={SITE_PHONE_TEL} className={`${footerLink} mt-3`}>
+                {SITE_PHONE_DISPLAY}
               </a>
-              <a
-                href="/lieferantenselbstauskunft-vorlage"
-                className="transition hover:text-gallery-ink"
-              >
-                Vorlage Lieferantenselbstauskunft
+              <br />
+              <a href={SITE_EMAIL_MAILTO} className={footerLink}>
+                {SITE_EMAIL}
               </a>
-              <a
-                href="https://vorlagen.soergel-design.de/"
-                className="transition hover:text-gallery-ink"
-              >
-                Vorlagen &amp; kostenlose Website-Checks
-              </a>
-              {SITE_GOOGLE_BUSINESS_URL ? (
-                <a
-                  href={SITE_GOOGLE_BUSINESS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-gallery-ink"
-                >
-                  Google Business
-                </a>
-              ) : null}
-              {SITE_SAME_AS.map((url) => (
-                <a
-                  key={url}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-gallery-ink"
-                >
-                  {socialLabel(url)}
-                </a>
-              ))}
+            </address>
+
+            <nav aria-label="Seiten">
+              <h2 className={footerHead}>Seiten</h2>
+              <ul className="mt-3">
+                {[...NAV, { to: '/dozent', label: 'Dozent für Power BI & KI' }, { to: '/kontakt', label: 'Kontakt' }].map(
+                  (item) => (
+                    <li key={item.to}>
+                      <Link to={item.to} className={footerLink}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </nav>
+
+            <nav aria-label="Webdesign in der Region">
+              <h2 className={footerHead}>In der Region</h2>
+              <ul className="mt-3">
+                {WEBDESIGN_LOCAL_PAGES.map((page) => (
+                  <li key={page.path}>
+                    <Link to={page.path} className={footerLink}>
+                      {page.breadcrumb}
+                    </Link>
+                  </li>
+                ))}
+                {SITE_GOOGLE_BUSINESS_URL ? (
+                  <li>
+                    <a
+                      href={SITE_GOOGLE_BUSINESS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={footerLink}
+                    >
+                      Google-Unternehmensprofil
+                    </a>
+                  </li>
+                ) : null}
+                {SITE_SAME_AS.map((url) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noopener noreferrer" className={footerLink}>
+                      {socialLabel(url)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Vorlagen und Hilfen">
+              <h2 className={footerHead}>Vorlagen und Hilfen</h2>
+              <ul className="mt-3">
+                <li>
+                  <a href="/it-sicherheitsfragebogen" className={footerLink}>
+                    IT-Sicherheitsfragebogen ausfüllen lassen
+                  </a>
+                </li>
+                <li>
+                  <a href="/lieferantenselbstauskunft-vorlage" className={footerLink}>
+                    Vorlage Lieferantenselbstauskunft
+                  </a>
+                </li>
+                <li>
+                  <a href="https://vorlagen.soergel-design.de/" className={footerLink}>
+                    Vorlagen und kostenlose Website-Checks
+                  </a>
+                </li>
+              </ul>
             </nav>
           </div>
-          <nav
-            aria-label="Rechtliche Hinweise"
-            className="flex flex-col gap-3 border-t border-gallery-line pt-8 text-xs text-shell-muted sm:flex-row sm:items-center sm:gap-6"
-          >
-            <Link
-              to="/impressum"
-              className="transition hover:text-gallery-ink"
-            >
+
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-paper/20 pt-6 text-[15px]">
+            <Link to="/impressum" className={footerLink}>
               Impressum
             </Link>
-            <Link
-              to="/datenschutz"
-              className="transition hover:text-gallery-ink"
-            >
+            <Link to="/datenschutz" className={footerLink}>
               Datenschutz
             </Link>
-            <button
-              type="button"
-              onClick={openBanner}
-              className="text-left transition hover:text-gallery-ink"
-            >
-              Cookie-Einstellungen
-            </button>
-            <span className="hidden sm:inline text-shell-subtle">·</span>
-            <span>© {new Date().getFullYear()} {SITE_NAME}</span>
-          </nav>
+            <span className="text-paper/80">© {new Date().getFullYear()} {SITE_NAME}</span>
+          </div>
+          <Wortmarke className="mt-12 h-auto w-full translate-y-[14%] sm:mt-16" />
         </div>
       </footer>
     </div>

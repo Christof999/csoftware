@@ -1,9 +1,8 @@
 import type { Variants } from 'framer-motion'
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 12 },
   visible: (i: number) => ({
-    opacity: 1,
     y: 0,
     transition: {
       delay: i * 0.08,

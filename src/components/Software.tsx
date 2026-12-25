@@ -372,8 +372,8 @@ export function Software() {
   return (
     <div>
       {/* Kopf */}
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
               <motion.p
@@ -388,7 +388,7 @@ export function Software() {
             <motion.h1
               custom={1}
               variants={fadeInUp}
-              className="mt-10 max-w-4xl font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl sm:leading-[1.08] lg:text-6xl"
+              className="mt-10 max-w-[22ch] h-seite"
             >
               Programme, die Ihren
               <br />
@@ -419,7 +419,7 @@ export function Software() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98] dark:hover:border-stone-600"
+                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98]"
                 >
                   <span className="font-mono text-shell-subtle">{item.n}</span>
                   {item.label}
@@ -446,9 +446,9 @@ export function Software() {
         <section
           key={p.id}
           id={p.id}
-          className={`scroll-mt-16 border-b border-gallery-line py-20 sm:py-28 ${p.bg}`}
+          className={`scroll-mt-16 border-b border-gallery-line py-14 sm:py-20 ${p.bg}`}
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="rand mx-auto max-w-[1680px]">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -477,7 +477,7 @@ export function Software() {
                 <motion.h2
                   custom={1}
                   variants={fadeInUp}
-                  className="font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]"
+                  className="h-abschnitt"
                 >
                   {p.name} — <span className="text-shell-muted">{p.claim}</span>
                 </motion.h2>
@@ -591,9 +591,9 @@ export function Software() {
       {/* Zusammenspiel */}
       <section
         id="symbiose"
-        className="scroll-mt-16 border-b border-gallery-line bg-gallery-surface py-20 sm:py-28"
+        className="scroll-mt-16 border-b border-gallery-line bg-gallery-surface py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -622,7 +622,7 @@ export function Software() {
               <motion.h2
                 custom={1}
                 variants={fadeInUp}
-                className="font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]"
+                className="h-abschnitt"
               >
                 Jede Zahl wird einmal erfasst —{' '}
                 <span className="text-shell-muted">danach wandert sie nur noch.</span>
@@ -651,9 +651,9 @@ export function Software() {
       {/* Praxisbeispiele */}
       <section
         id="praxis"
-        className="scroll-mt-16 border-b border-gallery-line bg-gallery-bg py-20 sm:py-28"
+        className="scroll-mt-16 border-b border-gallery-line bg-gallery-bg py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -682,7 +682,7 @@ export function Software() {
               <motion.h2
                 custom={1}
                 variants={fadeInUp}
-                className="font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]"
+                className="h-abschnitt"
               >
                 Drei Abläufe,{' '}
                 <span className="text-shell-muted">wie sie tatsächlich laufen.</span>
@@ -708,8 +708,8 @@ export function Software() {
       </section>
 
       {/* KI */}
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -729,7 +729,7 @@ export function Software() {
               <motion.h2
                 custom={1}
                 variants={fadeInUp}
-                className="font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]"
+                className="h-abschnitt"
               >
                 KI dort, wo sie Tipparbeit spart —{' '}
                 <span className="text-shell-muted">und nur dort.</span>
@@ -778,8 +778,8 @@ export function Software() {
       </section>
 
       {/* Grundlagen */}
-      <section className="border-b border-gallery-line bg-gallery-bg py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-gallery-line bg-gallery-bg py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -799,7 +799,7 @@ export function Software() {
               <motion.h2
                 custom={1}
                 variants={fadeInUp}
-                className="font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]"
+                className="h-abschnitt"
               >
                 Was für alle drei gilt.
               </motion.h2>
@@ -825,8 +825,8 @@ export function Software() {
       </section>
 
       {/* Abschluss */}
-      <section className="bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -837,7 +837,7 @@ export function Software() {
             <motion.h2
               custom={0}
               variants={fadeInUp}
-              className="font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]"
+              className="h-abschnitt"
             >
               Kein Betrieb ist wie der andere.{' '}
               <span className="text-shell-muted">Die Software sollte das abbilden.</span>
@@ -862,14 +862,14 @@ export function Software() {
             >
               <Link
                 to="/kontakt"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-stone-800 active:scale-[0.98] dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink active:scale-[0.98]"
               >
                 Ablauf besprechen
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 to="/leistungen"
-                className="inline-flex items-center justify-center rounded-lg border border-gallery-line bg-gallery-bg px-6 py-3.5 text-sm font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98] dark:hover:border-stone-600"
+                className="inline-flex items-center justify-center rounded-lg border border-gallery-line bg-gallery-bg px-6 py-3.5 text-sm font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98]"
               >
                 Alle Leistungen
               </Link>

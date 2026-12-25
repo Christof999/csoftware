@@ -186,8 +186,8 @@ export function InboxMockup() {
             {MAILS.map((m, i) => (
               <motion.li
                 key={m.subject}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 8 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 + i * 0.07, duration: 0.35, ease: EASE_OUT }}
                 className="rounded-xl bg-white p-2.5 shadow-[0_1px_2px_rgba(15,15,20,0.04)]"

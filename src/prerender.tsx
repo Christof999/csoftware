@@ -2,8 +2,6 @@ import { StrictMode, type ReactElement } from 'react'
 import { renderToReadableStream } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { posts as blogPrerenderPosts } from 'virtual:blog-prerender-data'
-import { ConsentProvider } from './consent/ConsentProvider'
-import { ThemeProvider } from './theme/ThemeProvider'
 import { normalizeBlogHtml } from './lib/blogContent'
 import { getPrerenderedPost, seedPrerenderedBlogPosts } from './lib/blogPrerenderStore'
 import type { BlogPost } from './types/blog'
@@ -120,11 +118,7 @@ export async function prerender(data: { url: string }) {
   const html = await renderFully(
     <StrictMode>
       <StaticRouter location={pathname}>
-        <ThemeProvider>
-          <ConsentProvider>
-            <App />
-          </ConsentProvider>
-        </ThemeProvider>
+        <App />
       </StaticRouter>
     </StrictMode>,
   )

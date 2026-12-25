@@ -17,403 +17,7 @@ import {
 import { Link } from 'react-router-dom'
 import { fadeInUp, staggerContainer } from '../lib/motion'
 import { CursorGlow } from './home/tech/CursorGlow'
-
-// ─── Mockup Components ────────────────────────────────────────────────────────
-
-function BrowserMockup() {
-  return (
-    <div className="rounded-xl border border-gallery-line bg-gallery-surface shadow-xl overflow-hidden select-none">
-      {/* Chrome bar */}
-      <div className="flex items-center gap-2 border-b border-gallery-line bg-gallery-bg px-4 py-3">
-        <div className="flex gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-          <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-          <div className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-        </div>
-        <div className="ml-2 flex-1 rounded border border-gallery-line bg-gallery-surface px-3 py-1 text-[11px] text-shell-subtle">
-          ihre-website.at
-        </div>
-      </div>
-      {/* Page content */}
-      <div className="p-5 space-y-4">
-        {/* Navbar */}
-        <div className="flex items-center justify-between">
-          <div className="h-3 w-14 rounded-sm bg-gallery-ink/20" />
-          <div className="flex gap-3">
-            {[0, 1, 2].map(i => (
-              <div key={i} className="h-2 w-10 rounded-sm bg-gallery-ink/10" />
-            ))}
-          </div>
-        </div>
-        {/* Hero block */}
-        <div className="rounded-lg bg-gallery-bg p-4 space-y-2.5">
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: '75%' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.2, ease: 'easeOut' }}
-            className="h-4 rounded bg-gallery-ink/25"
-          />
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: '56%' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.4, ease: 'easeOut' }}
-            className="h-4 rounded bg-gallery-ink/18"
-          />
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: '38%' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.55, ease: 'easeOut' }}
-            className="h-3 rounded bg-gallery-ink/10"
-          />
-          <div className="pt-1.5 flex gap-2">
-            <div className="h-8 w-24 rounded-md bg-gallery-ink/70" />
-            <div className="h-8 w-20 rounded-md border border-gallery-line" />
-          </div>
-        </div>
-        {/* Cards row */}
-        <div className="grid grid-cols-3 gap-2">
-          {[0, 1, 2].map(i => (
-            <div key={i} className="rounded-lg border border-gallery-line p-3 space-y-1.5">
-              <div className="h-2.5 w-8 rounded bg-gallery-ink/20" />
-              <div className="h-2 rounded bg-gallery-ink/10" />
-              <div className="h-2 w-3/4 rounded bg-gallery-ink/8" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const BAR_HEIGHTS = [42, 68, 54, 88, 60, 74]
-
-function DashboardMockup() {
-  return (
-    <div className="rounded-xl border border-stone-800 bg-stone-950 shadow-xl overflow-hidden select-none">
-      <div className="flex">
-        {/* Sidebar */}
-        <div className="flex flex-col gap-2 border-r border-stone-800 bg-stone-900/60 p-3 w-12 shrink-0">
-          {[0, 1, 2, 3, 4].map(i => (
-            <div
-              key={i}
-              className={`h-7 w-7 rounded-lg flex items-center justify-center ${
-                i === 0 ? 'bg-stone-700/80' : ''
-              }`}
-            >
-              <div className="h-3 w-3 rounded bg-stone-700" />
-            </div>
-          ))}
-        </div>
-        {/* Main area */}
-        <div className="flex-1 p-4 space-y-3 min-w-0">
-          {/* Stat cards */}
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { label: 'Besucher', val: '2.4k', trend: '+12 %', up: true },
-              { label: 'Anfragen', val: '38', trend: '+5 %', up: true },
-              { label: 'Absprung', val: '24 %', trend: '−3 %', up: false },
-            ].map(s => (
-              <div
-                key={s.label}
-                className="rounded-lg bg-stone-900 border border-stone-800 p-2.5"
-              >
-                <p className="text-[9px] font-medium uppercase tracking-wider text-stone-500">
-                  {s.label}
-                </p>
-                <p className="mt-0.5 text-sm font-semibold text-stone-100">{s.val}</p>
-                <p className={`text-[9px] ${s.up ? 'text-emerald-400' : 'text-red-400'}`}>
-                  {s.trend}
-                </p>
-              </div>
-            ))}
-          </div>
-          {/* Bar chart */}
-          <div className="rounded-lg bg-stone-900 border border-stone-800 p-3">
-            <p className="text-[9px] uppercase tracking-wider text-stone-500 mb-3">
-              Seitenaufrufe / Woche
-            </p>
-            <div className="flex items-end gap-1 h-16">
-              {BAR_HEIGHTS.map((h, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ height: 0 }}
-                  whileInView={{ height: `${h}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.07, ease: 'easeOut' }}
-                  className="flex-1 rounded-t-sm"
-                  style={{
-                    background: i === 3 ? 'rgb(161 161 170)' : 'rgb(63 63 70)',
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-          {/* Progress bars */}
-          <div className="rounded-lg bg-stone-900 border border-stone-800 p-3 space-y-2.5">
-            {[
-              { label: 'Google-Ranking', val: 82 },
-              { label: 'Ladezeit-Score', val: 95 },
-              { label: 'Mobile Score', val: 90 },
-            ].map(p => (
-              <div key={p.label}>
-                <div className="flex justify-between mb-1">
-                  <span className="text-[9px] text-stone-400">{p.label}</span>
-                  <span className="text-[9px] font-medium text-stone-300">{p.val}</span>
-                </div>
-                <div className="h-1 w-full rounded-full bg-stone-800 overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${p.val}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.4, ease: 'easeOut' }}
-                    className="h-full rounded-full bg-stone-500"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const SWATCHES = [
-  '#1a1816',
-  '#5c5650',
-  '#8a847e',
-  '#e4e2df',
-  '#d6523c',
-]
-
-function ConnectorArrow() {
-  return (
-    <div className="flex flex-1 items-center justify-center min-w-[12px] px-1">
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="h-px w-full origin-left bg-gradient-to-r from-gallery-line via-gallery-ink/25 to-gallery-line"
-        aria-hidden
-      />
-      <span className="mx-0.5 shrink-0 text-[10px] text-shell-subtle" aria-hidden>
-        ▶
-      </span>
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
-        className="h-px w-full origin-left bg-gradient-to-r from-gallery-line via-gallery-ink/25 to-gallery-line"
-        aria-hidden
-      />
-    </div>
-  )
-}
-
-function AutomationMockup() {
-  return (
-    <div className="rounded-xl border border-gallery-line bg-gallery-surface shadow-xl overflow-hidden select-none">
-      <div className="flex items-center gap-2 border-b border-gallery-line bg-gallery-bg px-4 py-3">
-        <div className="flex gap-1.5">
-          <div className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-          <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-          <div className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-        </div>
-        <div className="ml-2 flex-1 rounded border border-gallery-line bg-gallery-surface px-3 py-1 text-[11px] text-shell-subtle">
-          automation · entwurf
-        </div>
-      </div>
-      <div className="p-5 space-y-5">
-        <p className="text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-          Workflow
-        </p>
-        {/* Hauptpfad: Eingang → Automation → Ausgang */}
-        <div className="flex flex-wrap items-stretch gap-y-3 sm:flex-nowrap">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35 }}
-            className="flex min-w-[88px] flex-1 flex-col rounded-lg border border-gallery-line bg-gallery-bg p-3"
-          >
-            <div className="h-2 w-10 rounded-sm bg-gallery-ink/25 mb-2" />
-            <div className="h-1.5 w-full rounded-sm bg-gallery-ink/10 mb-1" />
-            <div className="h-1.5 w-4/5 rounded-sm bg-gallery-ink/8" />
-            <p className="mt-3 text-[9px] font-medium uppercase tracking-wide text-shell-muted">
-              E-Mail
-            </p>
-          </motion.div>
-          <ConnectorArrow />
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.1 }}
-            className="flex min-w-[100px] flex-[1.15] flex-col rounded-lg border border-gallery-ink/20 bg-gallery-surface p-3 shadow-sm"
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <div className="h-6 min-w-[1.75rem] rounded-md border border-gallery-line bg-gallery-bg flex items-center justify-center px-1">
-                <span className="font-mono text-[8px] font-semibold tracking-tight text-gallery-ink leading-none">
-                  n8n
-                </span>
-              </div>
-              <div className="flex-1 space-y-1">
-                <div className="h-2 w-full rounded-sm bg-gallery-ink/20" />
-                <div className="h-1.5 w-2/3 rounded-sm bg-gallery-ink/10" />
-              </div>
-            </div>
-            <div className="rounded border border-dashed border-gallery-line px-2 py-1.5 text-[9px] text-shell-muted leading-snug">
-              KI · Regeln · APIs
-            </div>
-            <p className="mt-2 text-[9px] font-medium uppercase tracking-wide text-shell-muted">
-              Automation
-            </p>
-          </motion.div>
-          <ConnectorArrow />
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.2 }}
-            className="flex min-w-[88px] flex-1 flex-col rounded-lg border border-gallery-line bg-gallery-bg p-3"
-          >
-            <div className="h-8 w-full rounded-md bg-gallery-ink/12 mb-2" />
-            <div className="h-1.5 w-3/4 rounded-sm bg-gallery-ink/10" />
-            <p className="mt-3 text-[9px] font-medium uppercase tracking-wide text-shell-muted">
-              Druck / Archiv
-            </p>
-          </motion.div>
-        </div>
-        {/* Zweig: Sprache */}
-        <div className="flex items-start gap-3 border-t border-gallery-line pt-4">
-          <motion.div
-            initial={{ opacity: 0, x: -6 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.15 }}
-            className="w-28 shrink-0 rounded-lg border border-gallery-line bg-gallery-bg p-3"
-          >
-            <div className="h-2 w-8 rounded-sm bg-gallery-ink/20 mb-2" />
-            <div className="h-6 w-full rounded-md border border-gallery-line bg-gallery-surface" />
-            <p className="mt-2 text-[9px] font-medium uppercase tracking-wide text-shell-muted">
-              Anruf
-            </p>
-          </motion.div>
-          <div className="flex flex-1 flex-col items-center pt-4 text-shell-subtle">
-            <motion.div
-              initial={{ height: 0 }}
-              whileInView={{ height: 20 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: 0.2 }}
-              className="w-px bg-gallery-line"
-              aria-hidden
-            />
-            <span className="text-[9px] mt-1">→ Workflow</span>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, x: 6 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.25 }}
-            className="flex-1 rounded-lg border border-gallery-line bg-gallery-bg p-3 min-h-[72px]"
-          >
-            <div className="h-2 w-16 rounded-sm bg-gallery-ink/15 mb-2" />
-            <div className="space-y-1">
-              <div className="h-1.5 w-full rounded-sm bg-gallery-ink/10" />
-              <div className="h-1.5 w-5/6 rounded-sm bg-gallery-ink/8" />
-            </div>
-            <p className="mt-2 text-[9px] font-medium uppercase tracking-wide text-shell-muted">
-              CRM / Ticket
-            </p>
-          </motion.div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function DesignMockup() {
-  return (
-    <div className="rounded-xl border border-gallery-line bg-gallery-surface shadow-xl overflow-hidden select-none">
-      <div className="p-6 space-y-6">
-        {/* Color palette */}
-        <div>
-          <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-            Farbpalette
-          </p>
-          <div className="flex gap-2.5">
-            {SWATCHES.map((color, i) => (
-              <motion.div
-                key={color}
-                initial={{ scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07, type: 'spring', stiffness: 320, damping: 22 }}
-                className="h-10 w-10 rounded-full border border-gallery-line shadow-sm"
-                style={{ backgroundColor: color }}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Typography */}
-        <div className="border-t border-gallery-line pt-5">
-          <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-            Typografie
-          </p>
-          <p className="font-display text-3xl font-semibold tracking-tight text-gallery-ink leading-none">
-            Aa
-          </p>
-          <p className="mt-2 font-display text-base font-medium text-gallery-ink">
-            Überschrift — klar & modern
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-shell-muted">
-            Fließtext — gut lesbar auf allen Geräten.
-          </p>
-        </div>
-
-        {/* Print layouts */}
-        <div className="border-t border-gallery-line pt-5">
-          <p className="mb-3 text-[10px] font-medium uppercase tracking-widest text-shell-subtle">
-            Drucksachen
-          </p>
-          <div className="flex gap-3 items-start">
-            <motion.div
-              initial={{ y: 8, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15, duration: 0.4 }}
-              className="w-36 rounded-lg border border-gallery-line bg-gallery-bg p-4 shadow-sm"
-            >
-              <div className="h-2.5 w-14 rounded bg-gallery-ink/30 mb-2" />
-              <div className="h-1.5 w-20 rounded bg-gallery-ink/15 mb-1.5" />
-              <div className="h-1.5 w-12 rounded bg-gallery-ink/12" />
-            </motion.div>
-            <motion.div
-              initial={{ y: 8, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.25, duration: 0.4 }}
-              className="w-28 rounded-lg border border-stone-700 bg-stone-900 p-4 shadow-sm"
-            >
-              <div className="h-2.5 w-10 rounded bg-white/25 mb-2" />
-              <div className="h-1.5 w-16 rounded bg-white/15 mb-1.5" />
-              <div className="h-1.5 w-8 rounded bg-white/12" />
-              <div className="mt-4 h-8 w-full rounded bg-white/8" />
-            </motion.div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
+import { InboxMockup } from './software/inboxMockups'
 
 const CHAPTERS = [
   {
@@ -445,7 +49,15 @@ const CHAPTERS = [
         text: 'Core Web Vitals im Blick — weil Ladezeit direkt Ranking und Absprungrate beeinflusst.',
       },
     ],
-    Mockup: BrowserMockup,
+    visual: (
+      <img
+        src="/referenzen/weiss-forst.jpg"
+        alt="Website des Forstbetriebs Weiß Forst in Merkendorf"
+        width={1400}
+        height={875}
+        className="h-auto w-full rounded-xl shadow-2xl shadow-black/20"
+      />
+    ),
     bg: 'bg-gallery-bg',
   },
   {
@@ -472,7 +84,15 @@ const CHAPTERS = [
         text: 'Kein monolithisches CMS: wir bauen genau das, was wirklich gebraucht wird.',
       },
     ],
-    Mockup: DashboardMockup,
+    visual: (
+      <img
+        src="/projekte/app-buero.webp"
+        alt="Übersicht einer Bürosoftware mit Rechnungen, Angeboten und Umsatz"
+        width={1820}
+        height={1160}
+        className="h-auto w-full rounded-xl shadow-2xl shadow-black/20"
+      />
+    ),
     bg: 'bg-gallery-surface',
   },
   {
@@ -494,7 +114,7 @@ const CHAPTERS = [
         text: 'Schrift, Farben und Bildsprache einheitlich führen — online wie offline erkennbar.',
       },
     ],
-    Mockup: DesignMockup,
+    visual: null,
     bg: 'bg-gallery-bg',
   },
   {
@@ -532,7 +152,7 @@ const CHAPTERS = [
         text: 'Stabile Workflows zwischen Google Workspace, Microsoft 365, ERP/Shop und APIs — dokumentiert, testbar und wartbar.',
       },
     ],
-    Mockup: AutomationMockup,
+    visual: <InboxMockup />,
     bg: 'bg-gallery-surface',
   },
 ]
@@ -543,8 +163,8 @@ export function Services() {
   return (
     <div>
       {/* Page header */}
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -564,7 +184,7 @@ export function Services() {
               <motion.h1
                 custom={1}
                 variants={fadeInUp}
-                className="font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl lg:text-6xl"
+                className="h-seite"
               >
                 Was wir für Sie
                 <br />
@@ -581,7 +201,7 @@ export function Services() {
                   <a
                     key={ch.id}
                     href={`#${ch.id}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400 dark:hover:border-stone-600"
+                    className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400"
                   >
                     <span className="font-mono text-shell-subtle">{ch.n}</span>
                     {ch.eyebrow}
@@ -600,9 +220,9 @@ export function Services() {
           <section
             key={ch.id}
             id={ch.id}
-            className={`border-b border-gallery-line ${ch.bg} py-20 sm:py-28`}
+            className={`border-b border-gallery-line ${ch.bg} py-14 sm:py-20`}
           >
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-16">
+            <div className="rand mx-auto max-w-[1680px] space-y-16">
               {/* Chapter header */}
               <motion.div
                 initial="hidden"
@@ -629,7 +249,7 @@ export function Services() {
                 <motion.h2
                   custom={1}
                   variants={fadeInUp}
-                  className="mt-10 max-w-xl font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl"
+                  className="mt-10 max-w-xl h-abschnitt"
                 >
                   {ch.title}
                 </motion.h2>
@@ -656,24 +276,23 @@ export function Services() {
                 </motion.div>
               </motion.div>
 
-              {/* Split: Mockup + Feature cards */}
-              <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-20">
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+              <div className={ch.visual ? 'grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-20' : ''}>
+                {ch.visual ? <motion.div
+                  initial={{ y: 24 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.6, ease: 'easeOut' }}
-                  className={mockupRight ? 'lg:order-last' : ''}
+                  className={mockupRight ? 'min-w-0 lg:order-last' : 'min-w-0'}
                 >
-                  <ch.Mockup />
-                </motion.div>
+                  {ch.visual}
+                </motion.div> : null}
 
                 <motion.ul
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: '-40px' }}
                   variants={staggerContainer}
-                  className="space-y-3"
+                  className={ch.visual ? 'space-y-3' : 'grid gap-3 lg:grid-cols-2'}
                 >
                   {ch.features.map((f, fi) => (
                     <motion.li key={f.title} custom={fi} variants={fadeInUp}>
@@ -711,11 +330,11 @@ export function Services() {
        * (kein opacity:0 / kein whileInView), damit KI-/SEO-Crawler den Text
        * ohne JS-Ausführung lesen.
        */}
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
+      <section className="border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-14">
             <div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+              <h2 className="h-abschnitt">
                 Webdesign in Ansbach und Mittelfranken
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-shell-muted">
@@ -777,7 +396,7 @@ export function Services() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
+              <h2 className="h-abschnitt">
                 Was kostet Webdesign in Ansbach?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-shell-muted">
@@ -799,7 +418,7 @@ export function Services() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
+              <h2 className="h-abschnitt">
                 Lokale SEO Ansbach: worum geht es?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-shell-muted">
@@ -814,7 +433,7 @@ export function Services() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
+              <h2 className="h-abschnitt">
                 Business Automation mit n8n und KI — wofür eignet sich das?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-shell-muted">
@@ -832,8 +451,8 @@ export function Services() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
-                IT-Sicherheitsfragebogen vom Großkunden erhalten?
+              <h2 className="h-abschnitt">
+                IT-Sicherheits&shy;fragebogen vom Großkunden erhalten?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-shell-muted">
                 Größere Firmen fragen seit dem NIS2-Gesetz bei ihren Zulieferern nach
@@ -851,7 +470,7 @@ export function Services() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
+              <h2 className="h-abschnitt">
                 Website vs. Web-App: Wann macht was Sinn?
               </h2>
               <div className="mt-6 overflow-x-auto">
@@ -923,7 +542,7 @@ export function Services() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl font-semibold text-gallery-ink sm:text-2xl">
+              <h2 className="h-abschnitt">
                 Website erstellen lassen Mittelfranken — worauf achten?
               </h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-shell-muted">
@@ -964,8 +583,8 @@ export function Services() {
       </section>
 
       {/* Dark CTA */}
-      <section className="bg-stone-950 py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -977,31 +596,31 @@ export function Services() {
               <motion.p
                 custom={0}
                 variants={fadeInUp}
-                className="text-xs font-medium uppercase tracking-widest text-stone-500"
+                className="text-xs font-medium uppercase tracking-widest text-ink"
               >
                 Jetzt starten
               </motion.p>
               <motion.h2
                 custom={1}
                 variants={fadeInUp}
-                className="mt-4 font-display text-2xl font-semibold tracking-tight text-stone-100 sm:text-3xl"
+                className="mt-4 text-ink h-abschnitt"
               >
                 Bereit, wenn Sie es sind.
               </motion.h2>
               <motion.p
                 custom={2}
                 variants={fadeInUp}
-                className="mt-3 text-base text-stone-400"
+                className="mt-3 text-base text-ink"
               >
-                Schreiben Sie uns — wir melden uns innerhalb eines Werktags.
+                Schreiben Sie uns. Wir melden uns innerhalb eines Werktags.
               </motion.p>
             </div>
             <motion.div custom={3} variants={fadeInUp} className="shrink-0">
               <Link
                 to="/kontakt"
-                className="inline-flex items-center gap-2 rounded-lg bg-stone-100 px-6 py-3.5 text-sm font-medium text-stone-900 transition hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-paper hover:text-ink"
               >
-                Unverbindlich anfragen
+                Projekt anfragen
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </motion.div>

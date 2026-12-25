@@ -26,7 +26,7 @@ export const REFERENZEN: Referenz[] = [
     tags: ['Website', 'Lokale Sichtbarkeit', 'Handwerk'],
     image: '/referenzen/glasermeister.jpg',
     imageAlt: 'Startseite der Glaserei Patrick Stettner auf der-glasermeister.de',
-    claim: 'Glaserei aus Merkendorf, die online so klar auftritt wie in der Werkstatt.',
+    claim: 'Website für die Glaserei Patrick Stettner in Merkendorf.',
     description:
       'Website der Glaserei Patrick Stettner in Merkendorf: Duschkabinen, Glastüren, Vordächer, Treppengeländer und Restaurierung.',
     lead:
@@ -47,7 +47,7 @@ export const REFERENZEN: Referenz[] = [
     tags: ['Website', 'Lokale SEO', 'Familienbetrieb'],
     image: '/referenzen/weiss-forst.jpg',
     imageAlt: 'Startseite der Weiß Forst GbR auf weiss-forst.de',
-    claim: 'Familienbetrieb für den Wald — gefunden werden, wenn jemand Holzernte googelt.',
+    claim: 'Website für einen Forstbetrieb mit Holzernte, Waldpflege und Brennholz.',
     description:
       'Website der Weiß Forst GbR: Forstdienstleistungen in Merkendorf und Mittelfranken — Holzernte, Waldpflege, Brennholz.',
     lead:
@@ -68,7 +68,7 @@ export const REFERENZEN: Referenz[] = [
     tags: ['Web-App', 'Verzeichnis', 'Mehrere Gewerke'],
     image: '/referenzen/allinhandwerk.jpg',
     imageAlt: 'Startseite von All In Handwerk auf allinhandwerk.de',
-    claim: 'Eine Anfrage für mehrere Gewerke — Verzeichnis statt Visitenkarte.',
+    claim: 'Web-App, die Bauherren mit einer Anfrage an mehrere Gewerke vermittelt.',
     description:
       'Web-App zur Vermittlung geprüfter Handwerksbetriebe für Bau, Sanierung und Außenanlage.',
     lead:
@@ -89,7 +89,7 @@ export const REFERENZEN: Referenz[] = [
     tags: ['Landingpage', 'Software-Produkt', 'Interaktive Demo'],
     image: '/referenzen/werkbank.jpg',
     imageAlt: 'Startseite der Handwerkersoftware Werkbank auf werkbank.info',
-    claim: 'Landingpage für eine Handwerkersoftware — mit Beispiel zum Ausprobieren statt Feature-Liste.',
+    claim: 'Landingpage für eine Handwerkersoftware mit Beispielen zum Ausprobieren.',
     description:
       'Landingpage der Handwerkersoftware Werkbank: Zeiterfassung per App, Angebote und Rechnungen, Posteingang und KI-Assistent für Handwerk und Bau.',
     lead:

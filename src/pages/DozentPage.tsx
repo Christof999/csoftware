@@ -64,12 +64,12 @@ const linkClass =
 export function DozentPage() {
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <p className="text-xs font-medium uppercase tracking-widest text-shell-muted">
             Dozent · Christof Sörgel
           </p>
-          <h1 className="mt-10 max-w-4xl font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl sm:leading-[1.08] lg:text-6xl">
+          <h1 className="mt-10 max-w-[22ch] h-seite">
             Dozent für Power BI und KI{" "}
             <span className="text-shell-muted">
               in Weiterbildung und Firmenschulung.
@@ -96,7 +96,7 @@ export function DozentPage() {
           <div className="mt-12">
             <Link
               to="/kontakt"
-              className="inline-flex items-center gap-2 rounded-lg bg-gallery-ink px-6 py-3.5 text-sm font-medium text-gallery-bg transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink"
             >
               Lehrauftrag anfragen
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -106,8 +106,8 @@ export function DozentPage() {
       </section>
 
       <section className="border-b border-gallery-line bg-gallery-bg py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+        <div className="rand mx-auto max-w-[1680px]">
+          <h2 className="h-abschnitt">
             Themen, die ich unterrichte
           </h2>
           <ul className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -129,9 +129,9 @@ export function DozentPage() {
       </section>
 
       <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rand mx-auto max-w-[1680px]">
           <div className="max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+            <h2 className="h-abschnitt">
               Beispielübung für Power BI und KI
             </h2>
             <p className="mt-4 text-base leading-relaxed text-shell-muted">
@@ -151,9 +151,9 @@ export function DozentPage() {
       </section>
 
       <section className="border-b border-gallery-line bg-gallery-bg py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="rand mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+            <h2 className="h-abschnitt">
               Lehrpraxis
             </h2>
             <ul className="mt-8 space-y-4">
@@ -172,7 +172,7 @@ export function DozentPage() {
             </ul>
           </div>
           <div>
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+            <h2 className="h-abschnitt">
               Qualifikation
             </h2>
             <dl className="mt-8 space-y-6">
@@ -207,8 +207,8 @@ export function DozentPage() {
       </section>
 
       <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+        <div className="rand mx-auto max-w-[1680px]">
+          <h2 className="h-abschnitt">
             Freies Lernmaterial
           </h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -218,7 +218,7 @@ export function DozentPage() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block h-full rounded-xl border border-gallery-line bg-gallery-bg px-5 py-5 transition hover:-translate-y-0.5 hover:border-stone-400 dark:hover:border-stone-600"
+                  className="block h-full rounded-xl border border-gallery-line bg-gallery-bg px-5 py-5 transition hover:-translate-y-0.5 hover:border-stone-400"
                 >
                   <p className="font-display text-lg font-semibold text-gallery-ink">
                     {item.title}
@@ -240,20 +240,20 @@ export function DozentPage() {
         </div>
       </section>
 
-      <section className="bg-stone-950 py-20 sm:py-28">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 lg:px-8 sm:flex-row sm:items-center sm:justify-between">
+      <section className="bg-brand py-14 sm:py-20">
+        <div className="rand mx-auto flex max-w-[1680px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-stone-100 sm:text-3xl">
+            <h2 className="text-ink h-abschnitt">
               Kurstage für Ihre Gruppe planen
             </h2>
-            <p className="mt-3 max-w-xl text-base text-stone-400">
+            <p className="mt-3 max-w-xl text-base text-ink">
               Schreiben Sie mir Kurs, Zeitraum und Vorwissen der Gruppe. Ich
               antworte innerhalb eines Werktags.
             </p>
           </div>
           <Link
             to="/kontakt"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-stone-100 px-6 py-3.5 text-sm font-medium text-stone-900 transition hover:bg-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-paper hover:text-ink"
           >
             Lehrauftrag anfragen
             <ArrowRight className="h-4 w-4" aria-hidden />

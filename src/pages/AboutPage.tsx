@@ -17,7 +17,7 @@ import { CursorGlow } from '../components/home/tech/CursorGlow'
 export function AboutPage() {
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.p
@@ -30,9 +30,9 @@ export function AboutPage() {
             <motion.h1
               custom={1}
               variants={fadeInUp}
-              className="mt-6 font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl"
+              className="mt-6 h-seite"
             >
-              Wer hinter {SITE_NAME} steht
+              Wer hinter <span className="whitespace-nowrap">{SITE_NAME}</span> steht
             </motion.h1>
             <motion.p
               custom={2}
@@ -48,7 +48,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-gallery-line bg-gallery-bg py-20 sm:py-28">
+      <section className="border-b border-gallery-line bg-gallery-bg py-14 sm:py-20">
         <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
           <motion.article
             initial="hidden"
@@ -59,7 +59,7 @@ export function AboutPage() {
             <motion.h2
               custom={0}
               variants={fadeInUp}
-              className="font-display text-2xl font-semibold text-gallery-ink"
+              className="h-abschnitt"
             >
               Christof Sörgel — Inhaber & Ansprechpartner
             </motion.h2>
@@ -147,7 +147,7 @@ export function AboutPage() {
             <motion.h2
               custom={0}
               variants={fadeInUp}
-              className="font-display text-2xl font-semibold text-gallery-ink"
+              className="h-abschnitt"
             >
               Kontakt & Standort
             </motion.h2>
@@ -208,7 +208,7 @@ export function AboutPage() {
             <motion.h2
               custom={0}
               variants={fadeInUp}
-              className="font-display text-2xl font-semibold text-gallery-ink"
+              className="h-abschnitt"
             >
               Projekt besprechen?
             </motion.h2>
@@ -223,7 +223,7 @@ export function AboutPage() {
             <motion.div custom={2} variants={fadeInUp} className="mt-6">
               <Link
                 to="/kontakt"
-                className="inline-flex rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
+                className="inline-flex rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink"
               >
                 Zur Kontaktseite
               </Link>

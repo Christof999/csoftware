@@ -8,7 +8,7 @@ export type RouteMeta = {
 }
 
 /** Titel mit Marken-Unicode (Ø) — konsistent mit Logo und Schema name */
-const HOME_TITLE = `${SITE_NAME} | Unternehmenssoftware, Automatisierung & Webdesign · Ansbach`
+const HOME_TITLE = `Websites & Software für Betriebe | ${SITE_NAME}`
 
 /** Bekannte Pfade (ohne trailing slash), konsistent mit dem Router */
 export const KNOWN_PATHS = [
@@ -57,10 +57,10 @@ const ROUTE_META: Record<KnownPath, Omit<RouteMeta, 'indexable'>> = {
   '/': {
     title: HOME_TITLE,
     description:
-      'Eigene Programme für Zeiterfassung, Abrechnung und Posteingang, Automatisierung von Abläufen mit n8n und KI sowie Webdesign und SEO — für Unternehmen in Ansbach und Mittelfranken. Jetzt unverbindlich anfragen.',
+      'Christof Sörgel aus Merkendorf baut Websites und Software für Betriebe in Mittelfranken. Erstgespräch kostenlos, Antwort innerhalb eines Werktags.',
   },
   '/leistungen': {
-    title: `Leistungen | Webdesign, SEO & Print · Ansbach | ${SITE_NAME}`,
+    title: `SEO Ansbach, Google Ads & Web-Apps | ${SITE_NAME}`,
     description:
       'Websites, lokale SEO, Google Ads, Web-Apps, Business-Automatisierung mit n8n und KI sowie Printdesign aus einer Hand — für Handwerk, Dienstleister und KMU in Ansbach und Mittelfranken. Leistungen ansehen und Kontakt aufnehmen.',
   },
@@ -136,7 +136,7 @@ export function blogPostRouteMeta(post: {
 }): RouteMeta {
   const title = post.title.trim() || 'Beitrag'
   return {
-    title: `${title} | Blog · ${SITE_NAME}`,
+    title: `${title} | ${SITE_NAME}`,
     description:
       post.metaDescription?.trim() ||
       `${title} — Blog von ${SITE_NAME} zu Webdesign, SEO und digitaler Sichtbarkeit in Ansbach und Mittelfranken.`,

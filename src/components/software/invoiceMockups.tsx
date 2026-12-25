@@ -191,8 +191,8 @@ export function InvoiceDashboardMockup() {
           {STATS.map((s, i) => (
             <motion.div
               key={s.name}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 8 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 + i * 0.05, duration: 0.35, ease: EASE_OUT }}
               className={`flex items-center justify-between rounded-lg p-2.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] ${s.bg}`}
@@ -222,10 +222,8 @@ export function InvoiceDashboardMockup() {
               {REVENUE.map((r, i) => (
                 <motion.div
                   key={r.m}
-                  initial={{ height: 0 }}
-                  whileInView={{ height: `${r.v}%` }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.06, duration: 0.45, ease: EASE_OUT }}
+                  initial={false}
+                  animate={{ height: `${r.v}%` }}
                   className="flex-1 rounded-t-sm"
                   style={{ background: i === REVENUE.length - 1 ? ACCENT_INVOICE : '#a8c8bf' }}
                 />
@@ -323,8 +321,7 @@ export function InvoiceListMockup() {
                 {INVOICES.map((row, i) => (
                   <motion.tr
                     key={row[0]}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
+                    initial={false}
                     viewport={{ once: true }}
                     transition={{ delay: 0.1 + i * 0.06, duration: 0.3, ease: EASE_OUT }}
                     className="border-b border-[#f3f4f6] last:border-0"
@@ -407,8 +404,7 @@ export function NachkalkulationMockup() {
                 {NACHKALK.map((row, i) => (
                   <motion.tr
                     key={row.name}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
+                    initial={false}
                     viewport={{ once: true }}
                     transition={{ delay: 0.12 + i * 0.07, duration: 0.3, ease: EASE_OUT }}
                     className="border-b border-[#f3f4f6] last:border-0"
@@ -532,8 +528,8 @@ export function AccountingMockup() {
           {ACC_STATS.map((s, i) => (
             <motion.div
               key={s.l}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 8 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.08 + i * 0.05, duration: 0.35, ease: EASE_OUT }}
             >
@@ -591,8 +587,7 @@ export function AccountingMockup() {
                 {INCOMING.map((row, i) => (
                   <motion.tr
                     key={String(row[1])}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
+                    initial={false}
                     viewport={{ once: true }}
                     transition={{ delay: 0.12 + i * 0.06, duration: 0.3, ease: EASE_OUT }}
                     className={`border-b border-[#f3f4f6] last:border-0 ${row[6] ? 'bg-red-50' : ''}`}

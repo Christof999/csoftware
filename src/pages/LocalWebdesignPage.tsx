@@ -16,12 +16,12 @@ export function LocalWebdesignPage() {
 
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <p className="text-xs font-medium uppercase tracking-widest text-shell-muted">
             Webdesign · {page.place}
           </p>
-          <h1 className="mt-10 max-w-4xl font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl sm:leading-[1.08] lg:text-6xl">
+          <h1 className="mt-10 max-w-[22ch] h-seite">
             {page.h1} — <span className="text-shell-muted">{page.h1Muted}</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-shell-muted">
@@ -38,7 +38,7 @@ export function LocalWebdesignPage() {
           }`}
         >
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+            <h2 className="h-abschnitt">
               {section.heading}
             </h2>
             {section.paragraphs.map((paragraph) => (
@@ -55,7 +55,7 @@ export function LocalWebdesignPage() {
 
       <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+          <h2 className="h-abschnitt">
             {page.pointsHeading}
           </h2>
           <ul className="mt-8 space-y-3">
@@ -97,7 +97,7 @@ export function LocalWebdesignPage() {
 
       <section className="border-b border-gallery-line bg-gallery-bg py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+          <h2 className="h-abschnitt">
             Häufige Fragen
           </h2>
           <dl className="mt-10 space-y-8">
@@ -116,8 +116,8 @@ export function LocalWebdesignPage() {
       </section>
 
       <section className="border-b border-gallery-line bg-gallery-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-gallery-ink">
+        <div className="rand mx-auto max-w-[1680px]">
+          <h2 className="h-abschnitt">
             Weitere Orte
           </h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -125,7 +125,7 @@ export function LocalWebdesignPage() {
               <li key={item.path}>
                 <Link
                   to={item.path}
-                  className="block rounded-xl border border-gallery-line bg-gallery-bg px-5 py-4 transition hover:border-stone-400 dark:hover:border-stone-600"
+                  className="block rounded-xl border border-gallery-line bg-gallery-bg px-5 py-4 transition hover:border-stone-400"
                 >
                   <p className="font-display text-lg font-semibold text-gallery-ink">
                     {item.breadcrumb}
@@ -138,23 +138,23 @@ export function LocalWebdesignPage() {
         </div>
       </section>
 
-      <section className="bg-stone-950 py-20 sm:py-28">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 lg:px-8 sm:flex-row sm:items-center sm:justify-between">
+      <section className="bg-brand py-14 sm:py-20">
+        <div className="rand mx-auto flex max-w-[1680px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-stone-500">
+            <p className="text-xs font-medium uppercase tracking-widest text-ink">
               {SITE_NAME}
             </p>
-            <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-stone-100 sm:text-3xl">
+            <h2 className="mt-4 text-ink h-abschnitt">
               Kurz schildern, was Sie brauchen.
             </h2>
-            <p className="mt-3 max-w-xl text-base text-stone-400">
-              Antwort innerhalb eines Werktags. Erstgespräch kostenlos — in{' '}
+            <p className="mt-3 max-w-xl text-base text-ink">
+              Antwort innerhalb eines Werktags. Erstgespräch kostenlos, in{' '}
               {page.place}, vor Ort oder online.
             </p>
           </div>
           <Link
             to="/kontakt"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-stone-100 px-6 py-3.5 text-sm font-medium text-stone-900 transition hover:bg-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-paper hover:text-ink"
           >
             Projekt anfragen
             <ArrowRight className="h-4 w-4" aria-hidden />

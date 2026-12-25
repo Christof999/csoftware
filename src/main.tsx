@@ -3,19 +3,13 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
-import { ConsentProvider } from './consent/ConsentProvider'
 import { BlogPostRoute, BlogRoute } from './routes/blogRoutes'
-import { ThemeProvider } from './theme/ThemeProvider'
 
 function render() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter>
-        <ThemeProvider>
-          <ConsentProvider>
-            <App />
-          </ConsentProvider>
-        </ThemeProvider>
+        <App />
       </BrowserRouter>
     </StrictMode>,
   )

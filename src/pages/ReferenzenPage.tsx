@@ -8,8 +8,8 @@ import { fadeInUp, staggerContainer } from '../lib/motion'
 export function ReferenzenPage() {
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
               <motion.p
@@ -24,7 +24,7 @@ export function ReferenzenPage() {
             <motion.h1
               custom={1}
               variants={fadeInUp}
-              className="mt-10 max-w-4xl font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl sm:leading-[1.08] lg:text-6xl"
+              className="mt-10 max-w-[22ch] h-seite"
             >
               Umgesetzte Websites,{' '}
               <span className="text-shell-muted">die sich aufrufen lassen.</span>
@@ -48,11 +48,11 @@ export function ReferenzenPage() {
         <section
           key={r.id}
           id={r.id}
-          className={`scroll-mt-16 border-b border-gallery-line py-20 sm:py-28 ${
+          className={`scroll-mt-16 border-b border-gallery-line py-14 sm:py-20 ${
             index % 2 === 0 ? 'bg-gallery-bg' : 'bg-gallery-surface'
           }`}
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="rand mx-auto max-w-[1680px]">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
               <a
                 href={r.url}
@@ -60,7 +60,7 @@ export function ReferenzenPage() {
                 rel="noopener noreferrer"
                 className="block min-w-0"
               >
-                <SitePreview referenz={r} priority={index === 0} />
+                <SitePreview referenz={r} />
                 <span className="sr-only">{r.name} in neuem Tab öffnen</span>
               </a>
 
@@ -69,7 +69,7 @@ export function ReferenzenPage() {
                 <p className="mt-2 text-xs font-medium uppercase tracking-widest text-shell-muted">
                   {r.location}
                 </p>
-                <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]">
+                <h2 className="mt-4 h-abschnitt">
                   {r.name}
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-shell-muted sm:text-lg">
@@ -104,7 +104,7 @@ export function ReferenzenPage() {
 
                 <ExternalSiteLink
                   href={r.url}
-                  className="mt-8 inline-flex items-center gap-2 rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
+                  className="mt-8 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink"
                 >
                   {r.host} öffnen
                 </ExternalSiteLink>
@@ -114,9 +114,9 @@ export function ReferenzenPage() {
         </section>
       ))}
 
-      <section className="bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight text-gallery-ink sm:text-4xl sm:leading-[1.12]">
+      <section className="bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
+          <h2 className="max-w-3xl h-abschnitt">
             Der nächste Auftritt muss nicht wie der letzte sein.{' '}
             <span className="text-shell-muted">Er muss zu Ihrem Betrieb passen.</span>
           </h2>
@@ -128,14 +128,14 @@ export function ReferenzenPage() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               to="/kontakt"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-stone-800 active:scale-[0.98] dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink active:scale-[0.98]"
             >
               Projekt anfragen
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
               to="/webdesign-merkendorf"
-              className="inline-flex items-center justify-center rounded-lg border border-gallery-line bg-gallery-bg px-6 py-3.5 text-sm font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98] dark:hover:border-stone-600"
+              className="inline-flex items-center justify-center rounded-lg border border-gallery-line bg-gallery-bg px-6 py-3.5 text-sm font-medium text-gallery-ink transition hover:border-stone-400 active:scale-[0.98]"
             >
               Webdesign Merkendorf
             </Link>

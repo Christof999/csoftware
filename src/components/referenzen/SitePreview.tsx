@@ -2,13 +2,7 @@ import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import type { Referenz } from '../../content/referenzen'
 
-export function SitePreview({
-  referenz,
-  priority = false,
-}: {
-  referenz: Referenz
-  priority?: boolean
-}) {
+export function SitePreview({ referenz }: { referenz: Referenz }) {
   return (
     <div className="min-w-0 overflow-hidden rounded-xl border border-gallery-line bg-gallery-surface shadow-sm">
       <div className="flex items-center gap-2 border-b border-gallery-line bg-gallery-bg px-3 py-2">
@@ -28,7 +22,6 @@ export function SitePreview({
           width={1400}
           height={900}
           className="h-full w-full object-cover object-top"
-          loading={priority ? 'eager' : 'lazy'}
           decoding="async"
         />
       </div>

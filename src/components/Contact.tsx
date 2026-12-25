@@ -260,8 +260,8 @@ export function Contact() {
   return (
     <div>
       {/* Page header */}
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
               <motion.p
@@ -277,7 +277,7 @@ export function Contact() {
               <motion.h1
                 custom={1}
                 variants={fadeInUp}
-                className="font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl lg:text-6xl"
+                className="h-seite"
               >
                 Lassen Sie uns
                 <br />
@@ -292,14 +292,14 @@ export function Contact() {
               >
                 <a
                   href="#formular"
-                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400 dark:hover:border-stone-600"
+                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400"
                 >
                   <span className="font-mono text-shell-subtle">01</span>
                   Formular
                 </a>
                 <a
                   href="#faq"
-                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400 dark:hover:border-stone-600"
+                  className="inline-flex items-center gap-2 rounded-full border border-gallery-line bg-gallery-bg px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400"
                 >
                   <span className="font-mono text-shell-subtle">02</span>
                   Häufige Fragen
@@ -312,13 +312,13 @@ export function Contact() {
 
       <section
         id="formular"
-        className="border-b border-gallery-line bg-gallery-bg py-20 sm:py-28"
+        className="border-b border-gallery-line bg-gallery-bg py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rand mx-auto max-w-[1680px]">
           <div className="grid gap-16 lg:grid-cols-2 lg:items-start lg:gap-20">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 24 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="lg:order-last"
@@ -632,7 +632,7 @@ export function Contact() {
                       <div
                         id="contact-error"
                         role="alert"
-                        className="mt-6 flex items-start gap-3 rounded-lg border border-red-300/60 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-200"
+                        className="mt-6 flex items-start gap-3 rounded-lg border border-red-300/60 bg-red-50 px-4 py-3 text-sm text-red-800"
                       >
                         <AlertCircle
                           className="mt-0.5 h-4 w-4 shrink-0"
@@ -650,7 +650,7 @@ export function Contact() {
                       <button
                         type="submit"
                         disabled={submitting || !serviceType}
-                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
+                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-brand hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {submitting ? (
                           <>
@@ -781,8 +781,8 @@ export function Contact() {
        * von Anfang an sichtbar sein (kein opacity:0 / kein whileInView), damit
        * AEO/SEO-Crawler ohne JS-Ausführung die Inhalte erfassen.
        */}
-      <section id="faq" className="bg-gallery-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section id="faq" className="bg-gallery-surface py-14 sm:py-20">
+        <div className="rand mx-auto max-w-[1680px]">
           <div>
             <div className="flex items-center gap-4 border-b border-gallery-line pb-8">
               <span className="font-mono text-xs text-shell-subtle">02</span>
@@ -790,7 +790,7 @@ export function Contact() {
                 Häufige Fragen
               </p>
             </div>
-            <h2 className="mt-10 max-w-xl font-display text-2xl font-semibold tracking-tight text-gallery-ink sm:text-3xl">
+            <h2 className="mt-10 max-w-xl h-abschnitt">
               Was andere auch gefragt haben.
             </h2>
           </div>

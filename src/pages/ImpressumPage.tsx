@@ -5,7 +5,7 @@ import { SITE_EMAIL, SITE_EMAIL_MAILTO, SITE_NAME } from '../site'
 export function ImpressumPage() {
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.p
@@ -18,7 +18,7 @@ export function ImpressumPage() {
             <motion.h1
               custom={1}
               variants={fadeInUp}
-              className="mt-6 font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl"
+              className="mt-6 h-seite"
             >
               Impressum
             </motion.h1>
@@ -33,7 +33,7 @@ export function ImpressumPage() {
         </div>
       </section>
 
-      <section className="bg-gallery-bg py-20 sm:py-28">
+      <section className="bg-gallery-bg py-14 sm:py-20">
         <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
           <LegalBlock title="Diensteanbieter">
             <p>
@@ -189,8 +189,8 @@ function LegalBlock({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
     >

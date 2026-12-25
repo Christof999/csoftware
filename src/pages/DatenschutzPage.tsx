@@ -1,14 +1,11 @@
 import { motion } from 'framer-motion'
 import { fadeInUp, staggerContainer } from '../lib/motion'
-import { useCookieConsent } from '../consent/useCookieConsent'
 import { SITE_EMAIL, SITE_EMAIL_MAILTO, SITE_NAME } from '../site'
 
 export function DatenschutzPage() {
-  const { revoke, openBanner, decidedAt, preferences } = useCookieConsent()
-
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.p
@@ -21,9 +18,9 @@ export function DatenschutzPage() {
             <motion.h1
               custom={1}
               variants={fadeInUp}
-              className="mt-6 font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl"
+              className="mt-6 h-seite"
             >
-              Datenschutzerklärung
+              Datenschutz&shy;erklärung
             </motion.h1>
             <motion.p
               custom={2}
@@ -37,7 +34,7 @@ export function DatenschutzPage() {
         </div>
       </section>
 
-      <section className="bg-gallery-bg py-20 sm:py-28">
+      <section className="bg-gallery-bg py-14 sm:py-20">
         <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
           <LegalBlock title="1. Verantwortlicher">
             <p>
@@ -155,94 +152,16 @@ export function DatenschutzPage() {
 
           <LegalBlock id="cookies" title="5. Cookies & lokaler Speicher">
             <p>
-              Diese Website setzt grundsätzlich keine werblichen Tracking- oder
-              Marketing-Cookies. Im lokalen Speicher des Browsers
-              (localStorage) werden technisch notwendige oder funktionale
-              Einstellungen abgelegt. Wenn Sie dem entsprechen, werden zudem
-              Inhalte von Drittanbietern geladen bzw. deren Skripte
-              ausgeführt — siehe unten (Google Fonts).
+              Diese Website setzt keine Cookies und legt keine Daten im Speicher
+              Ihres Browsers ab.
             </p>
-            <ul className="mt-4 list-disc space-y-1 pl-5">
-              <li>
-                <strong>sorgel-design-theme</strong> — merkt sich Ihre
-                Einstellung für hellen oder dunklen Modus.
-              </li>
-              <li>
-                <strong>sorgel-design-consent</strong> — speichert Ihre
-                Entscheidung zum Cookie-Hinweis, damit dieser nicht bei jedem
-                Besuch erneut angezeigt wird.
-              </li>
-            </ul>
-            <p className="mt-4">
-              Diese Einträge werden ausschließlich in Ihrem Browser
-              gespeichert und nicht an uns übertragen. Sie können sie
-              jederzeit in den Browser-Einstellungen löschen.
-            </p>
-
-            {decidedAt && (
-              <p className="mt-6 rounded-lg border border-gallery-line bg-gallery-surface px-4 py-3 text-xs text-shell-muted">
-                Aktuell gespeicherte Einwilligung:{' '}
-                <span className="font-medium text-gallery-ink">
-                  {[
-                    'Notwendiges',
-                    preferences.fonts && 'externe Schriften (Google Fonts)',
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>{' '}
-                &middot; erteilt am{' '}
-                {new Date(decidedAt).toLocaleString('de-DE')}.
-              </p>
-            )}
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={openBanner}
-                className="inline-flex items-center gap-2 rounded-lg bg-stone-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
-              >
-                Cookie-Einstellungen öffnen
-              </button>
-              <button
-                type="button"
-                onClick={revoke}
-                className="inline-flex items-center gap-2 rounded-lg border border-gallery-line bg-gallery-surface px-4 py-2 text-xs font-medium text-gallery-ink transition hover:border-stone-400 dark:hover:border-stone-600"
-              >
-                Alle Einwilligungen widerrufen
-              </button>
-            </div>
           </LegalBlock>
 
-          <LegalBlock title="6. Google Fonts (extern)">
+          <LegalBlock title="6. Schriftarten">
             <p>
-              Diese Website nutzt den Schriftart-Dienst{' '}
-              <strong>Google Fonts</strong> der Google Ireland Limited
-              (Gordon House, Barrow Street, Dublin 4, Irland). Die Schriftart
-              „Inter" wird nur geladen, nachdem Sie dem entsprechenden
-              Hinweis zugestimmt haben. Ohne Ihre Zustimmung wird auf eine
-              lokale System-Schrift ausgewichen und es werden keine Daten an
-              Google übertragen.
-            </p>
-            <p className="mt-4">
-              Nach erteilter Einwilligung werden beim Laden der Schrift Ihre
-              IP-Adresse sowie Informationen zu Browser und Betriebssystem an
-              Server von Google übertragen. Eine Übermittlung in die USA
-              kann nicht ausgeschlossen werden. Rechtsgrundlage ist
-              Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); Sie können diese
-              jederzeit über den Button oben unter „Cookies & lokaler
-              Speicher" widerrufen.
-            </p>
-            <p className="mt-4">
-              Weitere Informationen:{' '}
-              <a
-                href="https://policies.google.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-gallery-line underline-offset-4 transition hover:decoration-gallery-ink"
-              >
-                policies.google.com/privacy
-              </a>
-              .
+              Die Schriftarten „Archivo" und „Geist" liegen auf demselben Server
+              wie diese Website. Beim Laden der Schriften werden keine Daten an
+              Dritte übertragen.
             </p>
           </LegalBlock>
 
@@ -336,8 +255,8 @@ function LegalBlock({
     <motion.div
       id={id}
       className={id ? 'scroll-mt-24' : undefined}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
     >

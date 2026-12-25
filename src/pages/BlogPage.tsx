@@ -63,7 +63,7 @@ export function BlogPage() {
 
   return (
     <div>
-      <section className="border-b border-gallery-line bg-gallery-surface py-20 sm:py-28">
+      <section className="kopf border-b border-gallery-line bg-gallery-surface py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
             <motion.p
@@ -76,7 +76,7 @@ export function BlogPage() {
             <motion.h1
               custom={1}
               variants={fadeInUp}
-              className="mt-6 font-display text-4xl font-semibold tracking-tight text-gallery-ink sm:text-5xl"
+              className="mt-6 h-seite"
             >
               Blog
             </motion.h1>
@@ -104,7 +104,7 @@ export function BlogPage() {
 
           {error && (
             <div
-              className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-5 text-sm text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-100"
+              className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-5 text-sm text-amber-950"
               role="alert"
             >
               {error}
@@ -119,12 +119,9 @@ export function BlogPage() {
 
           {posts.length > 0 && (
             <ul className="divide-y divide-gallery-line border-y border-gallery-line">
-              {posts.map((post, index) => (
-                <motion.li
+              {posts.map((post) => (
+                <li
                   key={post.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05, duration: 0.25 }}
                   className="py-8 first:pt-0 last:pb-0"
                 >
                   <article>
@@ -137,7 +134,7 @@ export function BlogPage() {
                     <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-gallery-ink">
                       <Link
                         to={`/blog/${encodeURIComponent(post.slug)}`}
-                        className="transition hover:text-stone-600 dark:hover:text-stone-300"
+                        className="transition hover:text-brand-text"
                       >
                         {post.title}
                       </Link>
@@ -154,7 +151,7 @@ export function BlogPage() {
                       Weiterlesen
                     </Link>
                   </article>
-                </motion.li>
+                </li>
               ))}
             </ul>
           )}

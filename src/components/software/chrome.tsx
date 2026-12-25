@@ -22,7 +22,7 @@ export function BrowserChrome({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border border-gallery-line bg-white shadow-soft dark:border-stone-700 dark:shadow-softDark">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-gallery-line bg-white shadow-soft">
       <div className="flex items-center gap-2 border-b border-[#e5e7eb] bg-[#f3f4f6] px-3 py-2">
         <div className="flex shrink-0 gap-1.5" aria-hidden>
           <span className="h-2 w-2 rounded-full bg-[#d1d5db]" />
@@ -82,8 +82,8 @@ export function Reveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ delay, duration: 0.45, ease: EASE_OUT }}
       className={`min-w-0 ${className}`}

@@ -1,26 +1,38 @@
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/geist';
+
+/* Ähnlich schmal wie Archivo, damit beim Laden der Schrift nichts springt */
+@font-face {
+  font-family: 'Archivo Ersatz';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial');
+  size-adjust: 68%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --color-gallery-bg: #f5f4f2;
-    --color-gallery-surface: #ffffff;
-    --color-gallery-elevated: #fafaf9;
-    --color-gallery-line: #d9d7d3;
-    --color-gallery-ink: #1a1816;
-    --color-shell-muted: #514c46;
-    --color-shell-subtle: #6b655f;
+    --gallery-bg: #ebe8e1;
+    --gallery-surface: #f6f4ef;
+    --gallery-elevated: #ffffff;
+    --gallery-line: #c9c5bb;
+    --gallery-ink: #0d0d0d;
+    --shell-muted: #56534c;
+    --shell-subtle: #69655d;
   }
 
-  .dark {
-    --color-gallery-bg: #0d0b0a;
-    --color-gallery-surface: #141210;
-    --color-gallery-elevated: #1c1917;
-    --color-gallery-line: #2e2a26;
-    --color-gallery-ink: #f5f4f2;
-    --color-shell-muted: #c4bfb8;
-    --color-shell-subtle: #9a938b;
+  /* Schwarzer Seitenkopf der Unterseiten */
+  .kopf {
+    --gallery-bg: #1a1a19;
+    --gallery-surface: #0d0d0d;
+    --gallery-elevated: #1a1a19;
+    --gallery-line: #3a3936;
+    --gallery-ink: #ebe8e1;
+    --shell-muted: #aca89e;
+    --shell-subtle: #9a968c;
+    color: var(--gallery-ink);
   }
 
   html {
@@ -28,15 +40,64 @@
   }
 
   body {
-    @apply bg-gallery-bg text-gallery-ink antialiased transition-colors duration-200;
+    @apply bg-gallery-bg text-gallery-ink antialiased;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-stone-500 ring-offset-2 ring-offset-gallery-bg rounded-sm;
+    @apply rounded-sm outline outline-2 outline-offset-4 outline-current;
   }
 
   ::selection {
-    @apply bg-stone-300/60 text-gallery-ink dark:bg-stone-600/50 dark:text-white;
+    @apply bg-brand text-ink;
+  }
+}
+
+@layer components {
+  /* Archivo Condensed Black: alle großen Überschriften */
+  .plakat {
+    font-family: 'Archivo Variable', 'Archivo Ersatz', sans-serif;
+    font-stretch: 62%;
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    hyphens: manual;
+  }
+
+  .h-seite {
+    @apply plakat text-gallery-ink;
+    font-size: clamp(min(12vw, 3rem), 7.4vw, 7.5rem);
+    text-wrap: balance;
+  }
+
+  .h-abschnitt {
+    @apply plakat;
+    font-size: clamp(min(9vw, 2.25rem), 4.2vw, 4.25rem);
+    text-wrap: balance;
+  }
+
+  .rand {
+    @apply px-4 sm:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 text-base font-semibold transition-colors duration-200;
+  }
+
+  .btn-rot {
+    @apply btn bg-brand text-ink hover:bg-paper;
+  }
+
+  .btn-schwarz {
+    @apply btn bg-ink text-paper hover:bg-brand hover:text-ink;
+  }
+
+  .kopf .bg-ink {
+    @apply bg-brand text-ink hover:bg-paper;
+  }
+
+  .pfeil {
+    @apply transition-transform duration-300 group-hover:translate-x-1.5;
   }
 }
 
@@ -45,11 +106,11 @@
   .blog-prose h2,
   .blog-prose h3,
   .blog-prose h4 {
-    @apply mt-10 font-display text-xl font-semibold tracking-tight text-gallery-ink first:mt-0;
+    @apply mt-12 font-display text-2xl font-semibold tracking-tight text-gallery-ink first:mt-0;
   }
 
   .blog-prose h3 {
-    @apply text-lg;
+    @apply text-xl;
   }
 
   .blog-prose p {
